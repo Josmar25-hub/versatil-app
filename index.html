@@ -671,7 +671,7 @@
                     <div class="absolute -right-5 -top-10 opacity-10"><i class="ph-fill ph-ring text-[15rem]"></i></div>
                     <div class="relative z-10 max-w-2xl">
                         <h2 class="text-2xl sm:text-3xl font-bold mb-2">O Nosso Alambamento 💍</h2>
-                        <p class="text-amber-100 text-sm sm:text-base mb-4">Gerencia o inventário das compras incrementalmente.</p>
+                        <p class="text-amber-100 text-sm sm:text-base mb-4">Gerencia o inventário das compras incrementalmente (Carta Atualizada).</p>
                         
                         <!-- Barra de Progresso Geral -->
                         <div class="flex justify-between text-xs font-bold mb-1"><span>Progresso Geral da Lista</span><span id="alamb-percent">0%</span></div>
@@ -703,8 +703,9 @@
                     </div>
                     <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 p-6">
                         <h3 class="font-bold mb-4 flex items-center gap-2 dark:text-white"><i class="ph-fill ph-link text-blue-500"></i> Links Rápidos</h3>
-                        <div class="grid grid-cols-2 gap-3">
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
                             <a href="https://www.instagram.com" target="_blank" class="p-4 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-pink-500 transition-colors flex flex-col items-center justify-center gap-2 text-slate-600 dark:text-slate-300 hover:text-pink-600"><i class="ph-fill ph-instagram-logo text-3xl"></i><span class="text-xs font-bold">Instagram</span></a>
+                            <a href="https://www.facebook.com" target="_blank" class="p-4 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-600 transition-colors flex flex-col items-center justify-center gap-2 text-slate-600 dark:text-slate-300 hover:text-blue-600"><i class="ph-fill ph-facebook-logo text-3xl"></i><span class="text-xs font-bold">Facebook</span></a>
                             <a href="https://www.tiktok.com" target="_blank" class="p-4 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-black dark:hover:border-white transition-colors flex flex-col items-center justify-center gap-2 text-slate-600 dark:text-slate-300 hover:text-black dark:hover:text-white"><i class="ph-fill ph-tiktok-logo text-3xl"></i><span class="text-xs font-bold">TikTok</span></a>
                             <a href="https://www.canva.com" target="_blank" class="p-4 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition-colors flex flex-col items-center justify-center gap-2 text-slate-600 dark:text-slate-300 hover:text-indigo-600"><i class="ph-fill ph-image text-3xl"></i><span class="text-xs font-bold">Canva / Design</span></a>
                             <a href="https://web.whatsapp.com" target="_blank" class="p-4 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-emerald-500 transition-colors flex flex-col items-center justify-center gap-2 text-slate-600 dark:text-slate-300 hover:text-emerald-600"><i class="ph-fill ph-whatsapp-logo text-3xl"></i><span class="text-xs font-bold">WhatsApp Biz</span></a>
@@ -1607,28 +1608,37 @@
             }).join('');
         }
 
-        /* --- ALAMBAMENTO --- */
+        /* --- ALAMBAMENTO (CARTA ATUALIZADA) --- */
         const alambItens = [
-            { id: 'p1', cat: 'Família do Pai', nome: 'Fatos originais', max: 2 },
-            { id: 'p2', cat: 'Família do Pai', nome: 'Sapatos (42 e 43)', max: 2 },
-            { id: 'p3', cat: 'Família do Pai', nome: 'Gravatas', max: 2 },
-            { id: 'p4', cat: 'Família do Pai', nome: 'Cobertores de luxo', max: 2 },
-            { id: 'b1', cat: 'Bebidas', nome: 'Grades cerveja', max: 10 },
-            { id: 'b2', cat: 'Bebidas', nome: 'Grades gasosa', max: 10 },
-            { id: 'b3', cat: 'Bebidas', nome: 'Garrafas whisky', max: 2 },
-            { id: 'b4', cat: 'Bebidas', nome: 'Garrafões vinho', max: 2 },
-            { id: 'b5', cat: 'Bebidas', nome: 'Litros nsamba', max: 10 },
-            { id: 'b6', cat: 'Bebidas', nome: 'Copo makasu', max: 1 },
-            { id: 'm1', cat: 'Família da Mãe', nome: 'Panos do Congo', max: 2 },
-            { id: 'm2', cat: 'Família da Mãe', nome: 'Lenços cabeça', max: 3 },
-            { id: 'm3', cat: 'Família da Mãe', nome: 'Chinelos (39/40)', max: 2 },
-            { id: 'm4', cat: 'Família da Mãe', nome: 'Fios de ouro', max: 2 },
-            { id: 'm5', cat: 'Família da Mãe', nome: 'Marmita grande', max: 1 },
-            { id: 'm6', cat: 'Família da Mãe', nome: 'Sacos açúcar', max: 4 },
-            { id: 'm7', cat: 'Família da Mãe', nome: 'Saco sal', max: 1 },
-            { id: 'm8', cat: 'Família da Mãe', nome: 'Pct chá/café', max: 5 },
+            { id: 'p1', cat: 'Família do Pai', nome: 'Fatos completos originais (tam. 48 e 50)', max: 2 },
+            { id: 'p2', cat: 'Família do Pai', nome: 'Pares de meias', max: 2 },
+            { id: 'p3', cat: 'Família do Pai', nome: 'Pares de sapatos (tam. 42 e 43)', max: 2 },
+            { id: 'p4', cat: 'Família do Pai', nome: 'Garrafas de Amarula', max: 2 },
+            { id: 'p5', cat: 'Família do Pai', nome: 'Gravatas', max: 2 },
+            { id: 'p6', cat: 'Família do Pai', nome: 'Camisas mangas compridas (XL e XXL)', max: 2 },
+            { id: 'p7', cat: 'Família do Pai', nome: 'Cobertores de luxo (Leopardo)', max: 2 },
+            { id: 'p8', cat: 'Família do Pai', nome: 'Gerador de 3 KVA', max: 1 },
+            { id: 'b1', cat: 'Bebidas', nome: 'Grades de cerveja', max: 10 },
+            { id: 'b2', cat: 'Bebidas', nome: 'Grades de gasosa', max: 10 },
+            { id: 'b3', cat: 'Bebidas', nome: 'Garrafas de whisky', max: 2 },
+            { id: 'b4', cat: 'Bebidas', nome: 'Garrafões de vinho', max: 2 },
+            { id: 'b5', cat: 'Bebidas', nome: 'Garrafas de champanhe', max: 1 },
+            { id: 'b6', cat: 'Bebidas', nome: 'Litros de nsamba (Maruvu)', max: 10 },
+            { id: 'b7', cat: 'Bebidas', nome: 'Copo de makasu (cola)', max: 1 },
+            { id: 'm1', cat: 'Família da Mãe', nome: 'Panos do Congo (super wax)', max: 2 },
+            { id: 'm2', cat: 'Família da Mãe', nome: 'Lenços de cabeça', max: 3 },
+            { id: 'm3', cat: 'Família da Mãe', nome: 'Pares de chinelos (tam. 39 e 40)', max: 2 },
+            { id: 'm4', cat: 'Família da Mãe', nome: 'Pares de brincos de ouro', max: 2 },
+            { id: 'm5', cat: 'Família da Mãe', nome: 'Anel de noivado', max: 1 },
+            { id: 'm6', cat: 'Família da Mãe', nome: 'Fios de ouro', max: 2 },
+            { id: 'm7', cat: 'Família da Mãe', nome: 'Cabrito', max: 1 },
+            { id: 'm8', cat: 'Família da Mãe', nome: 'Marmita grande', max: 1 },
+            { id: 'm9', cat: 'Família da Mãe', nome: 'Panelas grandes (Ma famille)', max: 2 },
+            { id: 'm10', cat: 'Família da Mãe', nome: 'Sacos de açúcar', max: 4 },
+            { id: 'm11', cat: 'Família da Mãe', nome: 'Saco de sal', max: 1 },
+            { id: 'm12', cat: 'Família da Mãe', nome: 'Conj. chá, café, fósforos e cigarros', max: 5 },
             { id: 'v1', cat: 'Dote e Valores', nome: 'Dólares (Dote)', max: 500, step: 50 },
-            { id: 'v2', cat: 'Dote e Valores', nome: 'Kz (Valor)', max: 200000, step: 10000 }
+            { id: 'v2', cat: 'Dote e Valores', nome: 'Kz (Valor do Alambamento)', max: 200000, step: 10000 }
         ];
 
         window.updateAlambamentoInput = async (id, val, max) => {
@@ -1672,7 +1682,7 @@
                             <div class="flex flex-col gap-1">
                                 <span class="text-sm font-medium text-slate-700 dark:text-slate-200">${item.nome}</span>
                                 <div class="flex items-center justify-between w-full mt-1">
-                                    <span class="text-xs font-bold text-slate-400 w-16">${curr} / ${item.max}</span>
+                                    <span class="text-xs font-bold text-slate-400 w-24">${curr} / ${item.max}</span>
                                     <div class="flex items-center gap-1 bg-slate-50 dark:bg-slate-900/50 p-1 rounded-lg border border-slate-200 dark:border-slate-700">
                                         <button onclick="updateAlambamentoBtn('${item.id}', -${item.step || 1}, ${item.max})" class="w-8 h-8 rounded-md bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 shadow-sm border border-slate-200 dark:border-slate-600 hover:bg-rose-50 hover:text-rose-600 transition-colors flex items-center justify-center shrink-0"><i class="ph-bold ph-minus"></i></button>
                                         <input type="number" onchange="updateAlambamentoInput('${item.id}', this.value, ${item.max})" value="${curr}" min="0" max="${item.max}" class="w-16 text-center bg-transparent border-none text-sm font-bold p-0 outline-none text-slate-800 dark:text-white remove-arrow" />
@@ -2023,7 +2033,7 @@
             { tab: 'tab-saude', target: 'tut-saude-main', title: '7. Saúde, Skincare 60 Dias & Nutrição', text: 'Edita qualquer dia do calendário de 60 dias (foco nas Quartas e Sábados), cria metas de treino para ambos e planeia Matabicho, Almoço e Jantar com alarmes!' },
             { tab: 'tab-carinhos', target: 'tut-carinhos-main', title: '8. Mural de Carinhos & Lembretes ❤️', text: 'O vosso espaço especial para colar post-its de tarefas importantes e mensagens românticas para celebrar o vosso amor todos os dias!' },
             { tab: 'tab-alambamento', target: 'tut-alambamento-main', title: '9. O Nosso Alambamento 💍', text: 'Controla item por item as compras da cerimónia (Família do Pai, Mãe, Bebidas e Dote) com barra de progresso em tempo real.' },
-            { tab: 'tab-redes', target: 'tut-redes-main', title: '10. Marketing & Redes Sociais', text: 'Guarda ideias de Reels e campanhas e acede rapidamente ao Instagram, TikTok, Canva e WhatsApp Business.' },
+            { tab: 'tab-redes', target: 'tut-redes-main', title: '10. Marketing & Redes Sociais', text: 'Guarda ideias de Reels e campanhas e acede rapidamente ao Instagram, Facebook, TikTok, Canva e WhatsApp Business.' },
             { tab: 'tab-precificacao', target: 'tut-calc-main', title: '11. Calculadora & Central de Configurações ⚙️', text: 'Calcula o preço ideal de venda por lote! E lembra-te: lá em cima no botão ⚙️ Configurações encontras o PDF Mensal, Alarmes Sonoros, Backup, Sair e a Boia do Tutorial!' }
         ];
 
@@ -2097,7 +2107,6 @@
             const step = tutorialSteps[currentTutorialStep];
             const total = tutorialSteps.length;
 
-            // Muda automaticamente para a aba correspondente ao passo do tutorial
             if(step.tab) {
                 switchTab(step.tab);
             }
