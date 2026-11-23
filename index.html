@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Versátil Trade App - V4.2</title>
+    <title>Versátil Trade App - V4.3</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <!-- Biblioteca html2pdf.js para Geração do Relatório Mensal em PDF -->
@@ -472,7 +472,7 @@
                     <div class="absolute -right-5 -top-10 opacity-15"><i class="ph-fill ph-heart text-[15rem]"></i></div>
                     <div class="relative z-10 max-w-2xl">
                         <h2 class="text-2xl sm:text-3xl font-bold mb-2">Mural de Carinhos & Lembretes ❤️</h2>
-                        <p class="text-rose-100 text-sm sm:text-base">Para nunca esquecermos as coisas importantes da rotina e, acima de tudo, lembrarmos todos os dias que nos amamos! 😉😏</p>
+                        <p class="text-rose-100 text-sm sm:text-base">Para nunca esquecermos as coisas importantes da rotina e, acima de tudo, lembrarmos todos os dias que nos amamos! Mensagens de carinho expiram em 7 dias; as importantes ficam fixas. 😉😏</p>
                     </div>
                 </div>
 
@@ -481,7 +481,7 @@
                         <h3 class="font-bold text-slate-800 dark:text-white mb-4 flex items-center gap-2"><i class="ph-fill ph-note-pencil text-rose-500"></i> Novo Bilhete / Lembrete</h3>
                         <form id="carinho-form" class="space-y-4">
                             <div class="grid grid-cols-2 gap-2">
-                                <label class="cursor-pointer"><input type="radio" name="carinho-cat" value="amor" class="peer sr-only" checked><div class="text-center py-2.5 px-2 rounded-xl border-2 dark:border-slate-700 peer-checked:bg-rose-50 dark:peer-checked:bg-rose-900/20 peer-checked:border-rose-500 peer-checked:text-rose-600 text-xs font-bold text-slate-500 transition-all">❤️ Amor & Carinho</div></label>
+                                <label class="cursor-pointer"><input type="radio" name="carinho-cat" value="amor" class="peer sr-only" checked><div class="text-center py-2.5 px-2 rounded-xl border-2 dark:border-slate-700 peer-checked:bg-rose-50 dark:peer-checked:bg-rose-900/20 peer-checked:border-rose-500 peer-checked:text-rose-600 text-xs font-bold text-slate-500 transition-all">❤️ Amor (7 dias)</div></label>
                                 <label class="cursor-pointer"><input type="radio" name="carinho-cat" value="importante" class="peer sr-only"><div class="text-center py-2.5 px-2 rounded-xl border-2 dark:border-slate-700 peer-checked:bg-amber-50 dark:peer-checked:bg-amber-900/20 peer-checked:border-amber-500 peer-checked:text-amber-600 text-xs font-bold text-slate-500 transition-all">📌 Importante</div></label>
                             </div>
                             <div>
@@ -499,7 +499,7 @@
                         </form>
 
                         <button onclick="sendQuickLoveNote()" class="mt-3 w-full py-2.5 rounded-xl bg-rose-50 dark:bg-rose-900/20 text-rose-600 dark:text-rose-300 font-bold text-xs border border-rose-200 dark:border-rose-800/40 hover:bg-rose-100 transition-colors">
-                            ✨ Enviar Surpresa Romântica Instantânea
+                            ✨ Enviar Surpresa Romântica Instantânea (7 dias)
                         </button>
                     </div>
 
@@ -509,85 +509,102 @@
                 </div>
             </div>
 
-            <!-- ABA: SALA DE LEITURA EM TEMPO REAL (GOOGLE DRIVE 5 TB + MARCADORES) 📚❤️ -->
+            <!-- ABA: SALA DE LEITURA EM TEMPO REAL (GOOGLE DRIVE 5 TB + BIBLIOTECA + TELA CHEIA) 📚❤️ -->
             <div id="tab-leitura" class="tab-content hidden flex flex-col gap-6 animate-[fadeIn_0.3s_ease-in-out]">
                 <div class="bg-gradient-to-r from-violet-600 via-indigo-600 to-purple-700 rounded-3xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden" id="tut-leitura-main">
                     <div class="absolute -right-5 -top-10 opacity-15"><i class="ph-fill ph-book-open-text text-[15rem]"></i></div>
                     <div class="relative z-10 max-w-2xl">
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full">☁️ Google Drive 5 TB + Tempo Real</span>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full">☁️ Google Drive 5 TB + Biblioteca + Tempo Real</span>
                         <h2 class="text-2xl sm:text-3xl font-bold mt-2 mb-1">A Nossa Sala de Leitura 📚❤️</h2>
-                        <p class="text-indigo-100 text-xs sm:text-sm">Leiam um livro por vez na nuvem, acompanhem as páginas um do outro em tempo real e guardem citações especiais.</p>
+                        <p class="text-indigo-100 text-xs sm:text-sm">Guarda os livros na biblioteca, abre em tela cheia dentro do app e acompanhem as páginas um do outro em tempo real.</p>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-                    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 p-5 space-y-4">
-                        <h3 class="font-bold text-slate-800 dark:text-white flex items-center gap-2"><i class="ph-fill ph-books text-violet-500"></i> Livro em Leitura</h3>
-                        <form id="reading-book-form" class="space-y-3">
-                            <div>
-                                <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Título do Livro</label>
-                                <input type="text" id="reading-book-title" required placeholder="Ex: A Coragem de Não Agradar" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none dark:text-white">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Link do PDF (Google Drive)</label>
-                                <input type="url" id="reading-book-url" required placeholder="https://drive.google.com/file/d/..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs outline-none dark:text-white">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Total de Páginas (Opcional)</label>
-                                <input type="number" id="reading-book-total-pages" min="1" placeholder="Ex: 280" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none dark:text-white">
-                            </div>
-                            <button type="submit" class="w-full py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs shadow-sm transition-colors">Definir Livro Atual</button>
-                        </form>
+                    <div class="space-y-6">
+                        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 p-5 space-y-4">
+                            <h3 class="font-bold text-slate-800 dark:text-white flex items-center gap-2"><i class="ph-fill ph-books text-violet-500"></i> Adicionar / Definir Livro</h3>
+                            <form id="reading-book-form" class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Título do Livro</label>
+                                    <input type="text" id="reading-book-title" required placeholder="Ex: A Coragem de Não Agradar" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none dark:text-white">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Link do PDF (Google Drive)</label>
+                                    <input type="url" id="reading-book-url" required placeholder="https://drive.google.com/file/d/..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs outline-none dark:text-white">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Total de Páginas (Opcional)</label>
+                                    <input type="number" id="reading-book-total-pages" min="1" placeholder="Ex: 280" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none dark:text-white">
+                                </div>
+                                <button type="submit" class="w-full py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs shadow-sm transition-colors">Guardar na Biblioteca & Ler</button>
+                            </form>
 
-                        <div class="pt-3 border-t border-slate-100 dark:border-slate-700 space-y-3">
+                            <div class="pt-3 border-t border-slate-100 dark:border-slate-700 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold uppercase text-slate-400">📍 Marcadores em Tempo Real</span>
+                                    <span id="reading-pace-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300">Sincronizado</span>
+                                </div>
+
+                                <div class="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-900/20 border border-indigo-200/60 dark:border-indigo-800/40 flex items-center justify-between gap-2">
+                                    <div>
+                                        <p id="reader-label-1" class="text-xs font-bold text-indigo-900 dark:text-indigo-200">👨🏽‍💻 Josemar</p>
+                                        <p class="text-[11px] text-indigo-600 dark:text-indigo-400">Página <strong id="reader-page-display-1">0</strong></p>
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <button type="button" onclick="adjustReaderPage('p1', -1)" class="w-7 h-7 rounded-lg bg-white dark:bg-slate-800 border border-indigo-200 dark:border-indigo-700 text-xs font-bold">-1</button>
+                                        <input type="number" id="reader-page-input-1" min="0" value="0" onchange="setReaderPage('p1', this.value)" class="w-14 h-7 text-center rounded-lg bg-white dark:bg-slate-800 border border-indigo-200 dark:border-indigo-700 text-xs font-bold dark:text-white">
+                                        <button type="button" onclick="adjustReaderPage('p1', 1)" class="w-7 h-7 rounded-lg bg-indigo-600 text-white text-xs font-bold">+1</button>
+                                    </div>
+                                </div>
+
+                                <div class="p-3 rounded-xl bg-rose-50/70 dark:bg-rose-900/20 border border-rose-200/60 dark:border-rose-800/40 flex items-center justify-between gap-2">
+                                    <div>
+                                        <p id="reader-label-2" class="text-xs font-bold text-rose-900 dark:text-rose-200">👩🏾‍✈️ Kiriana</p>
+                                        <p class="text-[11px] text-rose-600 dark:text-rose-400">Página <strong id="reader-page-display-2">0</strong></p>
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <button type="button" onclick="adjustReaderPage('p2', -1)" class="w-7 h-7 rounded-lg bg-white dark:bg-slate-800 border border-rose-200 dark:border-rose-700 text-xs font-bold">-1</button>
+                                        <input type="number" id="reader-page-input-2" min="0" value="0" onchange="setReaderPage('p2', this.value)" class="w-14 h-7 text-center rounded-lg bg-white dark:bg-slate-800 border border-rose-200 dark:border-rose-700 text-xs font-bold dark:text-white">
+                                        <button type="button" onclick="adjustReaderPage('p2', 1)" class="w-7 h-7 rounded-lg bg-rose-600 text-white text-xs font-bold">+1</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Biblioteca Salva de Livros -->
+                        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 p-5 space-y-3">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold uppercase text-slate-400">📍 Marcadores em Tempo Real</span>
-                                <span id="reading-pace-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300">Sincronizado</span>
+                                <h3 class="font-bold text-slate-800 dark:text-white flex items-center gap-2 text-sm"><i class="ph-fill ph-bookmark-simple text-indigo-500"></i> Biblioteca do Casal</h3>
+                                <span id="reading-library-count" class="text-[10px] font-bold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-full">0 livros</span>
                             </div>
-
-                            <div class="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-900/20 border border-indigo-200/60 dark:border-indigo-800/40 flex items-center justify-between gap-2">
-                                <div>
-                                    <p id="reader-label-1" class="text-xs font-bold text-indigo-900 dark:text-indigo-200">👨🏽‍💻 Josemar</p>
-                                    <p class="text-[11px] text-indigo-600 dark:text-indigo-400">Página <strong id="reader-page-display-1">0</strong></p>
-                                </div>
-                                <div class="flex items-center gap-1">
-                                    <button type="button" onclick="adjustReaderPage('p1', -1)" class="w-7 h-7 rounded-lg bg-white dark:bg-slate-800 border border-indigo-200 dark:border-indigo-700 text-xs font-bold">-1</button>
-                                    <input type="number" id="reader-page-input-1" min="0" value="0" onchange="setReaderPage('p1', this.value)" class="w-14 h-7 text-center rounded-lg bg-white dark:bg-slate-800 border border-indigo-200 dark:border-indigo-700 text-xs font-bold dark:text-white">
-                                    <button type="button" onclick="adjustReaderPage('p1', 1)" class="w-7 h-7 rounded-lg bg-indigo-600 text-white text-xs font-bold">+1</button>
-                                </div>
-                            </div>
-
-                            <div class="p-3 rounded-xl bg-rose-50/70 dark:bg-rose-900/20 border border-rose-200/60 dark:border-rose-800/40 flex items-center justify-between gap-2">
-                                <div>
-                                    <p id="reader-label-2" class="text-xs font-bold text-rose-900 dark:text-rose-200">👩🏾‍✈️ Kiriana</p>
-                                    <p class="text-[11px] text-rose-600 dark:text-rose-400">Página <strong id="reader-page-display-2">0</strong></p>
-                                </div>
-                                <div class="flex items-center gap-1">
-                                    <button type="button" onclick="adjustReaderPage('p2', -1)" class="w-7 h-7 rounded-lg bg-white dark:bg-slate-800 border border-rose-200 dark:border-rose-700 text-xs font-bold">-1</button>
-                                    <input type="number" id="reader-page-input-2" min="0" value="0" onchange="setReaderPage('p2', this.value)" class="w-14 h-7 text-center rounded-lg bg-white dark:bg-slate-800 border border-rose-200 dark:border-rose-700 text-xs font-bold dark:text-white">
-                                    <button type="button" onclick="adjustReaderPage('p2', 1)" class="w-7 h-7 rounded-lg bg-rose-600 text-white text-xs font-bold">+1</button>
-                                </div>
-                            </div>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Clica em <strong>Ler</strong> num livro guardado para abrir direto sem colar link de novo.</p>
+                            <div id="reading-library-list" class="space-y-2 max-h-60 overflow-y-auto custom-scrollbar pr-1"></div>
                         </div>
                     </div>
 
                     <div class="lg:col-span-2 space-y-6">
-                        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 p-5">
+                        <div id="reading-stage-box" class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 p-5 flex flex-col">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div>
                                     <h3 id="reading-active-title" class="font-bold text-base text-slate-800 dark:text-white">Nenhum livro selecionado</h3>
-                                    <p id="reading-active-meta" class="text-xs text-slate-500 dark:text-slate-400">Cola o link de um PDF do teu Google Drive ao lado para abrir o livro aqui.</p>
+                                    <p id="reading-active-meta" class="text-xs text-slate-500 dark:text-slate-400">Escolhe um livro na biblioteca ou adiciona um link do Google Drive.</p>
                                 </div>
-                                <a id="reading-external-link" href="#" target="_blank" class="hidden px-3 py-1.5 rounded-xl bg-violet-50 dark:bg-violet-900/30 text-violet-600 dark:text-violet-300 text-xs font-bold hover:bg-violet-100 transition-colors items-center gap-1">
-                                    <i class="ph-bold ph-arrow-square-out"></i> Abrir no Drive
-                                </a>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" id="btn-reader-fullscreen" onclick="toggleReaderFullscreen()" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-100 transition-colors inline-flex items-center gap-1">
+                                        <i id="icon-reader-fullscreen" class="ph-bold ph-arrows-out-simple"></i> <span id="label-reader-fullscreen">Tela Cheia</span>
+                                    </button>
+                                    <a id="reading-external-link" href="#" target="_blank" class="hidden px-3 py-1.5 rounded-xl bg-violet-50 dark:bg-violet-900/30 text-violet-600 dark:text-violet-300 text-xs font-bold hover:bg-violet-100 transition-colors items-center gap-1">
+                                        <i class="ph-bold ph-arrow-square-out"></i> Abrir no Drive
+                                    </a>
+                                </div>
                             </div>
 
-                            <div id="reading-viewer-container" class="w-full h-[380px] sm:h-[440px] rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 overflow-hidden flex items-center justify-center text-center p-6">
+                            <div id="reading-viewer-container" class="w-full h-[380px] sm:h-[440px] flex-1 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 overflow-hidden flex items-center justify-center text-center p-6">
                                 <div class="max-w-sm space-y-2">
                                     <i class="ph-duotone ph-book-open text-5xl text-violet-400"></i>
                                     <p class="text-sm font-bold text-slate-700 dark:text-slate-200">Leitor de PDF em Nuvem Pronto</p>
-                                    <p class="text-xs text-slate-500 dark:text-slate-400">Suba o PDF para o teu Google Drive de 5 TB, deixe a partilha aberta para quem tem o link e cole o URL ao lado.</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Adiciona os livros na biblioteca para alternar com um clique e ler em tela cheia dentro do próprio app.</p>
                                 </div>
                             </div>
                         </div>
@@ -651,118 +668,6 @@
                 </div>
             </div>
 
-            <!-- FASE 2: PEDIDOS -->
-            <div id="tab-pedidos" class="tab-content hidden flex flex-col gap-6 animate-[fadeIn_0.3s_ease-in-out]">
-                <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 p-6 flex flex-col gap-4" id="tut-pedidos-main">
-                    <div><h3 class="text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2"><i class="ph-fill ph-package text-indigo-500"></i> Novo Pedido</h3><p class="text-xs text-slate-500">Adiciona clientes, valor e entrega. Ao mover para "Entregues", credita automaticamente no Cofre com 10% de Dízimo.</p></div>
-                    <form id="pedido-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 w-full">
-                        <input type="text" id="pedido-cliente" required placeholder="Nome do Cliente" class="px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none dark:text-white">
-                        <input type="text" id="pedido-produto" required placeholder="Produto (Ex: Sandália Oran)" class="px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none dark:text-white">
-                        <input type="number" id="pedido-valor" min="0" step="0.01" placeholder="Valor (Kz)" class="px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none dark:text-white">
-                        <input type="date" id="pedido-data" class="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none dark:text-white">
-                        <input type="text" id="pedido-local" placeholder="Local de Entrega" class="px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none dark:text-white">
-                        <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 rounded-xl font-bold whitespace-nowrap flex items-center justify-center gap-1"><i class="ph-bold ph-plus"></i> Criar</button>
-                    </form>
-                </div>
-                <div class="flex overflow-x-auto gap-4 pb-4 custom-scrollbar snap-x">
-                    <div class="min-w-[85vw] sm:min-w-[280px] flex-1 bg-slate-100/50 dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 snap-center"><div class="flex items-center justify-between mb-4"><h4 class="font-bold text-slate-700 dark:text-slate-300">Pendentes</h4><span id="count-pendente" class="bg-slate-200 dark:bg-slate-700 text-xs px-2 py-1 rounded-full font-bold dark:text-white">0</span></div><div id="col-pendente" class="space-y-3"></div></div>
-                    <div class="min-w-[85vw] sm:min-w-[280px] flex-1 bg-amber-50/50 dark:bg-amber-900/20 rounded-2xl p-4 border border-amber-100 dark:border-amber-800/30 snap-center"><div class="flex items-center justify-between mb-4"><h4 class="font-bold text-amber-700 dark:text-amber-400">Em Preparação</h4><span id="count-preparacao" class="bg-amber-200 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 text-xs px-2 py-1 rounded-full font-bold">0</span></div><div id="col-preparacao" class="space-y-3"></div></div>
-                    <div class="min-w-[85vw] sm:min-w-[280px] flex-1 bg-emerald-50/50 dark:bg-emerald-900/20 rounded-2xl p-4 border border-emerald-100 dark:border-emerald-800/30 snap-center"><div class="flex items-center justify-between mb-4"><h4 class="font-bold text-emerald-700 dark:text-emerald-400">Entregues</h4><span id="count-entregue" class="bg-emerald-200 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 text-xs px-2 py-1 rounded-full font-bold">0</span></div><div id="col-entregue" class="space-y-3"></div></div>
-                </div>
-            </div>
-
-            <!-- FASE 1.5: DÍVIDAS -->
-            <div id="tab-dividas" class="tab-content hidden flex flex-col gap-6 animate-[fadeIn_0.3s_ease-in-out]">
-                <section class="grid grid-cols-1 md:grid-cols-2 gap-4" id="tut-dividas-main">
-                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm border border-slate-100 dark:border-slate-700 flex items-center gap-4"><div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center text-emerald-600 shrink-0"><i class="ph-bold ph-arrow-down-left text-2xl"></i></div><div><p class="text-sm font-medium text-slate-500">Total na Rua (A Receber)</p><h2 id="dash-receber" class="text-2xl font-bold dark:text-white">0,00 Kz</h2></div></div>
-                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm border border-slate-100 dark:border-slate-700 flex items-center gap-4"><div class="w-12 h-12 rounded-xl bg-rose-100 dark:bg-rose-900/30 flex items-center justify-center text-rose-600 shrink-0"><i class="ph-bold ph-arrow-up-right text-2xl"></i></div><div><p class="text-sm font-medium text-slate-500">Dívidas (A Pagar)</p><h2 id="dash-pagar" class="text-2xl font-bold dark:text-white">0,00 Kz</h2></div></div>
-                </section>
-                <section class="flex flex-col lg:grid lg:grid-cols-3 gap-6 items-start">
-                    <div class="w-full bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 p-6 lg:sticky lg:top-24">
-                        <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-5"><i class="ph-fill ph-handshake text-indigo-500"></i> Novo Empréstimo</h3>
-                        <form id="record-form" class="space-y-4">
-                            <div class="flex gap-2 p-1 bg-slate-100 dark:bg-slate-900 rounded-xl mb-4 w-full">
-                                <label class="flex-1 text-center cursor-pointer w-full"><input type="radio" name="debt-category" value="negocio" class="peer sr-only" checked onchange="toggleAmigo(false)"><div class="py-2.5 rounded-lg text-xs font-bold text-slate-500 peer-checked:bg-white dark:peer-checked:bg-slate-700 peer-checked:text-indigo-600 w-full transition-all shadow-sm">💼 Negócio</div></label>
-                                <label class="flex-1 text-center cursor-pointer w-full"><input type="radio" name="debt-category" value="amigo" class="peer sr-only" onchange="toggleAmigo(true)"><div class="py-2.5 rounded-lg text-xs font-bold text-slate-500 peer-checked:bg-white dark:peer-checked:bg-slate-700 peer-checked:text-blue-500 w-full transition-all shadow-sm">🤝 Amigo / Pessoal</div></label>
-                            </div>
-                            <div class="grid grid-cols-2 gap-3 w-full">
-                                <label class="cursor-pointer w-full"><input type="radio" name="type" value="receber" class="peer sr-only" checked><div class="text-center px-2 py-2.5 rounded-xl border-2 dark:border-slate-700 peer-checked:bg-emerald-50 dark:peer-checked:bg-emerald-900/20 peer-checked:border-emerald-500 peer-checked:text-emerald-600 text-sm font-bold text-slate-500 w-full transition-all">A Receber</div></label>
-                                <label class="cursor-pointer w-full"><input type="radio" name="type" value="pagar" class="peer sr-only"><div class="text-center px-2 py-2.5 rounded-xl border-2 dark:border-slate-700 peer-checked:bg-rose-50 dark:peer-checked:bg-rose-900/20 peer-checked:border-rose-500 peer-checked:text-rose-600 text-sm font-bold text-slate-500 w-full transition-all">A Pagar</div></label>
-                            </div>
-                            <div><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Nome</label><input type="text" id="personName" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none dark:text-white"></div>
-                            <div><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Valor Base (Bruto)</label><input type="number" id="amount" required min="0.01" step="0.01" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none dark:text-white"></div>
-                            <div class="grid grid-cols-2 gap-3">
-                                <div><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Data Início</label><input type="date" id="startDate" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none text-sm dark:text-white"></div>
-                                <div><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Semanas</label><input type="number" id="duration" min="1" value="1" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none dark:text-white"></div>
-                            </div>
-                            <div class="grid grid-cols-2 gap-3">
-                                <div><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Data Final</label><input type="date" id="endDate" required class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm dark:text-slate-400" readonly></div>
-                                <div><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Juros a.s (%)</label><input type="number" id="interest" min="0" step="0.1" value="0" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none dark:text-white"></div>
-                            </div>
-                            <div id="penalty-container" class="mt-1">
-                                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Multa Atraso a.s (%)</label>
-                                <input type="number" id="penaltyRate" min="0" step="0.1" value="5" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none dark:text-white">
-                                <p class="text-[10px] text-slate-400 mt-1">* A multa incide apenas sobre o Valor Base.</p>
-                            </div>
-                            
-                            <label class="flex items-center gap-3 p-3 bg-slate-100 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer w-full mt-2 transition-colors hover:bg-slate-200 dark:hover:bg-slate-800">
-                                <input type="checkbox" id="pinDefaults" class="w-5 h-5 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500 bg-white dark:bg-slate-900 cursor-pointer accent-indigo-600">
-                                <span class="text-sm font-bold text-slate-700 dark:text-slate-300 select-none">✅ Fixar Semanas, Juros e Multa</span>
-                            </label>
-
-                            <div class="bg-indigo-50 dark:bg-indigo-900/20 p-4 rounded-xl border border-indigo-100 dark:border-indigo-800 flex justify-between items-center mt-2"><span class="text-sm font-medium text-indigo-800 dark:text-indigo-300">Retorno Previsto:</span><span id="final-amount-preview" class="font-bold text-indigo-700 dark:text-indigo-400 text-lg">0,00 Kz</span></div>
-                            <button type="submit" class="w-full bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-bold py-3.5 rounded-xl shadow-md w-full">Registrar Dívida</button>
-                        </form>
-                    </div>
-                    <div class="w-full lg:col-span-2">
-                        <div class="flex justify-between mb-4">
-                            <h3 class="text-lg font-bold text-slate-800 dark:text-white">Histórico Detalhado</h3>
-                            <select id="filter-status" class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2 text-sm outline-none dark:text-white">
-                                <option value="active">Pendentes</option>
-                                <option value="ontime">No Prazo</option>
-                                <option value="late">Atrasados</option>
-                                <option value="amigo">Amigos (Sem Juros)</option>
-                                <option value="paid">Liquidados</option>
-                            </select>
-                        </div>
-                        <div id="records-list" class="space-y-4 pb-10"></div>
-                    </div>
-                </section>
-            </div>
-
-            <!-- METAS DIÁRIAS -->
-            <div id="tab-metas" class="tab-content hidden flex flex-col gap-6 animate-[fadeIn_0.3s_ease-in-out]">
-                <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 bg-white dark:bg-slate-800 p-5 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 w-full" id="tut-metas-main">
-                    <div><h3 class="font-bold text-lg text-slate-800 dark:text-white flex items-center gap-2"><i class="ph-fill ph-calendar text-indigo-500"></i> Calendário de Metas</h3><p class="text-xs text-slate-500 dark:text-slate-400">Gerencia tarefas e adiciona metas diárias automáticas.</p></div>
-                    <input type="date" id="goal-date-filter" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 dark:text-white font-medium outline-none">
-                </div>
-                <div class="flex flex-col gap-4">
-                    <details class="group bg-indigo-50/50 dark:bg-indigo-900/20 rounded-2xl border border-indigo-100 dark:border-indigo-800/30" open>
-                        <summary class="flex justify-between p-5 cursor-pointer outline-none"><h4 id="metas-title-1" class="font-bold text-indigo-800 dark:text-indigo-300 flex items-center gap-3"><div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-indigo-200 dark:bg-indigo-800 flex items-center justify-center text-sm sm:text-base shrink-0">👨🏽‍💻</div>Metas do Josemar</h4><i class="ph-bold ph-caret-down text-lg text-indigo-700 transition-transform group-open:-rotate-180"></i></summary>
-                        <div class="px-5 pb-5 flex flex-col border-t border-indigo-100/50 dark:border-indigo-800/30 pt-5">
-                            <form onsubmit="addGoal(event, 'josemar')" class="flex gap-2 mb-4 w-full items-center">
-                                <input type="text" id="goal-input-josemar" required placeholder="Nova meta..." class="flex-1 px-4 h-[42px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 outline-none text-sm dark:text-white">
-                                <button type="button" onclick="loadFavorites('josemar')" class="bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 w-[42px] h-[42px] flex items-center justify-center rounded-xl hover:bg-amber-200 transition-colors shrink-0" title="Carregar metas fixas"><i class="ph-fill ph-star text-lg"></i></button>
-                                <button type="submit" class="bg-indigo-600 text-white w-[42px] h-[42px] flex items-center justify-center rounded-xl shrink-0"><i class="ph-bold ph-plus text-lg"></i></button>
-                            </form>
-                            <div id="goals-list-josemar" class="space-y-3"></div>
-                        </div>
-                    </details>
-                    
-                    <details class="group bg-rose-50/50 dark:bg-rose-900/20 rounded-2xl border border-rose-100 dark:border-rose-800/30" open>
-                        <summary class="flex justify-between p-5 cursor-pointer outline-none"><h4 id="metas-title-2" class="font-bold text-rose-800 dark:text-rose-300 flex items-center gap-3"><div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-rose-200 dark:bg-rose-800 flex items-center justify-center text-sm sm:text-base shrink-0">👩🏾‍✈️</div>Metas da Kiriana</h4><i class="ph-bold ph-caret-down text-lg text-rose-700 transition-transform group-open:-rotate-180"></i></summary>
-                        <div class="px-5 pb-5 flex flex-col border-t border-rose-100/50 dark:border-rose-800/30 pt-5">
-                            <form onsubmit="addGoal(event, 'kiriana')" class="flex gap-2 mb-4 w-full items-center">
-                                <input type="text" id="goal-input-kiriana" required placeholder="Nova meta..." class="flex-1 px-4 h-[42px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 outline-none text-sm dark:text-white">
-                                <button type="button" onclick="loadFavorites('kiriana')" class="bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 w-[42px] h-[42px] flex items-center justify-center rounded-xl hover:bg-amber-200 transition-colors shrink-0" title="Carregar metas fixas"><i class="ph-fill ph-star text-lg"></i></button>
-                                <button type="submit" class="bg-rose-600 text-white w-[42px] h-[42px] flex items-center justify-center rounded-xl shrink-0"><i class="ph-bold ph-plus text-lg"></i></button>
-                            </form>
-                            <div id="goals-list-kiriana" class="space-y-3"></div>
-                        </div>
-                    </details>
-                </div>
-            </div>
-
             <!-- CALCULADORA -->
             <div id="tab-precificacao" class="tab-content hidden flex flex-col gap-6 animate-[fadeIn_0.3s_ease-in-out]">
                 <div class="bg-gradient-to-r from-indigo-600 to-violet-600 rounded-3xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
@@ -817,11 +722,13 @@
         let app, db, auth, userId, records=[], cofreRecords=[], goals=[], pedidos=[], posts=[], favoriteGoals=[], alambamentoQtd={}, healthProducts=[];
         let skincareSchedule={}, mealPlans={}, carinhosList=[];
         let readingSession = { title: '', url: '', totalPages: 0, pageP1: 0, pageP2: 0 };
+        let readingLibrary = [];
         let readingNotes = [];
-        let unsubDebts, unsubCofre, unsubGoals, unsubPedidos, unsubPosts, unsubFavs, unsubAlambamento, unsubHealth, unsubSkincare, unsubMeals, unsubCarinhos, unsubReadingBook, unsubReadingNotes;
+        let unsubDebts, unsubCofre, unsubGoals, unsubPedidos, unsubPosts, unsubFavs, unsubAlambamento, unsubHealth, unsubSkincare, unsubMeals, unsubCarinhos, unsubReadingBook, unsubReadingLibrary, unsubReadingNotes;
         let selectedSkincareDate = null;
         let soundNotificationsEnabled = localStorage.getItem('versatil_sound_enabled') !== 'false';
         let triggeredAlarmsCache = {};
+        const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
         const appId = 'versatil-trade-app';
 
         const bindEvent = (id, event, handler) => {
@@ -875,7 +782,7 @@
                 updatePrev();
             }
         };
-        window.exportBackup = () => { if(records.length===0 && cofreRecords.length===0 && goals.length===0) { showToast("Sem dados para exportar", "info"); return; } const data = { dataAtual: new Date().toISOString(), caixa: cofreRecords, dividas: records, metas: goals, pedidos: pedidos, marketing: posts, saude: healthProducts, skincare: skincareSchedule, planoAlimentar: mealPlans, carinhos: carinhosList, leitura: readingSession, notasLeitura: readingNotes }; const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `Versatil_Backup_${new Date().toISOString().split('T')[0]}.json`; document.body.appendChild(a); a.click(); showToast("Backup transferido!"); };
+        window.exportBackup = () => { if(records.length===0 && cofreRecords.length===0 && goals.length===0) { showToast("Sem dados para exportar", "info"); return; } const data = { dataAtual: new Date().toISOString(), caixa: cofreRecords, dividas: records, metas: goals, pedidos: pedidos, marketing: posts, saude: healthProducts, skincare: skincareSchedule, planoAlimentar: mealPlans, carinhos: carinhosList, leitura: readingSession, bibliotecaLeitura: readingLibrary, notasLeitura: readingNotes }; const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `Versatil_Backup_${new Date().toISOString().split('T')[0]}.json`; document.body.appendChild(a); a.click(); showToast("Backup transferido!"); };
 
         window.openSettings = () => {
             const n1El = document.getElementById('input-name1');
@@ -928,7 +835,7 @@
                 } else {
                     document.getElementById('login-screen').classList.remove('hidden');
                     document.getElementById('app-container').classList.add('hidden');
-                    if(unsubDebts)unsubDebts(); if(unsubCofre)unsubCofre(); if(unsubGoals)unsubGoals(); if(unsubPedidos)unsubPedidos(); if(unsubPosts)unsubPosts(); if(unsubFavs)unsubFavs(); if(unsubAlambamento)unsubAlambamento(); if(unsubHealth)unsubHealth(); if(unsubSkincare)unsubSkincare(); if(unsubMeals)unsubMeals(); if(unsubCarinhos)unsubCarinhos(); if(unsubReadingBook)unsubReadingBook(); if(unsubReadingNotes)unsubReadingNotes();
+                    if(unsubDebts)unsubDebts(); if(unsubCofre)unsubCofre(); if(unsubGoals)unsubGoals(); if(unsubPedidos)unsubPedidos(); if(unsubPosts)unsubPosts(); if(unsubFavs)unsubFavs(); if(unsubAlambamento)unsubAlambamento(); if(unsubHealth)unsubHealth(); if(unsubSkincare)unsubSkincare(); if(unsubMeals)unsubMeals(); if(unsubCarinhos)unsubCarinhos(); if(unsubReadingBook)unsubReadingBook(); if(unsubReadingLibrary)unsubReadingLibrary(); if(unsubReadingNotes)unsubReadingNotes();
                 }
             });
             loadCalcState();
@@ -949,6 +856,7 @@
                 }
             }
 
+            document.addEventListener('fullscreenchange', syncFullscreenButtonUI);
             setInterval(checkActivityAlarms, 25000);
         }
         
@@ -1012,7 +920,9 @@
             });
 
             unsubCarinhos = onSnapshot(collection(db,'artifacts',appId,'users',userId,'carinhos'),(s)=>{
-                carinhosList = s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.createdAt-a.createdAt);
+                const rawList = s.docs.map(d=>({id:d.id,...d.data()}));
+                cleanupExpiredCarinhos(rawList);
+                carinhosList = rawList.filter(c => !isCarinhoExpired(c)).sort((a,b)=>b.createdAt-a.createdAt);
                 renderCarinhos();
             });
 
@@ -1021,6 +931,12 @@
                     readingSession = { title: '', url: '', totalPages: 0, pageP1: 0, pageP2: 0, ...d.data() };
                 }
                 renderReadingUI();
+                renderReadingLibrary();
+            });
+
+            unsubReadingLibrary = onSnapshot(collection(db,'artifacts',appId,'users',userId,'reading_library'),(s)=>{
+                readingLibrary = s.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0));
+                renderReadingLibrary();
             });
 
             unsubReadingNotes = onSnapshot(collection(db,'artifacts',appId,'users',userId,'reading_notes'),(s)=>{
@@ -1030,7 +946,7 @@
         }
 
         /* =========================================================================
-           SALA DE LEITURA EM TEMPO REAL (GOOGLE DRIVE + MARCADORES + CITAÇÕES)
+           SALA DE LEITURA (GOOGLE DRIVE + BIBLIOTECA RÁPIDA + TELA CHEIA NO APP)
            ========================================================================= */
         function extractDrivePreviewUrl(rawUrl) {
             if(!rawUrl) return '';
@@ -1046,6 +962,31 @@
             return trimmed;
         }
 
+        async function upsertBookInLibrary({ title, url, totalPages, pageP1 = 0, pageP2 = 0 }) {
+            if(!userId || !url) return;
+            const existing = readingLibrary.find(b => b.url === url || b.title.toLowerCase() === title.toLowerCase());
+            if(existing) {
+                await updateDoc(doc(db,'artifacts',appId,'users',userId,'reading_library',existing.id), {
+                    title,
+                    url,
+                    totalPages: totalPages || existing.totalPages || 0,
+                    pageP1,
+                    pageP2,
+                    updatedAt: Date.now()
+                });
+            } else {
+                await addDoc(collection(db,'artifacts',appId,'users',userId,'reading_library'), {
+                    title,
+                    url,
+                    totalPages: totalPages || 0,
+                    pageP1,
+                    pageP2,
+                    createdAt: Date.now(),
+                    updatedAt: Date.now()
+                });
+            }
+        }
+
         bindEvent('reading-book-form', 'submit', async (e) => {
             e.preventDefault();
             if(!userId) return;
@@ -1057,13 +998,96 @@
                 title,
                 url,
                 totalPages,
-                pageP1: readingSession.pageP1 || 0,
-                pageP2: readingSession.pageP2 || 0,
+                pageP1: 0,
+                pageP2: 0,
                 updatedAt: Date.now()
             }, { merge: true });
 
-            showToast(`Livro "${title}" definido na Sala de Leitura! 📚`);
+            await upsertBookInLibrary({ title, url, totalPages, pageP1: 0, pageP2: 0 });
+            showToast(`"${title}" guardado na biblioteca e aberto! 📚`);
         });
+
+        window.openBookFromLibrary = async (bookId) => {
+            if(!userId) return;
+            const book = readingLibrary.find(b => b.id === bookId);
+            if(!book) return;
+
+            await setDoc(doc(db,'artifacts',appId,'users',userId,'reading','current_book'), {
+                title: book.title,
+                url: book.url,
+                totalPages: book.totalPages || 0,
+                pageP1: book.pageP1 || 0,
+                pageP2: book.pageP2 || 0,
+                updatedAt: Date.now()
+            }, { merge: true });
+
+            showToast(`A abrir "${book.title}"... 📖`);
+        };
+
+        window.deleteBookFromLibrary = async (bookId) => {
+            if(userId && confirm("Remover este livro da biblioteca?")) {
+                await deleteDoc(doc(db,'artifacts',appId,'users',userId,'reading_library',bookId));
+                showToast("Livro removido da biblioteca.", "info");
+            }
+        };
+
+        function renderReadingLibrary() {
+            const listEl = document.getElementById('reading-library-list');
+            const countEl = document.getElementById('reading-library-count');
+            if(!listEl) return;
+            if(countEl) countEl.textContent = `${readingLibrary.length} ${readingLibrary.length === 1 ? 'livro' : 'livros'}`;
+
+            if(readingLibrary.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-slate-400 italic py-2">Nenhum livro salvo ainda. Adiciona um livro acima para ficar na biblioteca.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = readingLibrary.map(b => {
+                const isCurrent = readingSession.url && b.url === readingSession.url;
+                return `
+                <div class="p-3 rounded-xl border ${isCurrent ? 'bg-violet-50/80 dark:bg-violet-900/25 border-violet-300 dark:border-violet-700' : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700'} flex items-center justify-between gap-2">
+                    <div class="min-w-0 flex-1">
+                        <p class="text-xs font-bold text-slate-800 dark:text-white truncate">${b.title}</p>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400">
+                            ${isCurrent ? '<span class="text-violet-600 dark:text-violet-400 font-bold">● A ler agora</span>' : `Págs: ${b.pageP1 || 0} / ${b.pageP2 || 0}${b.totalPages ? ` de ${b.totalPages}` : ''}`}
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="openBookFromLibrary('${b.id}')" class="px-2.5 py-1 rounded-lg ${isCurrent ? 'bg-violet-200 dark:bg-violet-800 text-violet-900 dark:text-violet-100' : 'bg-violet-600 hover:bg-violet-700 text-white'} text-[11px] font-bold transition-colors">
+                            ${isCurrent ? 'Ativo' : 'Ler'}
+                        </button>
+                        <button type="button" onclick="deleteBookFromLibrary('${b.id}')" class="p-1 text-slate-400 hover:text-rose-500 transition-colors" title="Remover da biblioteca">
+                            <i class="ph-fill ph-trash text-sm"></i>
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function syncFullscreenButtonUI() {
+            const stageEl = document.getElementById('reading-stage-box');
+            const labelEl = document.getElementById('label-reader-fullscreen');
+            const iconEl = document.getElementById('icon-reader-fullscreen');
+            const isFs = !!(document.fullscreenElement && stageEl && document.fullscreenElement === stageEl);
+            if(labelEl) labelEl.textContent = isFs ? 'Sair da Tela Cheia' : 'Tela Cheia';
+            if(iconEl) iconEl.className = isFs ? 'ph-bold ph-arrows-in-simple' : 'ph-bold ph-arrows-out-simple';
+        }
+
+        window.toggleReaderFullscreen = async () => {
+            const stageEl = document.getElementById('reading-stage-box');
+            if(!stageEl) return;
+            try {
+                if(!document.fullscreenElement) {
+                    if(stageEl.requestFullscreen) {
+                        await stageEl.requestFullscreen();
+                    }
+                } else if(document.exitFullscreen) {
+                    await document.exitFullscreen();
+                }
+            } catch(e) {
+                showToast("Não foi possível alternar a tela cheia neste dispositivo.", "info");
+            }
+        };
 
         window.setReaderPage = async (partnerKey, newVal) => {
             if(!userId) return;
@@ -1073,10 +1097,23 @@
                 pageNum = readingSession.totalPages;
             }
             const field = partnerKey === 'p1' ? 'pageP1' : 'pageP2';
+            const updatedP1 = partnerKey === 'p1' ? pageNum : (readingSession.pageP1 || 0);
+            const updatedP2 = partnerKey === 'p2' ? pageNum : (readingSession.pageP2 || 0);
+
             await setDoc(doc(db,'artifacts',appId,'users',userId,'reading','current_book'), {
                 [field]: pageNum,
                 updatedAt: Date.now()
             }, { merge: true });
+
+            if(readingSession.url) {
+                await upsertBookInLibrary({
+                    title: readingSession.title || 'Livro Atual',
+                    url: readingSession.url,
+                    totalPages: readingSession.totalPages || 0,
+                    pageP1: updatedP1,
+                    pageP2: updatedP2
+                });
+            }
         };
 
         window.adjustReaderPage = async (partnerKey, delta) => {
@@ -1455,8 +1492,31 @@
         };
 
         /* =========================================================================
-           4. MURAL DE CARINHOS & LEMBRETES CURTOS ❤️📌
+           4. MURAL DE CARINHOS & LEMBRETES CURTOS (EXPIRAÇÃO DE 7 DIAS EM NÃO IMPORTANTES) ❤️📌
            ========================================================================= */
+        function isCarinhoExpired(c) {
+            if(c.category === 'importante') return false;
+            if(!c.createdAt) return false;
+            return (Date.now() - c.createdAt) >= SEVEN_DAYS_MS;
+        }
+
+        function getCarinhoDaysLeft(c) {
+            if(c.category === 'importante' || !c.createdAt) return null;
+            const remainingMs = SEVEN_DAYS_MS - (Date.now() - c.createdAt);
+            return Math.max(0, Math.ceil(remainingMs / (24 * 60 * 60 * 1000)));
+        }
+
+        async function cleanupExpiredCarinhos(list) {
+            if(!userId) return;
+            for(const item of list) {
+                if(isCarinhoExpired(item) && item.id) {
+                    try {
+                        await deleteDoc(doc(db,'artifacts',appId,'users',userId,'carinhos',item.id));
+                    } catch(e) {}
+                }
+            }
+        }
+
         bindEvent('carinho-form', 'submit', async (e) => {
             e.preventDefault();
             if(!userId) return;
@@ -1472,7 +1532,7 @@
                 createdAt: Date.now()
             });
             document.getElementById('carinho-text').value = '';
-            showToast(cat === 'amor' ? "Carinho publicado no mural! ❤️" : "Lembrete importante fixado! 📌");
+            showToast(cat === 'amor' ? "Carinho publicado no mural (válido por 7 dias)! ❤️" : "Lembrete importante fixado! 📌");
         });
 
         window.sendQuickLoveNote = async () => {
@@ -1491,7 +1551,7 @@
                 text: randomMsg,
                 createdAt: Date.now()
             });
-            showToast("Surpresa romântica enviada! ❤️✨");
+            showToast("Surpresa romântica enviada (válida por 7 dias)! ❤️✨");
         };
 
         window.deleteCarinho = async (id) => {
@@ -1509,13 +1569,14 @@
             }
             list.innerHTML = carinhosList.map(c => {
                 const isAmor = c.category === 'amor';
+                const daysLeft = getCarinhoDaysLeft(c);
                 const cardBg = isAmor
                     ? 'bg-gradient-to-br from-rose-50 to-pink-50 dark:from-rose-900/25 dark:to-pink-900/20 border-rose-200 dark:border-rose-800/50'
                     : 'bg-gradient-to-br from-amber-50 to-yellow-50 dark:from-amber-900/25 dark:to-yellow-900/20 border-amber-200 dark:border-amber-800/50';
                 return `
                 <div class="p-5 rounded-2xl border ${cardBg} shadow-sm flex flex-col justify-between gap-3 relative group transition-transform hover:-translate-y-0.5">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full ${isAmor ? 'bg-rose-500 text-white' : 'bg-amber-500 text-white'}">${isAmor ? '❤️ Amor & Carinho' : '📌 Importante'}</span>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full ${isAmor ? 'bg-rose-500 text-white' : 'bg-amber-500 text-white'}">${isAmor ? `❤️ Amor • ${daysLeft}d restantes` : '📌 Importante • Fixo'}</span>
                         <button onclick="deleteCarinho('${c.id}')" class="text-slate-400 hover:text-rose-600 transition-colors"><i class="ph-fill ph-trash"></i></button>
                     </div>
                     <p class="text-sm font-medium text-slate-800 dark:text-slate-100 leading-relaxed whitespace-pre-line">"${c.text}"</p>
@@ -2278,15 +2339,15 @@
            MODO TUTORIAL COMPETENTE (12 PASSOS POR TODO O APLICATIVO + DESATIVAR DE VEZ)
            ========================================================================= */
         const tutorialSteps = [
-            { tab: 'tab-cofre', target: 'tut-tabs', title: '1. Bem-vindos à Versátil Trade V4.2!', text: 'Esta barra de navegação dá acesso rápido às 10 áreas do vosso ecossistema empresarial, pessoal e de conexão. Vamos fazer um tour completo!' },
+            { tab: 'tab-cofre', target: 'tut-tabs', title: '1. Bem-vindos à Versátil Trade V4.3!', text: 'Esta barra de navegação dá acesso rápido às 10 áreas do vosso ecossistema empresarial, pessoal e de conexão. Vamos fazer um tour completo!' },
             { tab: 'tab-cofre', target: 'tut-saldo', title: '2. Cofre & Dízimo Automático', text: 'Aqui acompanham o Saldo Real disponível em caixa, o Saldo Contabilístico (incluindo valores na rua) e os 10% sagrados do Dízimo.' },
             { tab: 'tab-cofre', target: 'tut-nova-mov', title: '3. Registo de Caixa', text: 'Lança entradas e saídas em segundos. Nas entradas, podes marcar para separar automaticamente os 10% do Dízimo.' },
             { tab: 'tab-pedidos', target: 'tut-pedidos-main', title: '4. Gestão de Pedidos & Clientes', text: 'Cria encomendas com valor, data e local. Quando moves um pedido para a coluna "Entregues", o valor entra sozinho no Cofre!' },
             { tab: 'tab-dividas', target: 'tut-dividas-main', title: '5. Controlo de Empréstimos e Dívidas', text: 'Distingue empréstimos de Negócio (com juros e multa apenas sobre o valor bruto) de Amigos. Ao liquidar, atualiza o Cofre.' },
             { tab: 'tab-metas', target: 'tut-metas-main', title: '6. Metas Diárias (Josemar & Kiriana)', text: 'Organiza as tarefas de cada sócio por data, guarda metas fixas com a estrela ⭐ e adia até 2 vezes quando necessário.' },
             { tab: 'tab-saude', target: 'tut-saude-main', title: '7. Saúde, Skincare 60 Dias & Nutrição', text: 'Edita qualquer dia do calendário de 60 dias (foco nas Quartas e Sábados), cria metas de treino para ambos e planeia Matabicho, Almoço e Jantar com alarmes!' },
-            { tab: 'tab-carinhos', target: 'tut-carinhos-main', title: '8. Mural de Carinhos & Lembretes ❤️', text: 'O vosso espaço especial para colar post-its de tarefas importantes e mensagens românticas para celebrar o vosso amor todos os dias!' },
-            { tab: 'tab-leitura', target: 'tut-leitura-main', title: '9. Sala de Leitura em Tempo Real 📚', text: 'Leiam PDFs do vosso Google Drive juntos, acompanhem quem está em qual página em tempo real e guardem citações favoritas.' },
+            { tab: 'tab-carinhos', target: 'tut-carinhos-main', title: '8. Mural de Carinhos & Lembretes ❤️', text: 'Bilhetes de carinho duram 7 dias e lembretes importantes ficam fixos para celebrarem o vosso amor todos os dias!' },
+            { tab: 'tab-leitura', target: 'tut-leitura-main', title: '9. Sala de Leitura em Tempo Real 📚', text: 'Alternem livros da biblioteca com um clique, leiam em tela cheia no próprio app e acompanhem as páginas em tempo real.' },
             { tab: 'tab-alambamento', target: 'tut-alambamento-main', title: '10. O Nosso Alambamento 💍', text: 'Controla item por item as compras da cerimónia (Família do Pai, Mãe, Bebidas e Dote) com barra de progresso em tempo real.' },
             { tab: 'tab-redes', target: 'tut-redes-main', title: '11. Marketing & Redes Sociais', text: 'Guarda ideias de Reels e campanhas e acede rapidamente ao Instagram, Facebook, TikTok, Canva e WhatsApp Business.' },
             { tab: 'tab-precificacao', target: 'tut-calc-main', title: '12. Calculadora & Central de Configurações ⚙️', text: 'Calcula o preço ideal de venda por lote! E lembra-te: lá em cima no botão ⚙️ Configurações encontras o PDF Mensal, Alarmes Sonoros, Backup, Sair e a Boia do Tutorial!' }
