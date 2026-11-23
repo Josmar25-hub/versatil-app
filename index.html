@@ -878,23 +878,33 @@
             setInterval(checkActivityAlarms, 25000);
         }
         
-        document.getElementById('pinDefaults').addEventListener('change', (e) => {
-            localStorage.setItem('versatil_pin_defaults', e.target.checked);
-            if(e.target.checked) {
-                localStorage.setItem('versatil_def_duration', document.getElementById('duration').value);
-                localStorage.setItem('versatil_def_interest', document.getElementById('interest').value);
-                localStorage.setItem('versatil_def_penalty', document.getElementById('penaltyRate').value);
-                showToast("Padrões fixados! ✅");
+        const pinDefaultsEl = document.getElementById('pinDefaults');
+if (pinDefaultsEl) {
+    pinDefaultsEl.addEventListener('change', (e) => {
+        localStorage.setItem('versatil_pin_defaults', e.target.checked);
+        if (e.target.checked) {
+            const durEl = document.getElementById('duration');
+            const intEl = document.getElementById('interest');
+            const penEl = document.getElementById('penaltyRate');
+            if (durEl) localStorage.setItem('versatil_def_duration', durEl.value);
+            if (intEl) localStorage.setItem('versatil_def_interest', intEl.value);
+            if (penEl) localStorage.setItem('versatil_def_penalty', penEl.value);
+            showToast("Padrões fixados! ✅");
+        }
+    });
+}
+
+['duration', 'interest', 'penaltyRate'].forEach((id) => {
+    const fieldEl = document.getElementById(id);
+    if (fieldEl) {
+        fieldEl.addEventListener('input', () => {
+            const currentPin = document.getElementById('pinDefaults');
+            if (currentPin && currentPin.checked) {
+                localStorage.setItem('versatil_def_' + id, fieldEl.value);
             }
         });
-        
-        ['duration', 'interest', 'penaltyRate'].forEach(id => {
-            document.getElementById(id).addEventListener('input', () => {
-                if(document.getElementById('pinDefaults').checked) {
-                    localStorage.setItem('versatil_def_' + id, document.getElementById(id).value);
-                }
-            });
-        });
+    }
+});
 
         document.getElementById('login-form').addEventListener('submit',async(e)=>{e.preventDefault();try{await signInWithEmailAndPassword(auth,document.getElementById('login-email').value,document.getElementById('login-password').value);showToast("Bem-vindo!");}catch(e){showToast("Erro login","error");}}); 
         window.logoutApp=async()=>{await signOut(auth);showToast("Sessão terminada");};
