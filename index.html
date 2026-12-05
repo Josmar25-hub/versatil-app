@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Versátil Trade App - V4.4</title>
+    <title>Versátil Trade App - V4.5</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <!-- Biblioteca html2pdf.js para Geração do Relatório Mensal em PDF -->
@@ -472,7 +472,7 @@
                     <div class="absolute -right-5 -top-10 opacity-15"><i class="ph-fill ph-heart text-[15rem]"></i></div>
                     <div class="relative z-10 max-w-2xl">
                         <h2 class="text-2xl sm:text-3xl font-bold mb-2">Mural de Carinhos & Lembretes ❤️</h2>
-                        <p class="text-rose-100 text-sm sm:text-base">Para nunca esquecermos as coisas importantes da rotina e, acima de tudo, lembrarmos todos os dias que nos amamos! Mensagens de carinho expiram em 7 dias; as importantes ficam fixas. 😉😏</p>
+                        <p class="text-rose-100 text-sm sm:text-base">Mensagens de carinho expiram em 7 dias; as importantes ficam fixas, e podes clicar na estrela ⭐ para guardar as tuas favoritas nas <strong>Mensagens Fofas</strong>! 😉😏</p>
                     </div>
                 </div>
 
@@ -495,6 +495,10 @@
                                 <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Mensagem ou Lembrete Curto</label>
                                 <textarea id="carinho-text" required rows="3" placeholder="Ex: Orgulho enorme na mulher e sócia incrível que és! Amo-te mil milhões ❤️..." class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none dark:text-white resize-none"></textarea>
                             </div>
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-pink-50/70 dark:bg-pink-900/20 border border-pink-200/70 dark:border-pink-800/40 cursor-pointer">
+                                <input type="checkbox" id="carinho-fav-initial" class="w-4 h-4 accent-pink-600 rounded cursor-pointer">
+                                <span class="text-xs font-bold text-pink-700 dark:text-pink-300">⭐ Guardar logo nas Mensagens Fofas (não expira)</span>
+                            </label>
                             <button type="submit" class="w-full bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 text-white font-bold py-3 rounded-xl shadow-md transition-all">Colar no Mural 💌</button>
                         </form>
 
@@ -503,7 +507,34 @@
                         </button>
                     </div>
 
-                    <div class="lg:col-span-2">
+                    <div class="lg:col-span-2 flex flex-col gap-5">
+                        <!-- Secção Dedicada: Mensagens Fofas Guardadas (Favoritas) -->
+                        <div class="bg-gradient-to-br from-pink-50/90 via-rose-50/80 to-purple-50/80 dark:from-pink-950/35 dark:via-rose-950/25 dark:to-purple-950/25 rounded-2xl border border-pink-200/80 dark:border-pink-800/50 p-5 shadow-sm">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-8 h-8 rounded-xl bg-pink-500 text-white flex items-center justify-center shadow-sm"><i class="ph-fill ph-sparkle text-lg"></i></span>
+                                    <div>
+                                        <h3 class="font-bold text-sm sm:text-base text-pink-900 dark:text-pink-200">💖 Mensagens Fofas Guardadas</h3>
+                                        <p class="text-[11px] text-pink-700/80 dark:text-pink-300/75">As vossas declarações favoritas ficam eternizadas aqui e não expiram em 7 dias.</p>
+                                    </div>
+                                </div>
+                                <span id="mensagens-fofas-count" class="text-xs font-extrabold bg-pink-500 text-white px-2.5 py-1 rounded-full shrink-0">0</span>
+                            </div>
+                            <div id="mensagens-fofas-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                        </div>
+
+                        <!-- Filtros do Mural Geral -->
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">📋 Mural Geral de Bilhetes</h4>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="setCarinhosFilter('all')" id="filter-carinho-all" class="carinho-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500 text-white shadow-sm transition-all">Todos</button>
+                                <button type="button" onclick="setCarinhosFilter('amor')" id="filter-carinho-amor" class="carinho-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all">❤️ Amor (7d)</button>
+                                <button type="button" onclick="setCarinhosFilter('importante')" id="filter-carinho-importante" class="carinho-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all">📌 Importantes</button>
+                                <button type="button" onclick="setCarinhosFilter('fofas')" id="filter-carinho-fofas" class="carinho-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all">💖 Só Fofas</button>
+                            </div>
+                        </div>
+
+                        <!-- Lista do Mural Geral -->
                         <div id="carinhos-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
                     </div>
                 </div>
@@ -838,7 +869,7 @@
 
         const firebaseConfig = { apiKey: "AIzaSyDq53wI-1fmNUk8uQ86rmZysRYL2Ul8TGk", authDomain: "versatil-trade-app.firebaseapp.com", projectId: "versatil-trade-app", storageBucket: "versatil-trade-app.firebasestorage.app", messagingSenderId: "853767169314", appId: "1:853767169314:web:727f6a5e2795478647717b" };
         let app, db, auth, userId, records=[], cofreRecords=[], goals=[], pedidos=[], posts=[], favoriteGoals=[], alambamentoQtd={}, healthProducts=[];
-        let skincareSchedule={}, mealPlans={}, carinhosList=[];
+        let skincareSchedule={}, mealPlans={}, carinhosList=[], carinhoFilter='all';
         let readingSession = { title: '', url: '', totalPages: 0, pageP1: 0, pageP2: 0 };
         let readingLibrary = [];
         let readingNotes = [];
@@ -884,6 +915,7 @@
             if(tabId === 'tab-dividas') updateFinanceDashboard();
             if(tabId === 'tab-pedidos') renderPedidos();
             if(tabId === 'tab-metas') renderGoals();
+            if(tabId === 'tab-carinhos') renderCarinhos();
             if(tabId === 'tab-leitura') { renderReadingUI(); renderReadingLibrary(); renderReadingNotes(); }
         };
 
@@ -1372,7 +1404,7 @@
         }
 
         /* =========================================================================
-           1. CALENDÁRIO DE SKINCARE (60 DIAS EDITÁVEIS + AUTO-PRUNE > 60 DIAS)
+1. CALENDÁRIO DE SKINCARE (60 DIAS EDITÁVEIS + AUTO-PRUNE > 60 DIAS)
            ========================================================================= */
         async function cleanupOldSkincare() {
             if(!userId) return;
@@ -1510,7 +1542,7 @@
         };
 
         /* =========================================================================
-           2. EXERCÍCIOS FÍSICOS PARTILHADOS (JOSEMAR & KIRIANA)
+2. EXERCÍCIOS FÍSICOS PARTILHADOS (JOSEMAR & KIRIANA)
            ========================================================================= */
         window.adicionarTreinoMeta = async () => {
             if(!userId) return;
@@ -1551,7 +1583,7 @@
         };
 
         /* =========================================================================
-           3. PLANO ALIMENTAR E DICAS ONLINE AUTOMÁTICAS
+3. PLANO ALIMENTAR E DICAS ONLINE AUTOMÁTICAS
            ========================================================================= */
         function loadMealPlanForSelectedDate() {
             const mealDateEl = document.getElementById('meal-plan-date');
@@ -1643,16 +1675,17 @@
         };
 
         /* =========================================================================
-           4. MURAL DE CARINHOS & LEMBRETES CURTOS (EXPIRAÇÃO DE 7 DIAS EM NÃO IMPORTANTES) ❤️📌
+4. MURAL DE CARINHOS & LEMBRETES CURTOS (FAVORITAS EM "MENSAGENS FOFAS" + 7 DIAS) ❤️📌⭐
            ========================================================================= */
         function isCarinhoExpired(c) {
+            if(c.isFavorite) return false;
             if(c.category === 'importante') return false;
             if(!c.createdAt) return false;
             return (Date.now() - c.createdAt) >= SEVEN_DAYS_MS;
         }
 
         function getCarinhoDaysLeft(c) {
-            if(c.category === 'importante' || !c.createdAt) return null;
+            if(c.isFavorite || c.category === 'importante' || !c.createdAt) return null;
             const remainingMs = SEVEN_DAYS_MS - (Date.now() - c.createdAt);
             return Math.max(0, Math.ceil(remainingMs / (24 * 60 * 60 * 1000)));
         }
@@ -1668,22 +1701,62 @@
             }
         }
 
+        window.toggleFavoriteCarinho = async (id, currentFavState) => {
+            if(!userId) return;
+            const nextFav = !currentFavState;
+            try {
+                await updateDoc(doc(db,'artifacts',appId,'users',userId,'carinhos',id), {
+                    isFavorite: nextFav,
+                    favoritedAt: nextFav ? Date.now() : null
+                });
+                showToast(
+                    nextFav
+                        ? "Guardada nas Mensagens Fofas! 💖⭐"
+                        : "Removida das Mensagens Fofas.",
+                    nextFav ? "success" : "info"
+                );
+            } catch(e) {
+                showToast("Não foi possível atualizar a mensagem.", "error");
+            }
+        };
+
+        window.setCarinhosFilter = (filterKey) => {
+            carinhoFilter = filterKey;
+            document.querySelectorAll('.carinho-filter-btn').forEach(btn => {
+                btn.className = 'carinho-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all';
+            });
+            const activeBtn = document.getElementById(`filter-carinho-${filterKey}`);
+            if(activeBtn) {
+                activeBtn.className = 'carinho-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500 text-white shadow-sm transition-all';
+            }
+            renderCarinhos();
+        };
+
         bindEvent('carinho-form', 'submit', async (e) => {
             e.preventDefault();
             if(!userId) return;
             const cat = document.querySelector('input[name="carinho-cat"]:checked').value;
             const author = document.getElementById('carinho-author').value;
             const text = document.getElementById('carinho-text').value.trim();
+            const isFavEl = document.getElementById('carinho-fav-initial');
+            const isFavorite = !!(isFavEl && isFavEl.checked);
             if(!text) return;
 
             await addDoc(collection(db,'artifacts',appId,'users',userId,'carinhos'), {
                 category: cat,
                 author,
                 text,
+                isFavorite,
+                favoritedAt: isFavorite ? Date.now() : null,
                 createdAt: Date.now()
             });
             document.getElementById('carinho-text').value = '';
-            showToast(cat === 'amor' ? "Carinho publicado no mural (válido por 7 dias)! ❤️" : "Lembrete importante fixado! 📌");
+            if(isFavEl) isFavEl.checked = false;
+            showToast(
+                isFavorite
+                    ? "Publicada e guardada nas Mensagens Fofas! 💖⭐"
+                    : (cat === 'amor' ? "Carinho publicado no mural (válido por 7 dias)! ❤️" : "Lembrete importante fixado! 📌")
+            );
         });
 
         window.sendQuickLoveNote = async () => {
@@ -1700,9 +1773,10 @@
                 category: 'amor',
                 author,
                 text: randomMsg,
+                isFavorite: false,
                 createdAt: Date.now()
             });
-            showToast("Surpresa romântica enviada (válida por 7 dias)! ❤️✨");
+            showToast("Surpresa romântica enviada (clica na ⭐ se quiseres guardar nas Mensagens Fofas)! ❤️✨");
         };
 
         window.deleteCarinho = async (id) => {
@@ -1711,24 +1785,89 @@
             }
         };
 
-        function renderCarinhos() {
-            const list = document.getElementById('carinhos-list');
-            if(!list) return;
-            if(carinhosList.length === 0) {
-                list.innerHTML = `<div class="col-span-full text-center p-10 border-2 border-dashed border-rose-200 dark:border-slate-700 rounded-2xl text-slate-400"><i class="ph-fill ph-heart text-4xl text-rose-400 mb-2"></i><p class="text-sm font-bold dark:text-white">O vosso mural ainda está vazio!</p><p class="text-xs">Deixa o primeiro carinho ou lembrete importante ao lado. 😉</p></div>`;
+        function renderMensagensFofasSection() {
+            const fofasContainer = document.getElementById('mensagens-fofas-list');
+            const fofasCount = document.getElementById('mensagens-fofas-count');
+            if(!fofasContainer) return;
+
+            const favorites = carinhosList
+                .filter(c => !!c.isFavorite)
+                .sort((a, b) => (b.favoritedAt || b.createdAt || 0) - (a.favoritedAt || a.createdAt || 0));
+
+            if(fofasCount) fofasCount.textContent = favorites.length;
+
+            if(favorites.length === 0) {
+                fofasContainer.innerHTML = `<div class="col-span-full text-center py-4 px-3 rounded-xl border border-dashed border-pink-300/80 dark:border-pink-800/50 text-xs text-pink-700/75 dark:text-pink-300/75">Ainda não há mensagens fofas favoritadas. Clica na estrela <strong>⭐</strong> em qualquer bilhete abaixo para guardar aqui para sempre!</div>`;
                 return;
             }
-            list.innerHTML = carinhosList.map(c => {
+
+            fofasContainer.innerHTML = favorites.map(c => `
+                <div class="p-4 rounded-xl bg-white/90 dark:bg-slate-900/85 border border-pink-200 dark:border-pink-800/60 shadow-sm flex flex-col justify-between gap-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-white">💖 Mensagem Fofa</span>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="toggleFavoriteCarinho('${c.id}', true)" title="Remover das Mensagens Fofas" class="text-amber-500 hover:text-slate-400 transition-colors p-0.5">
+                                <i class="ph-fill ph-star text-base"></i>
+                            </button>
+                            <button type="button" onclick="deleteCarinho('${c.id}')" title="Apagar bilhete" class="text-slate-400 hover:text-rose-600 transition-colors p-0.5">
+                                <i class="ph-fill ph-trash text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 leading-relaxed whitespace-pre-line">"${c.text}"</p>
+                    <div class="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 pt-1.5 border-t border-pink-100 dark:border-pink-900/40">
+                        <span class="font-bold text-pink-700 dark:text-pink-300">${c.author || 'Parceiro(a)'}</span>
+                        <span>${new Date(c.createdAt).toLocaleDateString()}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderCarinhos() {
+            renderMensagensFofasSection();
+
+            const list = document.getElementById('carinhos-list');
+            if(!list) return;
+
+            const filteredList = carinhosList.filter(c => {
+                if(carinhoFilter === 'amor') return c.category === 'amor';
+                if(carinhoFilter === 'importante') return c.category === 'importante';
+                if(carinhoFilter === 'fofas') return !!c.isFavorite;
+                return true;
+            });
+
+            if(filteredList.length === 0) {
+                list.innerHTML = `<div class="col-span-full text-center p-10 border-2 border-dashed border-rose-200 dark:border-slate-700 rounded-2xl text-slate-400"><i class="ph-fill ph-heart text-4xl text-rose-400 mb-2"></i><p class="text-sm font-bold dark:text-white">${carinhosList.length === 0 ? 'O vosso mural ainda está vazio!' : 'Nenhum bilhete neste filtro.'}</p><p class="text-xs">Deixa o primeiro carinho ou lembrete importante ao lado. 😉</p></div>`;
+                return;
+            }
+            list.innerHTML = filteredList.map(c => {
                 const isAmor = c.category === 'amor';
+                const isFav = !!c.isFavorite;
                 const daysLeft = getCarinhoDaysLeft(c);
-                const cardBg = isAmor
-                    ? 'bg-gradient-to-br from-rose-50 to-pink-50 dark:from-rose-900/25 dark:to-pink-900/20 border-rose-200 dark:border-rose-800/50'
-                    : 'bg-gradient-to-br from-amber-50 to-yellow-50 dark:from-amber-900/25 dark:to-yellow-900/20 border-amber-200 dark:border-amber-800/50';
+                const cardBg = isFav
+                    ? 'bg-gradient-to-br from-pink-50 via-rose-50 to-purple-50 dark:from-pink-900/30 dark:to-purple-900/20 border-pink-300 dark:border-pink-700/70'
+                    : (isAmor
+                        ? 'bg-gradient-to-br from-rose-50 to-pink-50 dark:from-rose-900/25 dark:to-pink-900/20 border-rose-200 dark:border-rose-800/50'
+                        : 'bg-gradient-to-br from-amber-50 to-yellow-50 dark:from-amber-900/25 dark:to-yellow-900/20 border-amber-200 dark:border-amber-800/50');
+                const badgeText = isFav
+                    ? '💖 Fofa • Guardada'
+                    : (isAmor ? `❤️ Amor • ${daysLeft}d restantes` : '📌 Importante • Fixo');
+                const badgeClass = isFav
+                    ? 'bg-pink-600 text-white'
+                    : (isAmor ? 'bg-rose-500 text-white' : 'bg-amber-500 text-white');
+
                 return `
                 <div class="p-5 rounded-2xl border ${cardBg} shadow-sm flex flex-col justify-between gap-3 relative group transition-transform hover:-translate-y-0.5">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full ${isAmor ? 'bg-rose-500 text-white' : 'bg-amber-500 text-white'}">${isAmor ? `❤️ Amor • ${daysLeft}d restantes` : '📌 Importante • Fixo'}</span>
-                        <button onclick="deleteCarinho('${c.id}')" class="text-slate-400 hover:text-rose-600 transition-colors"><i class="ph-fill ph-trash"></i></button>
+                        <span class="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full ${badgeClass}">${badgeText}</span>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="toggleFavoriteCarinho('${c.id}', ${isFav})" title="${isFav ? 'Remover das Mensagens Fofas' : 'Favoritar nas Mensagens Fofas'}" class="${isFav ? 'text-amber-500' : 'text-slate-400 hover:text-amber-500'} transition-colors p-1">
+                                <i class="${isFav ? 'ph-fill' : 'ph-bold'} ph-star text-base"></i>
+                            </button>
+                            <button type="button" onclick="deleteCarinho('${c.id}')" title="Apagar bilhete" class="text-slate-400 hover:text-rose-600 transition-colors p-1">
+                                <i class="ph-fill ph-trash"></i>
+                            </button>
+                        </div>
                     </div>
                     <p class="text-sm font-medium text-slate-800 dark:text-slate-100 leading-relaxed whitespace-pre-line">"${c.text}"</p>
                     <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 pt-2 border-t border-black/5 dark:border-white/5">
@@ -1740,7 +1879,7 @@
         }
 
         /* =========================================================================
-           5. NOTIFICAÇÕES COM SOM (DENTRO DE CONFIGURAÇÕES)
+5. NOTIFICAÇÕES COM SOM (DENTRO DE CONFIGURAÇÕES)
            ========================================================================= */
         window.playAlarmSound = (forcePlay = false) => {
             if(!soundNotificationsEnabled && !forcePlay) return;
@@ -1859,7 +1998,7 @@
         }
 
         /* =========================================================================
-           6. RELATÓRIO GERAL MENSAL EM PDF + ALERTA DE FIM DE MÊS
+6. RELATÓRIO GERAL MENSAL EM PDF + ALERTA DE FIM DE MÊS
            ========================================================================= */
         function checkMonthlyReportBanner() {
             const now = new Date();
@@ -2507,14 +2646,14 @@
            MODO TUTORIAL COMPETENTE (12 PASSOS POR TODO O APLICATIVO + DESATIVAR DE VEZ)
            ========================================================================= */
         const tutorialSteps = [
-            { tab: 'tab-cofre', target: 'tut-tabs', title: '1. Bem-vindos à Versátil Trade V4.4!', text: 'Esta barra de navegação dá acesso rápido às 10 áreas do vosso ecossistema empresarial, pessoal e de conexão. Vamos fazer um tour completo!' },
+            { tab: 'tab-cofre', target: 'tut-tabs', title: '1. Bem-vindos à Versátil Trade V4.5!', text: 'Esta barra de navegação dá acesso rápido às 10 áreas do vosso ecossistema empresarial, pessoal e de conexão. Vamos fazer um tour completo!' },
             { tab: 'tab-cofre', target: 'tut-saldo', title: '2. Cofre & Dízimo Automático', text: 'Aqui acompanham o Saldo Real disponível em caixa, o Saldo Contabilístico (incluindo valores na rua) e os 10% sagrados do Dízimo.' },
             { tab: 'tab-cofre', target: 'tut-nova-mov', title: '3. Registo de Caixa', text: 'Lança entradas e saídas em segundos. Nas entradas, podes marcar para separar automaticamente os 10% do Dízimo.' },
             { tab: 'tab-pedidos', target: 'tut-pedidos-main', title: '4. Gestão de Pedidos & Clientes', text: 'Cria encomendas com valor, data e local. Quando moves um pedido para a coluna "Entregues", o valor entra sozinho no Cofre!' },
             { tab: 'tab-dividas', target: 'tut-dividas-main', title: '5. Controlo de Empréstimos e Dívidas', text: 'Distingue empréstimos de Negócio (com juros e multa apenas sobre o valor bruto) de Amigos. Ao liquidar, atualiza o Cofre.' },
             { tab: 'tab-metas', target: 'tut-metas-main', title: '6. Metas Diárias (Josemar & Kiriana)', text: 'Organiza as tarefas de cada sócio por data, guarda metas fixas com a estrela ⭐ e adia até 2 vezes quando necessário.' },
             { tab: 'tab-saude', target: 'tut-saude-main', title: '7. Saúde, Skincare 60 Dias & Nutrição', text: 'Edita qualquer dia do calendário de 60 dias (foco nas Quartas e Sábados), cria metas de treino para ambos e planeia Matabicho, Almoço e Jantar com alarmes!' },
-            { tab: 'tab-carinhos', target: 'tut-carinhos-main', title: '8. Mural de Carinhos & Lembretes ❤️', text: 'Bilhetes de carinho duram 7 dias e lembretes importantes ficam fixos para celebrarem o vosso amor todos os dias!' },
+            { tab: 'tab-carinhos', target: 'tut-carinhos-main', title: '8. Mural de Carinhos & Mensagens Fofas ❤️⭐', text: 'Bilhetes de carinho duram 7 dias, lembretes importantes ficam fixos, e podes favoritar qualquer declaração na estrela ⭐ para eternizá-la nas Mensagens Fofas!' },
             { tab: 'tab-leitura', target: 'tut-leitura-main', title: '9. Sala de Leitura em Tempo Real 📚', text: 'Alternem livros da biblioteca com um clique, ajustem o zoom, leiam em tela cheia no próprio app e acompanhem as páginas em tempo real.' },
             { tab: 'tab-alambamento', target: 'tut-alambamento-main', title: '10. O Nosso Alambamento 💍', text: 'Controla item por item as compras da cerimónia (Família do Pai, Mãe, Bebidas e Dote) com barra de progresso em tempo real.' },
             { tab: 'tab-redes', target: 'tut-redes-main', title: '11. Marketing & Redes Sociais', text: 'Guarda ideias de Reels e campanhas e acede rapidamente ao Instagram, Facebook, TikTok, Canva e WhatsApp Business.' },
