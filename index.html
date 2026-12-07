@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Versátil Trade App - V4.7</title>
+    <title>Versátil Trade App - V4.8</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <!-- Biblioteca html2pdf.js para Geração do Relatório Mensal em PDF -->
@@ -65,7 +65,6 @@
             <button onclick="skipTutorial(false)" title="Fechar agora" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 hover:text-rose-500 flex items-center justify-center"><i class="ph-bold ph-x"></i></button>
         </div>
 
-        <!-- Barra de Progresso do Tutorial -->
         <div class="w-full bg-slate-100 dark:bg-slate-700 h-1.5 rounded-full my-2 overflow-hidden">
             <div id="tutorial-progress-bar" class="bg-indigo-600 h-1.5 rounded-full transition-all duration-300" style="width: 8%"></div>
         </div>
@@ -87,15 +86,26 @@
         </div>
     </div>
 
-    <!-- Modal de Configurações (Central de Controlo Unificada) -->
+    <!-- Modal de Configurações (Central de Controlo Unificada + Aba Hardware) -->
     <div id="settings-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm transition-opacity p-4">
         <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl shadow-2xl w-full max-w-md border border-slate-100 dark:border-slate-700 flex flex-col max-h-[90vh]">
-            <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100 dark:border-slate-700">
+            <div class="flex items-center justify-between mb-3 pb-3 border-b border-slate-100 dark:border-slate-700">
                 <h3 class="text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2"><i class="ph-fill ph-gear text-indigo-500 text-xl"></i> Central de Configurações</h3>
                 <button onclick="closeSettings()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-500 hover:text-rose-500"><i class="ph-bold ph-x"></i></button>
             </div>
 
-            <div class="space-y-4 overflow-y-auto custom-scrollbar pr-1 flex-1">
+            <!-- Navegação Interna das Configurações: Geral vs Hardware -->
+            <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 dark:bg-slate-900 rounded-2xl mb-4 shrink-0">
+                <button type="button" id="btn-settings-tab-geral" onclick="switchSettingsTab('geral')" class="py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition-all flex items-center justify-center gap-1.5">
+                    <i class="ph-bold ph-sliders"></i> Geral
+                </button>
+                <button type="button" id="btn-settings-tab-hardware" onclick="switchSettingsTab('hardware')" class="py-2 rounded-xl text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-amber-600 transition-all flex items-center justify-center gap-1.5">
+                    <i class="ph-bold ph-cpu"></i> Hardware
+                </button>
+            </div>
+
+            <!-- ABA GERAL DAS CONFIGURAÇÕES -->
+            <div id="settings-panel-geral" class="space-y-4 overflow-y-auto custom-scrollbar pr-1 flex-1">
                 <!-- Secção 1: Nomes dos Sócios -->
                 <div class="p-3.5 bg-slate-50 dark:bg-slate-900/60 rounded-2xl border border-slate-200/70 dark:border-slate-700 space-y-3">
                     <p class="text-xs font-bold uppercase tracking-wider text-slate-400">👫 Perfil dos Sócios</p>
@@ -129,7 +139,7 @@
                     </button>
                 </div>
 
-                <!-- Secção 3: Boia do Modo Tutorial (Iniciar ou Desativar de Vez) -->
+                <!-- Secção 3: Boia do Modo Tutorial -->
                 <div class="p-3.5 bg-indigo-50/70 dark:bg-indigo-900/15 rounded-2xl border border-indigo-200/70 dark:border-indigo-800/40 space-y-2.5">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-2.5">
@@ -149,7 +159,7 @@
                     </button>
                 </div>
 
-                <!-- Secção 4: Documentos & Exportação (PDF Mensal + Backup JSON) -->
+                <!-- Secção 4: Documentos & Exportação -->
                 <div class="p-3.5 bg-slate-50 dark:bg-slate-900/60 rounded-2xl border border-slate-200/70 dark:border-slate-700 space-y-2.5">
                     <p class="text-xs font-bold uppercase tracking-wider text-slate-400">📂 Relatórios & Segurança de Dados</p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -167,6 +177,76 @@
                     <button type="button" onclick="closeSettings(); logoutApp();" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-md transition-colors flex items-center justify-center gap-2">
                         <i class="ph-bold ph-sign-out text-base"></i> Terminar Sessão (Sair da Conta)
                     </button>
+                </div>
+            </div>
+
+            <!-- ABA HARDWARE DAS CONFIGURAÇÕES (Ajuste de Prazo, Juros e Perdão de Multas em Curso) -->
+            <div id="settings-panel-hardware" class="hidden space-y-4 overflow-y-auto custom-scrollbar pr-1 flex-1">
+                <div class="p-4 bg-amber-50/70 dark:bg-amber-900/15 rounded-2xl border border-amber-200/70 dark:border-amber-800/40 space-y-3">
+                    <div class="flex items-start gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0"><i class="ph-fill ph-wrench text-lg"></i></div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-800 dark:text-white">Ajuste Avançado de Dívidas em Curso</p>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">Modifica prazo, juros ou perdoa multas (ex.: -5%) sem poluir o painel principal.</p>
+                        </div>
+                    </div>
+
+                    <form id="hardware-debt-form" class="space-y-3 pt-1">
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Selecionar Dívida em Curso</label>
+                            <select id="hw-debt-select" onchange="loadSelectedHardwareDebt()" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 text-xs font-bold outline-none dark:text-white"></select>
+                        </div>
+
+                        <div id="hw-debt-fields" class="space-y-3">
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Prazo (Semanas)</label>
+                                    <input type="number" id="hw-debt-duration" min="1" oninput="recalcHardwareDebtPreview(true)" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 text-sm outline-none dark:text-white">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Data Final</label>
+                                    <input type="date" id="hw-debt-enddate" onchange="recalcHardwareDebtPreview(false)" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 text-xs outline-none dark:text-white">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Juros a.s (%)</label>
+                                    <input type="number" id="hw-debt-interest" min="0" step="0.1" oninput="recalcHardwareDebtPreview(false)" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 text-sm outline-none dark:text-white">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Multa Atraso a.s (%)</label>
+                                    <input type="number" id="hw-debt-penalty-rate" min="0" step="0.1" oninput="recalcHardwareDebtPreview(false)" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 text-sm outline-none dark:text-white">
+                                </div>
+                            </div>
+
+                            <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-amber-200 dark:border-amber-800/50 space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <label class="text-[11px] font-bold text-amber-800 dark:text-amber-300">Perdão de Multa (% do Bruto)</label>
+                                    <button type="button" onclick="forgivePenaltyStep(5)" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-[10px] font-extrabold shadow-sm transition-colors">
+                                        -5% (Perdoar 1 multa)
+                                    </button>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <input type="number" id="hw-debt-waive-pct" min="0" step="0.5" value="0" oninput="recalcHardwareDebtPreview(false)" class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm font-bold outline-none dark:text-white">
+                                    <button type="button" onclick="resetPenaltyWaiver()" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300 text-[10px] font-bold hover:bg-slate-200 transition-colors">Zerar</button>
+                                </div>
+                                <p id="hw-debt-waive-kz-info" class="text-[10px] text-slate-500 dark:text-slate-400">Desconto aplicado na multa: 0,00 Kz</p>
+                            </div>
+
+                            <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-900/25 border border-indigo-200/70 dark:border-indigo-800/50 space-y-1 text-xs">
+                                <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400">Bruto + Juros:</span><span id="hw-preview-base-int" class="font-bold dark:text-white">0,00 Kz</span></div>
+                                <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400">Multa Líquida Atual:</span><span id="hw-preview-penalty" class="font-bold text-rose-500">0,00 Kz</span></div>
+                                <div class="flex justify-between pt-1 border-t border-indigo-200/60 dark:border-indigo-800/50 text-sm font-extrabold text-indigo-700 dark:text-indigo-300"><span>Novo Total Atual:</span><span id="hw-preview-total">0,00 Kz</span></div>
+                            </div>
+
+                            <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md transition-colors flex items-center justify-center gap-1.5">
+                                <i class="ph-bold ph-floppy-disk text-base"></i> Guardar Alterações na Dívida
+                            </button>
+                        </div>
+
+                        <p id="hw-no-debts-msg" class="hidden text-xs text-center text-slate-400 italic py-4">Não há dívidas em curso (pendentes) para ajustar neste momento.</p>
+                    </form>
                 </div>
             </div>
         </div>
@@ -251,7 +331,7 @@
                     <button onclick="toggleTheme()" title="Alternar Modo Claro/Escuro" class="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
                         <i id="theme-icon" class="ph ph-moon text-xl"></i>
                     </button>
-                    <button onclick="openSettings()" id="btn-settings-top" title="Configurações, PDF, Sons, Tutorial e Sair" class="w-10 h-10 flex items-center justify-center rounded-xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition-all">
+                    <button onclick="openSettings('geral')" id="btn-settings-top" title="Configurações, Hardware, PDF, Sons, Tutorial e Sair" class="w-10 h-10 flex items-center justify-center rounded-xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition-all">
                         <i class="ph-bold ph-gear text-xl"></i>
                     </button>
                 </div>
@@ -260,7 +340,7 @@
 
         <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-6 overflow-y-auto custom-scrollbar pb-24">
             
-            <!-- Banner de Alerta Automático de Relatório Mensal (Final do Mês) -->
+            <!-- Banner de Alerta Automático de Relatório Mensal -->
             <div id="monthly-report-banner" class="hidden bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-600 rounded-2xl p-4 text-white shadow-lg items-center justify-between gap-4 animate-[fadeIn_0.4s_ease-in-out]">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0"><i class="ph-fill ph-file-pdf text-2xl"></i></div>
@@ -508,7 +588,7 @@
                     </div>
 
                     <div class="lg:col-span-2 flex flex-col gap-5">
-                        <!-- Secção Dedicada: Mensagens Fofas Guardadas (Favoritas) -->
+                        <!-- Secção Dedicada: Mensagens Fofas Guardadas -->
                         <div class="bg-gradient-to-br from-pink-50/90 via-rose-50/80 to-purple-50/80 dark:from-pink-950/35 dark:via-rose-950/25 dark:to-purple-950/25 rounded-2xl border border-pink-200/80 dark:border-pink-800/50 p-5 shadow-sm">
                             <div class="flex items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2">
@@ -534,13 +614,12 @@
                             </div>
                         </div>
 
-                        <!-- Lista do Mural Geral -->
                         <div id="carinhos-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
                     </div>
                 </div>
             </div>
 
-            <!-- ABA: SALA DE LEITURA EM TEMPO REAL (GOOGLE DRIVE 5 TB + BIBLIOTECA + ZOOM + TELA CHEIA) 📚❤️ -->
+            <!-- ABA: SALA DE LEITURA EM TEMPO REAL 📚❤️ -->
             <div id="tab-leitura" class="tab-content hidden flex flex-col gap-6 animate-[fadeIn_0.3s_ease-in-out]">
                 <div class="bg-gradient-to-r from-violet-600 via-indigo-600 to-purple-700 rounded-3xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden" id="tut-leitura-main">
                     <div class="absolute -right-5 -top-10 opacity-15"><i class="ph-fill ph-book-open-text text-[15rem]"></i></div>
@@ -603,7 +682,6 @@
                             </div>
                         </div>
 
-                        <!-- Biblioteca Salva de Livros -->
                         <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 p-5 space-y-3">
                             <div class="flex items-center justify-between">
                                 <h3 class="font-bold text-slate-800 dark:text-white flex items-center gap-2 text-sm"><i class="ph-fill ph-bookmark-simple text-indigo-500"></i> Biblioteca do Casal</h3>
@@ -622,7 +700,6 @@
                                     <p id="reading-active-meta" class="text-xs text-slate-500 dark:text-slate-400">Escolhe um livro na biblioteca ou adiciona um link do Google Drive.</p>
                                 </div>
                                 <div class="flex flex-wrap items-center gap-1.5">
-                                    <!-- Controlos de Zoom dentro do App -->
                                     <div class="inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-1.5 py-1">
                                         <button type="button" onclick="adjustReaderZoom(-15)" title="Diminuir Zoom" class="w-6 h-6 rounded-lg hover:bg-white dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center justify-center"><i class="ph-bold ph-magnifying-glass-minus"></i></button>
                                         <button type="button" onclick="resetReaderZoom()" id="label-reader-zoom" title="Repor Zoom 100%" class="px-1.5 text-[11px] font-bold text-slate-700 dark:text-slate-200">100%</button>
@@ -733,30 +810,29 @@
                     <div class="bg-indigo-50/70 dark:bg-indigo-900/20 rounded-2xl p-5 shadow-sm border border-indigo-200/60 dark:border-indigo-800/40 flex items-center gap-4"><div class="w-12 h-12 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center text-indigo-600 dark:text-indigo-300 shrink-0"><i class="ph-fill ph-users-four text-2xl"></i></div><div><p class="text-sm font-medium text-indigo-800 dark:text-indigo-300">Perfis de Devedores</p><h2 id="dash-profiles-count" class="text-2xl font-bold text-indigo-900 dark:text-white">0</h2></div></div>
                 </section>
 
-                <!-- Barra de Perfis de Devedores + Criar Perfil + Anexar Dívida Existente -->
+                <!-- Barra de Perfis de Devedores + Criar Perfil + Bónus + Anexar Dívida Existente -->
                 <section class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 p-5 space-y-5">
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-700 pb-4">
                         <div>
                             <h3 class="text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2"><i class="ph-fill ph-identification-card text-indigo-500"></i> Perfis de Devedores</h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400">Agrupa todas as informações e dívidas de cada pessoa num só sítio, vincula dívidas já existentes sem refazer do zero e partilha o link exclusivo do perfil.</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Agrupa dívidas por pessoa, configura bónus de indicação (% sobre juros) e partilha o link exclusivo do perfil.</p>
                         </div>
 
                         <form id="debtor-profile-form" class="flex flex-wrap sm:flex-nowrap items-center gap-2">
-                            <input type="text" id="profile-name-input" required placeholder="Nome do devedor(a)..." class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none dark:text-white w-full sm:w-48">
+                            <input type="text" id="profile-name-input" required placeholder="Nome (ex: Graça Budi)..." class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none dark:text-white w-full sm:w-44">
                             <select id="profile-category-input" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold outline-none dark:text-white">
                                 <option value="negocio">💼 Negócio</option>
                                 <option value="amigo">🤝 Amigo</option>
                             </select>
+                            <input type="number" id="profile-bonus-input" min="0" max="100" step="0.5" placeholder="Bónus %" title="Percentagem de bónus sobre lucro dos juros (ex: 10)" class="w-24 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold outline-none dark:text-white">
                             <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-colors flex items-center gap-1">
                                 <i class="ph-bold ph-user-plus"></i> Criar Perfil
                             </button>
                         </form>
                     </div>
 
-                    <!-- Lista de Perfis em Chips -->
                     <div id="debtor-profiles-chips" class="flex flex-wrap gap-2"></div>
 
-                    <!-- Cartão Detalhado do Perfil Selecionado -->
                     <div id="selected-profile-panel" class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-700 space-y-4">
                         <div class="flex flex-wrap items-center justify-between gap-3">
                             <div>
@@ -764,7 +840,7 @@
                                     <h4 id="active-profile-title" class="text-base sm:text-lg font-bold text-slate-800 dark:text-white">Todos os Devedores (Visão Geral)</h4>
                                     <span id="active-profile-badge" class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300">Geral</span>
                                 </div>
-                                <p id="active-profile-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Seleciona ou cria um perfil acima para anexar dívidas existentes e gerar o link exclusivo do cliente.</p>
+                                <p id="active-profile-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Seleciona ou cria um perfil acima para anexar dívidas existentes, definir bónus e gerar o link exclusivo do cliente.</p>
                             </div>
 
                             <div class="flex flex-wrap items-center gap-2">
@@ -777,8 +853,7 @@
                             </div>
                         </div>
 
-                        <!-- Resumo Financeiro do Perfil -->
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                             <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700">
                                 <p class="text-[10px] font-bold uppercase text-slate-400">Total em Aberto</p>
                                 <p id="profile-stat-open" class="text-base font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">0,00 Kz</p>
@@ -787,13 +862,29 @@
                                 <p class="text-[10px] font-bold uppercase text-slate-400">Juros & Multas Acumulados</p>
                                 <p id="profile-stat-profit" class="text-base font-extrabold text-amber-600 dark:text-amber-400 mt-0.5">0,00 Kz</p>
                             </div>
+                            <div class="p-3 rounded-xl bg-gradient-to-br from-violet-50 to-fuchsia-50 dark:from-violet-900/25 dark:to-fuchsia-900/20 border border-violet-200/80 dark:border-violet-800/50">
+                                <p id="profile-stat-bonus-label" class="text-[10px] font-bold uppercase text-violet-600 dark:text-violet-300">🎁 Bónus a Ganhar (0%)</p>
+                                <p id="profile-stat-bonus" class="text-base font-extrabold text-violet-700 dark:text-violet-300 mt-0.5">0,00 Kz</p>
+                            </div>
                             <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700">
                                 <p class="text-[10px] font-bold uppercase text-slate-400">Total Já Liquidado</p>
                                 <p id="profile-stat-paid" class="text-base font-extrabold text-indigo-600 dark:text-indigo-400 mt-0.5">0,00 Kz</p>
                             </div>
                         </div>
 
-                        <!-- Vincular Dívida Já Existente ao Perfil -->
+                        <div id="profile-bonus-box" class="hidden pt-3 border-t border-slate-200/70 dark:border-slate-700 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 text-xs text-violet-800 dark:text-violet-300 font-bold">
+                                <i class="ph-fill ph-gift text-lg text-violet-500"></i>
+                                <span>Bónus de Indicação (% sobre o lucro dos juros):</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <input type="number" id="selected-profile-bonus-rate" min="0" max="100" step="0.5" value="0" class="w-24 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-violet-200 dark:border-violet-700 text-xs font-bold outline-none dark:text-white text-center">
+                                <button type="button" onclick="saveSelectedProfileBonus()" class="px-3.5 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition-colors whitespace-nowrap">
+                                    Guardar Bónus 🎁
+                                </button>
+                            </div>
+                        </div>
+
                         <div id="attach-existing-debt-box" class="hidden pt-3 border-t border-slate-200/70 dark:border-slate-700 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                             <select id="existing-debt-select" class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium outline-none dark:text-white"></select>
                             <button type="button" onclick="attachExistingDebtToSelectedProfile()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold whitespace-nowrap transition-colors inline-flex items-center justify-center gap-1.5">
@@ -1012,7 +1103,30 @@
         };
         window.exportBackup = () => { if(records.length===0 && cofreRecords.length===0 && goals.length===0) { showToast("Sem dados para exportar", "info"); return; } const data = { dataAtual: new Date().toISOString(), caixa: cofreRecords, dividas: records, perfisDevedores: debtorProfiles, metas: goals, pedidos: pedidos, marketing: posts, saude: healthProducts, skincare: skincareSchedule, planoAlimentar: mealPlans, carinhos: carinhosList, leitura: readingSession, bibliotecaLeitura: readingLibrary, notasLeitura: readingNotes }; const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `Versatil_Backup_${new Date().toISOString().split('T')[0]}.json`; document.body.appendChild(a); a.click(); showToast("Backup transferido!"); };
 
-        window.openSettings = () => {
+        /* =========================================================================
+           CENTRAL DE CONFIGURAÇÕES + ABA HARDWARE (AJUSTE DE DÍVIDAS EM CURSO)
+           ========================================================================= */
+        window.switchSettingsTab = (tabName = 'geral') => {
+            const pGeral = document.getElementById('settings-panel-geral');
+            const pHw = document.getElementById('settings-panel-hardware');
+            const bGeral = document.getElementById('btn-settings-tab-geral');
+            const bHw = document.getElementById('btn-settings-tab-hardware');
+
+            if (tabName === 'hardware') {
+                if (pGeral) pGeral.classList.add('hidden');
+                if (pHw) pHw.classList.remove('hidden');
+                if (bGeral) bGeral.className = 'py-2 rounded-xl text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-indigo-600 transition-all flex items-center justify-center gap-1.5';
+                if (bHw) bHw.className = 'py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 text-amber-600 dark:text-amber-300 shadow-sm transition-all flex items-center justify-center gap-1.5';
+                populateHardwareDebts();
+            } else {
+                if (pHw) pHw.classList.add('hidden');
+                if (pGeral) pGeral.classList.remove('hidden');
+                if (bHw) bHw.className = 'py-2 rounded-xl text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-amber-600 transition-all flex items-center justify-center gap-1.5';
+                if (bGeral) bGeral.className = 'py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition-all flex items-center justify-center gap-1.5';
+            }
+        };
+
+        window.openSettings = (initialTab = 'geral') => {
             const n1El = document.getElementById('input-name1');
             const n2El = document.getElementById('input-name2');
             if(n1El) n1El.value = localStorage.getItem('versatil_name1') || 'Josemar';
@@ -1021,6 +1135,7 @@
             const tutCb = document.getElementById('toggle-tutorial-forever');
             if(tutCb) tutCb.checked = tutEnabled;
             updateSoundToggleUI();
+            switchSettingsTab(initialTab);
             const modal = document.getElementById('settings-modal');
             if(modal) { modal.classList.remove('hidden'); modal.classList.add('flex'); }
         };
@@ -1047,6 +1162,186 @@
             if(document.getElementById('metas-title-1')) document.getElementById('metas-title-1').innerHTML = `<div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-indigo-200 dark:bg-indigo-800 flex items-center justify-center text-sm sm:text-base shrink-0">👨🏽‍💻</div>Metas do(a) ${n1}`;
             if(document.getElementById('metas-title-2')) document.getElementById('metas-title-2').innerHTML = `<div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-rose-200 dark:bg-rose-800 flex items-center justify-center text-sm sm:text-base shrink-0">👩🏾‍✈️</div>Metas do(a) ${n2}`;
         };
+
+        function populateHardwareDebts() {
+            const selectEl = document.getElementById('hw-debt-select');
+            const fieldsEl = document.getElementById('hw-debt-fields');
+            const emptyMsg = document.getElementById('hw-no-debts-msg');
+            if (!selectEl) return;
+
+            const activeDebts = records.filter(r => !r.isPaid);
+            if (activeDebts.length === 0) {
+                selectEl.innerHTML = `<option value="">Sem dívidas em curso</option>`;
+                if (fieldsEl) fieldsEl.classList.add('hidden');
+                if (emptyMsg) emptyMsg.classList.remove('hidden');
+                return;
+            }
+
+            if (fieldsEl) fieldsEl.classList.remove('hidden');
+            if (emptyMsg) emptyMsg.classList.add('hidden');
+
+            const prevVal = selectEl.value;
+            selectEl.innerHTML = activeDebts.map(d => {
+                const c = getDynamicAmount(d);
+                return `<option value="${d.id}">${d.name || 'Sem nome'} — ${formatKz(c.currentAmount)} (Vence: ${formatDate(d.endDate) || '-'})</option>`;
+            }).join('');
+
+            if (prevVal && activeDebts.some(d => d.id === prevVal)) {
+                selectEl.value = prevVal;
+            }
+            loadSelectedHardwareDebt();
+        }
+
+        window.loadSelectedHardwareDebt = () => {
+            const selectEl = document.getElementById('hw-debt-select');
+            if (!selectEl || !selectEl.value) return;
+            const rec = records.find(r => r.id === selectEl.value);
+            if (!rec) return;
+
+            const base = rec.baseAmount !== undefined ? parseFloat(rec.baseAmount) : (parseFloat(rec.amount) || 0);
+            let existingWaivePct = parseFloat(rec.waivedPenaltyPct) || 0;
+            if (!existingWaivePct && rec.waivedPenalty && base > 0) {
+                existingWaivePct = parseFloat(((parseFloat(rec.waivedPenalty) / base) * 100).toFixed(2));
+            }
+
+            const durEl = document.getElementById('hw-debt-duration');
+            const endEl = document.getElementById('hw-debt-enddate');
+            const intEl = document.getElementById('hw-debt-interest');
+            const penRateEl = document.getElementById('hw-debt-penalty-rate');
+            const waivePctEl = document.getElementById('hw-debt-waive-pct');
+
+            if (durEl) durEl.value = parseInt(rec.duration) || 1;
+            if (endEl) endEl.value = rec.endDate || getTodayISO();
+            if (intEl) intEl.value = parseFloat(rec.interest) || 0;
+            if (penRateEl) penRateEl.value = rec.penaltyRate !== undefined ? parseFloat(rec.penaltyRate) : 5;
+            if (waivePctEl) waivePctEl.value = existingWaivePct;
+
+            recalcHardwareDebtPreview(false);
+        };
+
+        window.forgivePenaltyStep = (pctStep = 5) => {
+            const waiveEl = document.getElementById('hw-debt-waive-pct');
+            if (!waiveEl) return;
+            const curr = parseFloat(waiveEl.value) || 0;
+            waiveEl.value = parseFloat((curr + pctStep).toFixed(2));
+            recalcHardwareDebtPreview(false);
+            showToast(`Perdão de -${pctStep}% aplicado na prévia! Clica em Guardar para confirmar.`, "info");
+        };
+
+        window.resetPenaltyWaiver = () => {
+            const waiveEl = document.getElementById('hw-debt-waive-pct');
+            if (waiveEl) waiveEl.value = 0;
+            recalcHardwareDebtPreview(false);
+        };
+
+        window.recalcHardwareDebtPreview = (recalcEndFromDuration = false) => {
+            const selectEl = document.getElementById('hw-debt-select');
+            if (!selectEl || !selectEl.value) return;
+            const rec = records.find(r => r.id === selectEl.value);
+            if (!rec) return;
+
+            const base = rec.baseAmount !== undefined ? parseFloat(rec.baseAmount) : (parseFloat(rec.amount) || 0);
+            const durEl = document.getElementById('hw-debt-duration');
+            const endEl = document.getElementById('hw-debt-enddate');
+            const intEl = document.getElementById('hw-debt-interest');
+            const penRateEl = document.getElementById('hw-debt-penalty-rate');
+            const waivePctEl = document.getElementById('hw-debt-waive-pct');
+
+            const weeks = Math.max(1, parseInt(durEl && durEl.value) || 1);
+            const interestRate = Math.max(0, parseFloat(intEl && intEl.value) || 0);
+            const penaltyRate = Math.max(0, parseFloat(penRateEl && penRateEl.value) || 0);
+            const waivePct = Math.max(0, parseFloat(waivePctEl && waivePctEl.value) || 0);
+
+            if (recalcEndFromDuration && rec.startDate && endEl) {
+                const startObj = new Date(rec.startDate);
+                if (!isNaN(startObj.getTime())) {
+                    endEl.value = new Date(startObj.getTime() + weeks * 7 * 86400000).toISOString().split('T')[0];
+                }
+            }
+
+            const endDateStr = (endEl && endEl.value) || rec.endDate || '';
+            const contractAmount = base + (base * (interestRate / 100) * weeks);
+            const waiveKz = base * (waivePct / 100);
+
+            let rawPenalty = 0;
+            if (!rec.isPaid && endDateStr && (rec.type || 'receber') === 'receber' && rec.category !== 'amigo') {
+                const parts = endDateStr.split('-');
+                if (parts.length === 3) {
+                    const end = new Date(parts[0], parts[1] - 1, parts[2]);
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0);
+                    if (today > end) {
+                        const daysLate = Math.round((today.getTime() - end.getTime()) / 86400000);
+                        if (daysLate > 0) {
+                            const lateW = Math.ceil(daysLate / 7);
+                            rawPenalty = base * (penaltyRate / 100) * lateW;
+                        }
+                    }
+                }
+            }
+
+            const netPenalty = Math.max(0, rawPenalty - waiveKz);
+            const totalNow = contractAmount + netPenalty;
+
+            const infoEl = document.getElementById('hw-debt-waive-kz-info');
+            const pBaseInt = document.getElementById('hw-preview-base-int');
+            const pPen = document.getElementById('hw-preview-penalty');
+            const pTot = document.getElementById('hw-preview-total');
+
+            if (infoEl) infoEl.textContent = `Desconto aplicado na multa: -${formatKz(waiveKz)} (${waivePct}% do bruto)`;
+            if (pBaseInt) pBaseInt.textContent = formatKz(contractAmount);
+            if (pPen) pPen.textContent = formatKz(netPenalty);
+            if (pTot) pTot.textContent = formatKz(totalNow);
+        };
+
+        bindEvent('hardware-debt-form', 'submit', async (e) => {
+            e.preventDefault();
+            if (!userId) return;
+            const selectEl = document.getElementById('hw-debt-select');
+            if (!selectEl || !selectEl.value) return;
+            const debtId = selectEl.value;
+            const rec = records.find(r => r.id === debtId);
+            if (!rec) return;
+
+            const base = rec.baseAmount !== undefined ? parseFloat(rec.baseAmount) : (parseFloat(rec.amount) || 0);
+            const weeks = Math.max(1, parseInt(document.getElementById('hw-debt-duration').value) || 1);
+            const endDate = document.getElementById('hw-debt-enddate').value || rec.endDate || '';
+            const interestRate = Math.max(0, parseFloat(document.getElementById('hw-debt-interest').value) || 0);
+            const penaltyRate = Math.max(0, parseFloat(document.getElementById('hw-debt-penalty-rate').value) || 0);
+            const waivedPenaltyPct = Math.max(0, parseFloat(document.getElementById('hw-debt-waive-pct').value) || 0);
+            const updatedAmount = base + (base * (interestRate / 100) * weeks);
+
+            await updateDoc(doc(db, 'artifacts', appId, 'users', userId, 'debts', debtId), {
+                duration: weeks,
+                endDate,
+                interest: interestRate,
+                penaltyRate,
+                waivedPenaltyPct,
+                waivedPenalty: 0,
+                amount: updatedAmount
+            });
+
+            Object.assign(rec, {
+                duration: weeks,
+                endDate,
+                interest: interestRate,
+                penaltyRate,
+                waivedPenaltyPct,
+                waivedPenalty: 0,
+                amount: updatedAmount
+            });
+
+            if (rec.profileId) {
+                const prof = debtorProfiles.find(p => p.id === rec.profileId);
+                if (prof) {
+                    try { await syncPublicDebtorProfile(prof); } catch (err) {}
+                }
+            }
+
+            updateFinanceDashboard();
+            populateHardwareDebts();
+            showToast("Ajuste de Hardware guardado na dívida! 🛠️✅");
+        });
 
         async function initApp() {
             app=initializeApp(firebaseConfig); auth=getAuth(app); db=getFirestore(app);
@@ -1118,7 +1413,7 @@
             if(document.getElementById('goal-date-filter')) document.getElementById('goal-date-filter').value = todayStr;
             if(document.getElementById('meal-plan-date')) document.getElementById('meal-plan-date').value = todayStr;
 
-            unsubDebts = onSnapshot(collection(db,'artifacts',appId,'users',userId,'debts'),(s)=>{records=s.docs.map(d=>({id:d.id,...d.data()}));updateFinanceDashboard();renderDebtorProfilesUI();});
+            unsubDebts = onSnapshot(collection(db,'artifacts',appId,'users',userId,'debts'),(s)=>{records=s.docs.map(d=>({id:d.id,...d.data()}));updateFinanceDashboard();});
             unsubDebtorProfiles = onSnapshot(collection(db,'artifacts',appId,'users',userId,'debtor_profiles'),(s)=>{
                 debtorProfiles = s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
                 if (selectedProfileId && !debtorProfiles.some(p => p.id === selectedProfileId)) {
@@ -1188,13 +1483,9 @@
             if(!rawUrl) return '';
             const trimmed = rawUrl.trim();
             const matchFile = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-            if(matchFile && matchFile[1]) {
-                return `https://drive.google.com/file/d/${matchFile[1]}/preview`;
-            }
+            if(matchFile && matchFile[1]) return `https://drive.google.com/file/d/${matchFile[1]}/preview`;
             const matchId = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-            if(matchId && matchId[1]) {
-                return `https://drive.google.com/file/d/${matchId[1]}/preview`;
-            }
+            if(matchId && matchId[1]) return `https://drive.google.com/file/d/${matchId[1]}/preview`;
             return trimmed;
         }
 
@@ -1211,37 +1502,19 @@
             }
         }
 
-        window.adjustReaderZoom = (delta) => {
-            readerZoom = Math.min(200, Math.max(70, readerZoom + delta));
-            applyReaderZoomUI();
-        };
-
-        window.resetReaderZoom = () => {
-            readerZoom = 100;
-            applyReaderZoomUI();
-        };
+        window.adjustReaderZoom = (delta) => { readerZoom = Math.min(200, Math.max(70, readerZoom + delta)); applyReaderZoomUI(); };
+        window.resetReaderZoom = () => { readerZoom = 100; applyReaderZoomUI(); };
 
         async function upsertBookInLibrary({ title, url, totalPages, pageP1 = 0, pageP2 = 0 }) {
             if(!userId || !url) return;
             const existing = readingLibrary.find(b => b.url === url || b.title.toLowerCase() === title.toLowerCase());
             if(existing) {
                 await updateDoc(doc(db,'artifacts',appId,'users',userId,'reading_library',existing.id), {
-                    title,
-                    url,
-                    totalPages: totalPages || existing.totalPages || 0,
-                    pageP1,
-                    pageP2,
-                    updatedAt: Date.now()
+                    title, url, totalPages: totalPages || existing.totalPages || 0, pageP1, pageP2, updatedAt: Date.now()
                 });
             } else {
                 await addDoc(collection(db,'artifacts',appId,'users',userId,'reading_library'), {
-                    title,
-                    url,
-                    totalPages: totalPages || 0,
-                    pageP1,
-                    pageP2,
-                    createdAt: Date.now(),
-                    updatedAt: Date.now()
+                    title, url, totalPages: totalPages || 0, pageP1, pageP2, createdAt: Date.now(), updatedAt: Date.now()
                 });
             }
         }
@@ -1254,12 +1527,7 @@
             const totalPages = parseInt(document.getElementById('reading-book-total-pages').value) || 0;
 
             await setDoc(doc(db,'artifacts',appId,'users',userId,'reading','current_book'), {
-                title,
-                url,
-                totalPages,
-                pageP1: 0,
-                pageP2: 0,
-                updatedAt: Date.now()
+                title, url, totalPages, pageP1: 0, pageP2: 0, updatedAt: Date.now()
             }, { merge: true });
 
             await upsertBookInLibrary({ title, url, totalPages, pageP1: 0, pageP2: 0 });
@@ -1270,16 +1538,9 @@
             if(!userId) return;
             const book = readingLibrary.find(b => b.id === bookId);
             if(!book) return;
-
             await setDoc(doc(db,'artifacts',appId,'users',userId,'reading','current_book'), {
-                title: book.title,
-                url: book.url,
-                totalPages: book.totalPages || 0,
-                pageP1: book.pageP1 || 0,
-                pageP2: book.pageP2 || 0,
-                updatedAt: Date.now()
+                title: book.title, url: book.url, totalPages: book.totalPages || 0, pageP1: book.pageP1 || 0, pageP2: book.pageP2 || 0, updatedAt: Date.now()
             }, { merge: true });
-
             showToast(`A abrir "${book.title}"... 📖`);
         };
 
@@ -1295,29 +1556,21 @@
             const countEl = document.getElementById('reading-library-count');
             if(!listEl) return;
             if(countEl) countEl.textContent = `${readingLibrary.length} ${readingLibrary.length === 1 ? 'livro' : 'livros'}`;
-
             if(readingLibrary.length === 0) {
                 listEl.innerHTML = `<p class="text-xs text-slate-400 italic py-2">Nenhum livro salvo ainda. Adiciona um livro acima para ficar na biblioteca.</p>`;
                 return;
             }
-
             listEl.innerHTML = readingLibrary.map(b => {
                 const isCurrent = readingSession.url && b.url === readingSession.url;
                 return `
                 <div class="p-3 rounded-xl border ${isCurrent ? 'bg-violet-50/80 dark:bg-violet-900/25 border-violet-300 dark:border-violet-700' : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700'} flex items-center justify-between gap-2">
                     <div class="min-w-0 flex-1">
                         <p class="text-xs font-bold text-slate-800 dark:text-white truncate">${b.title}</p>
-                        <p class="text-[10px] text-slate-500 dark:text-slate-400">
-                            ${isCurrent ? '<span class="text-violet-600 dark:text-violet-400 font-bold">● A ler agora</span>' : `Págs: ${b.pageP1 || 0} / ${b.pageP2 || 0}${b.totalPages ? ` de ${b.totalPages}` : ''}`}
-                        </p>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400">${isCurrent ? '<span class="text-violet-600 dark:text-violet-400 font-bold">● A ler agora</span>' : `Págs: ${b.pageP1 || 0} / ${b.pageP2 || 0}${b.totalPages ? ` de ${b.totalPages}` : ''}`}</p>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
-                        <button type="button" onclick="openBookFromLibrary('${b.id}')" class="px-2.5 py-1 rounded-lg ${isCurrent ? 'bg-violet-200 dark:bg-violet-800 text-violet-900 dark:text-violet-100' : 'bg-violet-600 hover:bg-violet-700 text-white'} text-[11px] font-bold transition-colors">
-                            ${isCurrent ? 'Ativo' : 'Ler'}
-                        </button>
-                        <button type="button" onclick="deleteBookFromLibrary('${b.id}')" class="p-1 text-slate-400 hover:text-rose-500 transition-colors" title="Remover da biblioteca">
-                            <i class="ph-fill ph-trash text-sm"></i>
-                        </button>
+                        <button type="button" onclick="openBookFromLibrary('${b.id}')" class="px-2.5 py-1 rounded-lg ${isCurrent ? 'bg-violet-200 dark:bg-violet-800 text-violet-900 dark:text-violet-100' : 'bg-violet-600 hover:bg-violet-700 text-white'} text-[11px] font-bold transition-colors">${isCurrent ? 'Ativo' : 'Ler'}</button>
+                        <button type="button" onclick="deleteBookFromLibrary('${b.id}')" class="p-1 text-slate-400 hover:text-rose-500 transition-colors" title="Remover da biblioteca"><i class="ph-fill ph-trash text-sm"></i></button>
                     </div>
                 </div>`;
             }).join('');
@@ -1337,9 +1590,7 @@
             if(!stageEl) return;
             try {
                 if(!document.fullscreenElement) {
-                    if(stageEl.requestFullscreen) {
-                        await stageEl.requestFullscreen();
-                    }
+                    if(stageEl.requestFullscreen) await stageEl.requestFullscreen();
                 } else if(document.exitFullscreen) {
                     await document.exitFullscreen();
                 }
@@ -1352,26 +1603,14 @@
             if(!userId) return;
             let pageNum = parseInt(newVal);
             if(isNaN(pageNum) || pageNum < 0) pageNum = 0;
-            if(readingSession.totalPages > 0 && pageNum > readingSession.totalPages) {
-                pageNum = readingSession.totalPages;
-            }
+            if(readingSession.totalPages > 0 && pageNum > readingSession.totalPages) pageNum = readingSession.totalPages;
             const field = partnerKey === 'p1' ? 'pageP1' : 'pageP2';
             const updatedP1 = partnerKey === 'p1' ? pageNum : (readingSession.pageP1 || 0);
             const updatedP2 = partnerKey === 'p2' ? pageNum : (readingSession.pageP2 || 0);
 
-            await setDoc(doc(db,'artifacts',appId,'users',userId,'reading','current_book'), {
-                [field]: pageNum,
-                updatedAt: Date.now()
-            }, { merge: true });
-
+            await setDoc(doc(db,'artifacts',appId,'users',userId,'reading','current_book'), { [field]: pageNum, updatedAt: Date.now() }, { merge: true });
             if(readingSession.url) {
-                await upsertBookInLibrary({
-                    title: readingSession.title || 'Livro Atual',
-                    url: readingSession.url,
-                    totalPages: readingSession.totalPages || 0,
-                    pageP1: updatedP1,
-                    pageP2: updatedP2
-                });
+                await upsertBookInLibrary({ title: readingSession.title || 'Livro Atual', url: readingSession.url, totalPages: readingSession.totalPages || 0, pageP1: updatedP1, pageP2: updatedP2 });
             }
         };
 
@@ -1386,12 +1625,8 @@
             const page = parseInt(document.getElementById('reading-note-page').value) || 0;
             const text = document.getElementById('reading-note-text').value.trim();
             if(!text) return;
-
             await addDoc(collection(db,'artifacts',appId,'users',userId,'reading_notes'), {
-                bookTitle: readingSession.title || 'Livro Atual',
-                page,
-                text,
-                createdAt: Date.now()
+                bookTitle: readingSession.title || 'Livro Atual', page, text, createdAt: Date.now()
             });
             document.getElementById('reading-note-page').value = '';
             document.getElementById('reading-note-text').value = '';
@@ -1421,13 +1656,9 @@
 
             const paceBadge = document.getElementById('reading-pace-badge');
             if(paceBadge) {
-                if(p1 === p2) {
-                    paceBadge.textContent = '🤝 Empatados na mesma página!';
-                } else if(p1 > p2) {
-                    paceBadge.textContent = `🚀 ${n1} à frente (+${p1 - p2} pág.)`;
-                } else {
-                    paceBadge.textContent = `🚀 ${n2} à frente (+${p2 - p1} pág.)`;
-                }
+                if(p1 === p2) paceBadge.textContent = '🤝 Empatados na mesma página!';
+                else if(p1 > p2) paceBadge.textContent = `🚀 ${n1} à frente (+${p1 - p2} pág.)`;
+                else paceBadge.textContent = `🚀 ${n2} à frente (+${p2 - p1} pág.)`;
             }
 
             const titleEl = document.getElementById('reading-active-title');
@@ -1484,7 +1715,7 @@
         }
 
         /* =========================================================================
-1. CALENDÁRIO DE SKINCARE (60 DIAS EDITÁVEIS + AUTO-PRUNE > 60 DIAS)
+           CALENDÁRIO DE SKINCARE (60 DIAS EDITÁVEIS + AUTO-PRUNE > 60 DIAS)
            ========================================================================= */
         async function cleanupOldSkincare() {
             if(!userId) return;
@@ -1526,19 +1757,11 @@
                 const isDone = entry && entry.completed;
 
                 let cardStyle = 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200';
-                if(isFocusDay) {
-                    cardStyle = 'bg-emerald-50/80 dark:bg-emerald-900/25 border-emerald-400 dark:border-emerald-600 text-emerald-900 dark:text-emerald-200 ring-1 ring-emerald-400/50';
-                }
-                if(hasProducts && !isDone) {
-                    cardStyle = 'bg-indigo-50 dark:bg-indigo-900/30 border-indigo-400 dark:border-indigo-500 text-indigo-900 dark:text-indigo-200';
-                }
-                if(isDone) {
-                    cardStyle = 'bg-emerald-500 text-white border-emerald-600 shadow-sm';
-                }
+                if(isFocusDay) cardStyle = 'bg-emerald-50/80 dark:bg-emerald-900/25 border-emerald-400 dark:border-emerald-600 text-emerald-900 dark:text-emerald-200 ring-1 ring-emerald-400/50';
+                if(hasProducts && !isDone) cardStyle = 'bg-indigo-50 dark:bg-indigo-900/30 border-indigo-400 dark:border-indigo-500 text-indigo-900 dark:text-indigo-200';
+                if(isDone) cardStyle = 'bg-emerald-500 text-white border-emerald-600 shadow-sm';
 
-                const prodsPreview = (entry && entry.products && entry.products.length > 0)
-                    ? `${entry.products.length} prod.`
-                    : (isFocusDay ? '⭐ Foco' : 'Editar');
+                const prodsPreview = (entry && entry.products && entry.products.length > 0) ? `${entry.products.length} prod.` : (isFocusDay ? '⭐ Foco' : 'Editar');
 
                 html += `
                 <button type="button" onclick="openSkincareModal('${dateStr}')" class="p-2 rounded-xl border ${cardStyle} ${isToday ? 'ring-2 ring-amber-500 shadow-md scale-[1.03]' : ''} flex flex-col items-center justify-between text-center transition-all hover:scale-105 min-h-[68px] relative">
@@ -1601,12 +1824,7 @@
             const completed = document.getElementById('skincare-modal-done').checked;
 
             await setDoc(doc(db,'artifacts',appId,'users',userId,'skincare_cal',selectedSkincareDate), {
-                date: selectedSkincareDate,
-                products: selectedProds,
-                notes,
-                time,
-                completed,
-                updatedAt: Date.now()
+                date: selectedSkincareDate, products: selectedProds, notes, time, completed, updatedAt: Date.now()
             });
             closeSkincareModal();
             showToast(`Skincare de ${formatDate(selectedSkincareDate)} guardado! ✨`);
@@ -1622,7 +1840,7 @@
         };
 
         /* =========================================================================
-2. EXERCÍCIOS FÍSICOS PARTILHADOS (JOSEMAR & KIRIANA)
+           EXERCÍCIOS FÍSICOS PARTILHADOS & PLANO ALIMENTAR
            ========================================================================= */
         window.adicionarTreinoMeta = async () => {
             if(!userId) return;
@@ -1631,40 +1849,18 @@
             const exTime = parseInt(document.getElementById('fitness-exercise-time').value) || 45;
             const alarmTime = document.getElementById('fitness-alarm-time').value || '18:30';
 
-            localStorage.setItem('versatil_fitness_alarm', JSON.stringify({
-                name: exName,
-                duration: exTime,
-                time: alarmTime
-            }));
-
+            localStorage.setItem('versatil_fitness_alarm', JSON.stringify({ name: exName, duration: exTime, time: alarmTime }));
             const goalText = `🏋🏾 ${exName} (${exTime} min) às ${alarmTime}`;
 
             await Promise.all([
-                addDoc(collection(db,'artifacts',appId,'users',userId,'goals'), {
-                    owner: 'josemar',
-                    text: goalText,
-                    date: targetDate,
-                    completed: false,
-                    postponements: 0,
-                    createdAt: Date.now()
-                }),
-                addDoc(collection(db,'artifacts',appId,'users',userId,'goals'), {
-                    owner: 'kiriana',
-                    text: goalText,
-                    date: targetDate,
-                    completed: false,
-                    postponements: 0,
-                    createdAt: Date.now()
-                })
+                addDoc(collection(db,'artifacts',appId,'users',userId,'goals'), { owner: 'josemar', text: goalText, date: targetDate, completed: false, postponements: 0, createdAt: Date.now() }),
+                addDoc(collection(db,'artifacts',appId,'users',userId,'goals'), { owner: 'kiriana', text: goalText, date: targetDate, completed: false, postponements: 0, createdAt: Date.now() })
             ]);
 
             showToast(`Meta "${exName} (${exTime} min)" criada para Josemar & Kiriana! 💪🔥`);
             switchTab('tab-metas');
         };
 
-        /* =========================================================================
-3. PLANO ALIMENTAR E DICAS ONLINE AUTOMÁTICAS
-           ========================================================================= */
         function loadMealPlanForSelectedDate() {
             const mealDateEl = document.getElementById('meal-plan-date');
             if(!mealDateEl) return;
@@ -1755,7 +1951,7 @@
         };
 
         /* =========================================================================
-4. MURAL DE CARINHOS & LEMBRETES CURTOS (FAVORITAS EM "MENSAGENS FOFAS" + 7 DIAS) ❤️📌⭐
+           MURAL DE CARINHOS & MENSAGENS FOFAS (FAVORITAS + 7 DIAS) ❤️📌⭐
            ========================================================================= */
         function isCarinhoExpired(c) {
             if(c.isFavorite) return false;
@@ -1774,9 +1970,7 @@
             if(!userId) return;
             for(const item of list) {
                 if(isCarinhoExpired(item) && item.id) {
-                    try {
-                        await deleteDoc(doc(db,'artifacts',appId,'users',userId,'carinhos',item.id));
-                    } catch(e) {}
+                    try { await deleteDoc(doc(db,'artifacts',appId,'users',userId,'carinhos',item.id)); } catch(e) {}
                 }
             }
         }
@@ -1786,18 +1980,10 @@
             const nextFav = !currentFavState;
             try {
                 await updateDoc(doc(db,'artifacts',appId,'users',userId,'carinhos',id), {
-                    isFavorite: nextFav,
-                    favoritedAt: nextFav ? Date.now() : null
+                    isFavorite: nextFav, favoritedAt: nextFav ? Date.now() : null
                 });
-                showToast(
-                    nextFav
-                        ? "Guardada nas Mensagens Fofas! 💖⭐"
-                        : "Removida das Mensagens Fofas.",
-                    nextFav ? "success" : "info"
-                );
-            } catch(e) {
-                showToast("Não foi possível atualizar a mensagem.", "error");
-            }
+                showToast(nextFav ? "Guardada nas Mensagens Fofas! 💖⭐" : "Removida das Mensagens Fofas.", nextFav ? "success" : "info");
+            } catch(e) { showToast("Não foi possível atualizar a mensagem.", "error"); }
         };
 
         window.setCarinhosFilter = (filterKey) => {
@@ -1806,9 +1992,7 @@
                 btn.className = 'carinho-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all';
             });
             const activeBtn = document.getElementById(`filter-carinho-${filterKey}`);
-            if(activeBtn) {
-                activeBtn.className = 'carinho-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500 text-white shadow-sm transition-all';
-            }
+            if(activeBtn) activeBtn.className = 'carinho-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500 text-white shadow-sm transition-all';
             renderCarinhos();
         };
 
@@ -1823,20 +2007,11 @@
             if(!text) return;
 
             await addDoc(collection(db,'artifacts',appId,'users',userId,'carinhos'), {
-                category: cat,
-                author,
-                text,
-                isFavorite,
-                favoritedAt: isFavorite ? Date.now() : null,
-                createdAt: Date.now()
+                category: cat, author, text, isFavorite, favoritedAt: isFavorite ? Date.now() : null, createdAt: Date.now()
             });
             document.getElementById('carinho-text').value = '';
             if(isFavEl) isFavEl.checked = false;
-            showToast(
-                isFavorite
-                    ? "Publicada e guardada nas Mensagens Fofas! 💖⭐"
-                    : (cat === 'amor' ? "Carinho publicado no mural (válido por 7 dias)! ❤️" : "Lembrete importante fixado! 📌")
-            );
+            showToast(isFavorite ? "Publicada e guardada nas Mensagens Fofas! 💖⭐" : (cat === 'amor' ? "Carinho publicado no mural (válido por 7 dias)! ❤️" : "Lembrete importante fixado! 📌"));
         });
 
         window.sendQuickLoveNote = async () => {
@@ -1850,11 +2025,7 @@
             const randomMsg = msgs[Math.floor(Math.random() * msgs.length)];
             const author = document.getElementById('carinho-author').value;
             await addDoc(collection(db,'artifacts',appId,'users',userId,'carinhos'), {
-                category: 'amor',
-                author,
-                text: randomMsg,
-                isFavorite: false,
-                createdAt: Date.now()
+                category: 'amor', author, text: randomMsg, isFavorite: false, createdAt: Date.now()
             });
             showToast("Surpresa romântica enviada (clica na ⭐ se quiseres guardar nas Mensagens Fofas)! ❤️✨");
         };
@@ -1875,7 +2046,6 @@
                 .sort((a, b) => (b.favoritedAt || b.createdAt || 0) - (a.favoritedAt || a.createdAt || 0));
 
             if(fofasCount) fofasCount.textContent = favorites.length;
-
             if(favorites.length === 0) {
                 fofasContainer.innerHTML = `<div class="col-span-full text-center py-4 px-3 rounded-xl border border-dashed border-pink-300/80 dark:border-pink-800/50 text-xs text-pink-700/75 dark:text-pink-300/75">Ainda não há mensagens fofas favoritadas. Clica na estrela <strong>⭐</strong> em qualquer bilhete abaixo para guardar aqui para sempre!</div>`;
                 return;
@@ -1886,12 +2056,8 @@
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-white">💖 Mensagem Fofa</span>
                         <div class="flex items-center gap-1.5">
-                            <button type="button" onclick="toggleFavoriteCarinho('${c.id}', true)" title="Remover das Mensagens Fofas" class="text-amber-500 hover:text-slate-400 transition-colors p-0.5">
-                                <i class="ph-fill ph-star text-base"></i>
-                            </button>
-                            <button type="button" onclick="deleteCarinho('${c.id}')" title="Apagar bilhete" class="text-slate-400 hover:text-rose-600 transition-colors p-0.5">
-                                <i class="ph-fill ph-trash text-sm"></i>
-                            </button>
+                            <button type="button" onclick="toggleFavoriteCarinho('${c.id}', true)" title="Remover das Mensagens Fofas" class="text-amber-500 hover:text-slate-400 transition-colors p-0.5"><i class="ph-fill ph-star text-base"></i></button>
+                            <button type="button" onclick="deleteCarinho('${c.id}')" title="Apagar bilhete" class="text-slate-400 hover:text-rose-600 transition-colors p-0.5"><i class="ph-fill ph-trash text-sm"></i></button>
                         </div>
                     </div>
                     <p class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 leading-relaxed whitespace-pre-line">"${c.text}"</p>
@@ -1905,7 +2071,6 @@
 
         function renderCarinhos() {
             renderMensagensFofasSection();
-
             const list = document.getElementById('carinhos-list');
             if(!list) return;
 
@@ -1929,24 +2094,16 @@
                     : (isAmor
                         ? 'bg-gradient-to-br from-rose-50 to-pink-50 dark:from-rose-900/25 dark:to-pink-900/20 border-rose-200 dark:border-rose-800/50'
                         : 'bg-gradient-to-br from-amber-50 to-yellow-50 dark:from-amber-900/25 dark:to-yellow-900/20 border-amber-200 dark:border-amber-800/50');
-                const badgeText = isFav
-                    ? '💖 Fofa • Guardada'
-                    : (isAmor ? `❤️ Amor • ${daysLeft}d restantes` : '📌 Importante • Fixo');
-                const badgeClass = isFav
-                    ? 'bg-pink-600 text-white'
-                    : (isAmor ? 'bg-rose-500 text-white' : 'bg-amber-500 text-white');
+                const badgeText = isFav ? '💖 Fofa • Guardada' : (isAmor ? `❤️ Amor • ${daysLeft}d restantes` : '📌 Importante • Fixo');
+                const badgeClass = isFav ? 'bg-pink-600 text-white' : (isAmor ? 'bg-rose-500 text-white' : 'bg-amber-500 text-white');
 
                 return `
                 <div class="p-5 rounded-2xl border ${cardBg} shadow-sm flex flex-col justify-between gap-3 relative group transition-transform hover:-translate-y-0.5">
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full ${badgeClass}">${badgeText}</span>
                         <div class="flex items-center gap-1.5">
-                            <button type="button" onclick="toggleFavoriteCarinho('${c.id}', ${isFav})" title="${isFav ? 'Remover das Mensagens Fofas' : 'Favoritar nas Mensagens Fofas'}" class="${isFav ? 'text-amber-500' : 'text-slate-400 hover:text-amber-500'} transition-colors p-1">
-                                <i class="${isFav ? 'ph-fill' : 'ph-bold'} ph-star text-base"></i>
-                            </button>
-                            <button type="button" onclick="deleteCarinho('${c.id}')" title="Apagar bilhete" class="text-slate-400 hover:text-rose-600 transition-colors p-1">
-                                <i class="ph-fill ph-trash"></i>
-                            </button>
+                            <button type="button" onclick="toggleFavoriteCarinho('${c.id}', ${isFav})" title="${isFav ? 'Remover das Mensagens Fofas' : 'Favoritar nas Mensagens Fofas'}" class="${isFav ? 'text-amber-500' : 'text-slate-400 hover:text-amber-500'} transition-colors p-1"><i class="${isFav ? 'ph-fill' : 'ph-bold'} ph-star text-base"></i></button>
+                            <button type="button" onclick="deleteCarinho('${c.id}')" title="Apagar bilhete" class="text-slate-400 hover:text-rose-600 transition-colors p-1"><i class="ph-fill ph-trash"></i></button>
                         </div>
                     </div>
                     <p class="text-sm font-medium text-slate-800 dark:text-slate-100 leading-relaxed whitespace-pre-line">"${c.text}"</p>
@@ -1959,7 +2116,7 @@
         }
 
         /* =========================================================================
-5. NOTIFICAÇÕES COM SOM (DENTRO DE CONFIGURAÇÕES)
+           NOTIFICAÇÕES SONORAS & RELATÓRIO PDF MENSAL
            ========================================================================= */
         window.playAlarmSound = (forcePlay = false) => {
             if(!soundNotificationsEnabled && !forcePlay) return;
@@ -1979,7 +2136,7 @@
                     osc.start(ctx.currentTime + idx * 0.18);
                     osc.stop(ctx.currentTime + (idx + 1) * 0.18);
                 });
-            } catch(e) { console.warn("Áudio bloqueado pelo navegador até interação.", e); }
+            } catch(e) {}
         };
 
         window.toggleSoundNotifications = () => {
@@ -1987,9 +2144,7 @@
             localStorage.setItem('versatil_sound_enabled', soundNotificationsEnabled ? 'true' : 'false');
             updateSoundToggleUI();
             if(soundNotificationsEnabled) {
-                if("Notification" in window && Notification.permission === "default") {
-                    Notification.requestPermission();
-                }
+                if("Notification" in window && Notification.permission === "default") Notification.requestPermission();
                 playAlarmSound(true);
                 showToast("Notificações com som ATIVADAS! 🔔🔊");
             } else {
@@ -2016,8 +2171,8 @@
         }
 
         window.dismissAlarmModal = () => {
-            document.getElementById('alarm-modal').classList.add('hidden');
-            document.getElementById('alarm-modal').classList.remove('flex');
+            const m = document.getElementById('alarm-modal');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
         };
 
         function triggerAlarmPopup(title, desc) {
@@ -2026,7 +2181,6 @@
             document.getElementById('alarm-modal-desc').textContent = desc;
             document.getElementById('alarm-modal').classList.remove('hidden');
             document.getElementById('alarm-modal').classList.add('flex');
-
             if("Notification" in window && Notification.permission === "granted") {
                 new Notification(title, { body: desc, icon: 'logo.png' });
             }
@@ -2077,18 +2231,12 @@
             }
         }
 
-        /* =========================================================================
-6. RELATÓRIO GERAL MENSAL EM PDF + ALERTA DE FIM DE MÊS
-           ========================================================================= */
         function checkMonthlyReportBanner() {
             const now = new Date();
             const lastDayOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
             if(now.getDate() >= (lastDayOfMonth - 4) || now.getDate() === 1) {
                 const banner = document.getElementById('monthly-report-banner');
-                if(banner) {
-                    banner.classList.remove('hidden');
-                    banner.classList.add('flex');
-                }
+                if(banner) { banner.classList.remove('hidden'); banner.classList.add('flex'); }
             }
         }
 
@@ -2101,12 +2249,8 @@
 
             let totalEntradas = 0, totalSaidas = 0, totalDizimo = 0;
             cofreRecords.forEach(r => {
-                if(r.type === 'entrada') {
-                    totalEntradas += r.amount;
-                    if(r.applyTithe) totalDizimo += r.titheValue;
-                } else {
-                    totalSaidas += r.amount;
-                }
+                if(r.type === 'entrada') { totalEntradas += r.amount; if(r.applyTithe) totalDizimo += r.titheValue; }
+                else { totalSaidas += r.amount; }
             });
             const saldoCaixa = totalEntradas - totalSaidas - totalDizimo;
 
@@ -2177,19 +2321,13 @@
                     </table>
 
                     <h2 style="font-size:15px; font-weight:700; color:#0f172a; margin-bottom:8px;">2. Desempenho de Vendas & Pedidos</h2>
-                    <p style="font-size:11px; color:#475569; margin-bottom:16px;">
-                        Pedidos Entregues: <strong>${pedidosEntregues.length}</strong> (Total faturado: <strong>${formatKz(totalVendasPedidos)}</strong>) | Pedidos em Curso/Pendentes: <strong>${pedidosPendentes.length}</strong>
-                    </p>
+                    <p style="font-size:11px; color:#475569; margin-bottom:16px;">Pedidos Entregues: <strong>${pedidosEntregues.length}</strong> (Total faturado: <strong>${formatKz(totalVendasPedidos)}</strong>) | Pedidos em Curso/Pendentes: <strong>${pedidosPendentes.length}</strong></p>
 
                     <h2 style="font-size:15px; font-weight:700; color:#0f172a; margin-bottom:8px;">3. Desempenho de Metas (${n1} & ${n2})</h2>
-                    <p style="font-size:11px; color:#475569; margin-bottom:16px;">
-                        Metas Concluídas: <strong>${metasConcluidas} de ${metasTotal}</strong> (${taxaMetas}% de taxa de execução).
-                    </p>
+                    <p style="font-size:11px; color:#475569; margin-bottom:16px;">Metas Concluídas: <strong>${metasConcluidas} de ${metasTotal}</strong> (${taxaMetas}% de taxa de execução).</p>
 
                     <h2 style="font-size:15px; font-weight:700; color:#0f172a; margin-bottom:8px;">4. Rotina de Skincare (60 Dias) & Inventário de Cosméticos</h2>
-                    <p style="font-size:11px; color:#475569; margin-bottom:10px;">
-                        Sessões de Skincare Concluídas: <strong>${skincareFeitos}</strong> | Dias Planeados no Calendário: <strong>${diasSkincare.length}</strong> | Produtos em Inventário: <strong>${healthProducts.length}</strong> (Em falta/Reposição: <strong>${healthProducts.filter(p=>p.qtd===0).length}</strong>)
-                    </p>
+                    <p style="font-size:11px; color:#475569; margin-bottom:10px;">Sessões de Skincare Concluídas: <strong>${skincareFeitos}</strong> | Dias Planeados: <strong>${diasSkincare.length}</strong> | Produtos em Inventário: <strong>${healthProducts.length}</strong> (Em falta: <strong>${healthProducts.filter(p=>p.qtd===0).length}</strong>)</p>
                 </div>
             `;
 
@@ -2204,14 +2342,11 @@
             try {
                 await html2pdf().set(opt).from(wrapper).save();
                 showToast("Relatório PDF transferido com sucesso! 📊✅");
-            } catch(e) {
-                console.error("Erro ao gerar PDF:", e);
-                showToast("Erro ao gerar PDF.", "error");
-            }
+            } catch(e) { showToast("Erro ao gerar PDF.", "error"); }
         };
 
         /* =========================================================================
-           INVENTÁRIO DE SAÚDE EXISTENTE
+           INVENTÁRIO DE SAÚDE & ALAMBAMENTO
            ========================================================================= */
         bindEvent('health-form', 'submit', async(e) => {
             e.preventDefault();
@@ -2232,8 +2367,7 @@
             if(!userId) return;
             const prod = healthProducts.find(p => p.id === id);
             if(!prod) return;
-            let newQtd = (prod.qtd || 0) + delta;
-            if(newQtd < 0) newQtd = 0;
+            let newQtd = Math.max(0, (prod.qtd || 0) + delta);
             await updateDoc(doc(db,'artifacts',appId,'users',userId,'health_inv',id), {qtd: newQtd});
         };
 
@@ -2250,10 +2384,7 @@
             
             listEl.innerHTML = healthProducts.map(p => {
                 const isZero = p.qtd === 0;
-                let icon = 'ph-sparkle';
-                if(p.tipo === 'Cabelo') icon = 'ph-scissors';
-                if(p.tipo === 'Corpo') icon = 'ph-drop';
-
+                let icon = p.tipo === 'Cabelo' ? 'ph-scissors' : (p.tipo === 'Corpo' ? 'ph-drop' : 'ph-sparkle');
                 return `
                 <div class="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl border ${isZero ? 'border-rose-300 dark:border-rose-800/50 bg-rose-50/50 dark:bg-rose-900/10' : 'border-slate-200 dark:border-slate-700'} shadow-sm group">
                     <div class="flex flex-col min-w-0 flex-1">
@@ -2266,7 +2397,6 @@
                             ${isZero ? `<span class="text-[9px] bg-rose-100 text-rose-600 px-1.5 py-0.5 rounded font-bold uppercase animate-pulse">⚠️ Reposição</span>` : ''}
                         </div>
                     </div>
-                    
                     <div class="flex items-center gap-3 shrink-0 ml-2">
                         <div class="flex items-center gap-1 bg-white dark:bg-slate-800 p-1 rounded-lg border border-slate-200 dark:border-slate-700">
                             <button onclick="updateHealthQtd('${p.id}', -1)" class="w-6 h-6 rounded flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors"><i class="ph-bold ph-minus"></i></button>
@@ -2279,7 +2409,6 @@
             }).join('');
         }
 
-        /* --- ALAMBAMENTO (CARTA ATUALIZADA) --- */
         const alambItens = [
             { id: 'p1', cat: 'Família do Pai', nome: 'Fatos completos originais (tam. 48 e 50)', max: 2 },
             { id: 'p2', cat: 'Família do Pai', nome: 'Pares de meias', max: 2 },
@@ -2314,30 +2443,22 @@
 
         window.updateAlambamentoInput = async (id, val, max) => {
             if(!userId) return;
-            let num = parseInt(val);
-            if(isNaN(num)) num = 0;
-            if(num < 0) num = 0;
-            if(num > max) num = max;
-            let newQtd = {...alambamentoQtd, [id]: num};
-            await setDoc(doc(db,'artifacts',appId,'users',userId,'alambamento','status'), {qtd: newQtd}, {merge: true});
+            let num = Math.min(max, Math.max(0, parseInt(val) || 0));
+            await setDoc(doc(db,'artifacts',appId,'users',userId,'alambamento','status'), {qtd: {...alambamentoQtd, [id]: num}}, {merge: true});
         };
 
         window.updateAlambamentoBtn = async (id, delta, max) => {
             if(!userId) return;
             let current = parseInt(alambamentoQtd[id] || 0);
-            let num = current + delta;
-            if(num < 0) num = 0;
-            if(num > max) num = max;
+            let num = Math.min(max, Math.max(0, current + delta));
             if(num === current) return;
-            let newQtd = {...alambamentoQtd, [id]: num};
-            await setDoc(doc(db,'artifacts',appId,'users',userId,'alambamento','status'), {qtd: newQtd}, {merge: true});
+            await setDoc(doc(db,'artifacts',appId,'users',userId,'alambamento','status'), {qtd: {...alambamentoQtd, [id]: num}}, {merge: true});
         };
 
         function renderAlambamento() {
             const containerEl = document.getElementById('alamb-container');
             if(!containerEl) return;
             let sumRatio = 0;
-            
             const categorias = ['Família do Pai', 'Família da Mãe', 'Bebidas', 'Dote e Valores'];
             let html = '';
 
@@ -2350,7 +2471,6 @@
                         ${itensCat.map(item => {
                             let curr = parseInt(alambamentoQtd[item.id] || 0);
                             sumRatio += (curr / item.max);
-                            
                             return `
                             <div class="flex flex-col gap-1">
                                 <span class="text-sm font-medium text-slate-700 dark:text-slate-200">${item.nome}</span>
@@ -2363,8 +2483,7 @@
                                     </div>
                                 </div>
                                 <div class="w-full bg-slate-100 dark:bg-slate-700/50 h-1.5 rounded-full mt-1"><div class="bg-gold-500 h-1.5 rounded-full transition-all duration-300" style="width: ${(curr/item.max)*100}%"></div></div>
-                            </div>
-                            `;
+                            </div>`;
                         }).join('')}
                     </div>
                 </div>`;
@@ -2376,6 +2495,9 @@
             containerEl.innerHTML = html;
         }
 
+        /* =========================================================================
+           PEDIDOS, CALCULADORA & COFRE
+           ========================================================================= */
         bindEvent('pedido-form', 'submit', async(e)=>{ 
             e.preventDefault(); 
             if(!userId) return; 
@@ -2386,9 +2508,7 @@
                     valor: parseFloat(document.getElementById('pedido-valor').value) || 0,
                     dataEntrega: document.getElementById('pedido-data').value || '',
                     local: document.getElementById('pedido-local').value || '',
-                    status: 'pendente', 
-                    faturado: false,
-                    createdAt: Date.now() 
+                    status: 'pendente', faturado: false, createdAt: Date.now() 
                 }); 
                 e.target.reset(); 
                 showToast("Pedido Adicionado!"); 
@@ -2404,12 +2524,7 @@
                 updates.faturado = true;
                 const valor = parseFloat(pedido.valor);
                 await addDoc(collection(db,'artifacts',appId,'users',userId,'cofre'), {
-                    type: 'entrada',
-                    amount: valor,
-                    desc: `Venda: ${pedido.produto} (${pedido.cliente})`,
-                    applyTithe: true,
-                    titheValue: valor * 0.1,
-                    createdAt: Date.now()
+                    type: 'entrada', amount: valor, desc: `Venda: ${pedido.produto} (${pedido.cliente})`, applyTithe: true, titheValue: valor * 0.1, createdAt: Date.now()
                 });
                 showToast("Entregue! Valor creditado no Cofre c/ Dízimo.");
             }
@@ -2417,9 +2532,7 @@
         }; 
 
         window.deletePedido = async(id) => { 
-            if(userId && confirm("Tem a certeza que deseja eliminar este pedido?")) {
-                await deleteDoc(doc(db,'artifacts',appId,'users',userId,'pedidos',id)); 
-            }
+            if(userId && confirm("Tem a certeza que deseja eliminar este pedido?")) await deleteDoc(doc(db,'artifacts',appId,'users',userId,'pedidos',id)); 
         }; 
         
         function renderPedidos() { 
@@ -2428,10 +2541,7 @@
             const colEntregue = document.getElementById('col-entregue');
             if(!colPendente || !colPrep || !colEntregue) return;
             const cols = { pendente: [], preparacao: [], entregue: [] }; 
-            pedidos.forEach(p => {
-                const st = cols[p.status] ? p.status : 'pendente';
-                cols[st].push(p);
-            }); 
+            pedidos.forEach(p => { cols[cols[p.status] ? p.status : 'pendente'].push(p); }); 
             if(document.getElementById('count-pendente')) document.getElementById('count-pendente').textContent = cols.pendente.length; 
             if(document.getElementById('count-preparacao')) document.getElementById('count-preparacao').textContent = cols.preparacao.length; 
             if(document.getElementById('count-entregue')) document.getElementById('count-entregue').textContent = cols.entregue.length; 
@@ -2452,7 +2562,6 @@
                     ${p.local ? `<p class="flex items-start gap-1"><i class="ph-bold ph-map-pin mt-0.5"></i> <span class="break-words">${p.local}</span></p>` : ''}
                     ${p.dataEntrega ? `<p class="flex items-center gap-1"><i class="ph-bold ph-calendar"></i> ${formatDate(p.dataEntrega)}</p>` : ''}
                 </div>` : ''}
-                
                 <div class="flex justify-between items-center mt-3 pt-3 border-t border-slate-100 dark:border-slate-700">
                     <div class="flex gap-2">
                         ${statusAtual !== 'pendente' ? `<button onclick="updatePedidoStatus('${p.id}', '${statusAtual==='entregue'?'preparacao':'pendente'}')" class="text-xs bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-600"><i class="ph-bold ph-arrow-left"></i></button>` : '<div></div>'} 
@@ -2475,21 +2584,15 @@
         window.clearCalculator = () => { calcInputs.forEach(input => input.value = ''); [loteValor, loteQtd, freteTotalInput, marketingTotalInput].forEach(el => { if(el) el.value = ''; }); calcularPrecificacao(); localStorage.removeItem('versatil_calc_state'); showToast("Calculadora limpa!"); };
 
         bindEvent('cofre-form', 'submit', async(e) => { e.preventDefault(); if(!userId) return; const t = document.querySelector('input[name="cofre-type"]:checked').value, a = parseFloat(document.getElementById('cofre-amount').value), c = document.getElementById('cofre-dizimo-check').checked && t==='entrada'; try { await addDoc(collection(db,'artifacts',appId,'users',userId,'cofre'), { type:t, amount:a, desc:document.getElementById('cofre-desc').value.trim(), applyTithe:c, titheValue: c?(a*0.1):0, createdAt:Date.now() }); e.target.reset(); showToast("Registado!"); }catch(er){} });
-        
-        window.deleteCofreRecord=async(id)=>{
-            if(userId && confirm("Tem a certeza que deseja eliminar esta movimentação do Cofre?")) {
-                await deleteDoc(doc(db,'artifacts',appId,'users',userId,'cofre',id));
-            }
-        }; 
+        window.deleteCofreRecord=async(id)=>{ if(userId && confirm("Tem a certeza que deseja eliminar esta movimentação do Cofre?")) await deleteDoc(doc(db,'artifacts',appId,'users',userId,'cofre',id)); }; 
         
         function renderCofre(){ const listEl = document.getElementById('cofre-list'); if(!listEl) return; if(cofreRecords.length===0){listEl.innerHTML='';document.getElementById('cofre-empty').classList.remove('hidden');return;} document.getElementById('cofre-empty').classList.add('hidden'); listEl.innerHTML=cofreRecords.map(r=>`<div class="flex justify-between items-center p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm"><div><div class="flex gap-2 mb-1"><span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${r.type==='entrada'?'bg-emerald-100 text-emerald-700':'bg-rose-100 text-rose-700'}">${r.type}</span><span class="text-xs text-slate-400">${new Date(r.createdAt).toLocaleDateString()}</span></div><p class="font-bold text-sm dark:text-white">${r.desc}</p>${r.applyTithe?`<p class="text-[10px] text-amber-500 font-medium mt-1"><i class="ph-fill ph-hands-praying"></i> Dízimo (10% s/ lucro): ${formatKz(r.titheValue)}</p>`:''}</div><div class="flex items-center gap-3"><span class="font-bold ${r.type==='entrada'?'text-emerald-600':'text-rose-600'}">${r.type==='entrada'?'+':'-'}${formatKz(r.amount)}</span><button onclick="deleteCofreRecord('${r.id}')" class="text-slate-300 hover:text-rose-500"><i class="ph-fill ph-trash"></i></button></div></div>`).join(''); }
 
         /* =========================================================================
-           PERFIS DE DEVEDORES, LINK EXCLUSIVO & REEMBOLSO SEPARADO (BRUTO vs. LUCRO)
+           PERFIS DE DEVEDORES, BÓNUS POR INDICAÇÃO, LINK EXCLUSIVO & REEMBOLSO
            ========================================================================= */
         function generateDebtShareToken() {
-            const rand = Math.random().toString(36).substring(2, 10) + Math.random().toString(36).substring(2, 6);
-            return `vt_${rand}`;
+            return `vt_${Math.random().toString(36).substring(2, 10)}${Math.random().toString(36).substring(2, 6)}`;
         }
 
         function buildDebtorProfileUrl(profileId, token) {
@@ -2529,18 +2632,19 @@
             if (!userId || !profile || !profile.id) return;
             const token = profile.shareToken || generateDebtShareToken();
             const profileDebts = getDebtsForProfile(profile.id);
+            const bonusRate = parseFloat(profile.bonusRate) || 0;
 
-            let totalOpen = 0, totalPaid = 0, totalProfit = 0;
+            let totalOpen = 0, totalPaid = 0, totalProfit = 0, totalInterestOnly = 0;
             const items = profileDebts.map(rec => {
                 const calc = getDynamicAmount(rec);
                 const finalAmt = rec.isPaid ? (parseFloat(rec.amount) || calc.currentAmount) : calc.currentAmount;
                 const profitAmt = Math.max(0, finalAmt - calc.base);
+                const interestAmt = Math.max(0, calc.totalInterest);
                 totalProfit += profitAmt;
-                if (rec.isPaid) {
-                    totalPaid += finalAmt;
-                } else if ((rec.type || 'receber') === 'receber') {
-                    totalOpen += finalAmt;
-                }
+                totalInterestOnly += interestAmt;
+                if (rec.isPaid) totalPaid += finalAmt;
+                else if ((rec.type || 'receber') === 'receber') totalOpen += finalAmt;
+
                 return {
                     id: rec.id,
                     name: rec.name || profile.name,
@@ -2548,9 +2652,11 @@
                     category: rec.category || profile.category || 'negocio',
                     baseAmount: calc.base,
                     interestRate: parseFloat(rec.interest) || 0,
-                    interestAmount: Math.max(0, calc.totalInterest),
+                    interestAmount: interestAmt,
                     penaltyRate: calc.penaltyRate,
                     penaltyAmount: Math.max(0, calc.penalty),
+                    waivedPenaltyPct: calc.waivedPenaltyPct || 0,
+                    waivedPenaltyKz: calc.waivedPenaltyKz || 0,
                     lateWeeks: calc.lateInfo.w || 0,
                     isLate: !!calc.lateInfo.isLate,
                     profitAmount: profitAmt,
@@ -2562,15 +2668,20 @@
                 };
             });
 
+            const bonusAmount = totalInterestOnly * (bonusRate / 100);
+
             await setDoc(doc(db, 'artifacts', appId, 'public_debtor_profiles', profile.id), {
                 profileId: profile.id,
                 ownerUid: userId,
                 shareToken: token,
                 debtorName: profile.name,
                 category: profile.category || 'negocio',
+                bonusRate,
+                bonusAmount,
                 totalOpen,
                 totalPaid,
                 totalProfit,
+                totalInterestOnly,
                 debtsCount: items.length,
                 debts: items,
                 updatedAt: Date.now()
@@ -2582,33 +2693,44 @@
             if (!userId) return;
             const nameInput = document.getElementById('profile-name-input');
             const catInput = document.getElementById('profile-category-input');
+            const bonusInput = document.getElementById('profile-bonus-input');
             const name = nameInput ? nameInput.value.trim() : '';
             const category = catInput ? catInput.value : 'negocio';
+            const bonusRate = Math.min(100, Math.max(0, parseFloat(bonusInput && bonusInput.value) || 0));
             if (!name) return;
 
             const shareToken = generateDebtShareToken();
             const docRef = await addDoc(collection(db, 'artifacts', appId, 'users', userId, 'debtor_profiles'), {
-                name,
-                category,
-                shareToken,
-                createdAt: Date.now()
+                name, category, bonusRate, shareToken, createdAt: Date.now()
             });
 
             selectedProfileId = docRef.id;
             if (nameInput) nameInput.value = '';
+            if (bonusInput) bonusInput.value = '';
 
-            // Se já existirem dívidas com o mesmo nome sem profileId, vincula automaticamente
             const matchingDebts = records.filter(r => !r.profileId && (r.name || '').trim().toLowerCase() === name.toLowerCase());
             for (const d of matchingDebts) {
                 await updateDoc(doc(db, 'artifacts', appId, 'users', userId, 'debts', d.id), { profileId: docRef.id });
             }
 
-            try {
-                await syncPublicDebtorProfile({ id: docRef.id, name, category, shareToken });
-            } catch (err) {}
-
+            try { await syncPublicDebtorProfile({ id: docRef.id, name, category, bonusRate, shareToken }); } catch (err) {}
             showToast(`Perfil de ${name} criado! 👤✅`);
         });
+
+        window.saveSelectedProfileBonus = async () => {
+            if (!userId || !selectedProfileId) return;
+            const profile = debtorProfiles.find(p => p.id === selectedProfileId);
+            const bonusInput = document.getElementById('selected-profile-bonus-rate');
+            if (!profile || !bonusInput) return;
+
+            let nextRate = Math.min(100, Math.max(0, parseFloat(bonusInput.value) || 0));
+            await updateDoc(doc(db, 'artifacts', appId, 'users', userId, 'debtor_profiles', profile.id), { bonusRate: nextRate });
+            profile.bonusRate = nextRate;
+
+            try { await syncPublicDebtorProfile(profile); } catch (err) {}
+            renderDebtorProfilesUI();
+            showToast(`Bónus de ${nextRate}% salvo no perfil de ${profile.name}! 🎁✅`);
+        };
 
         window.selectDebtorProfile = (profileId) => {
             selectedProfileId = profileId || null;
@@ -2628,18 +2750,13 @@
                 profile.shareToken = token;
             }
 
-            try {
-                await syncPublicDebtorProfile(profile);
-            } catch (err) {}
+            try { await syncPublicDebtorProfile(profile); } catch (err) {}
 
             const url = buildDebtorProfileUrl(profile.id, token);
             try {
                 const copied = await copyTextToClipboard(url);
-                if (copied) {
-                    showToast(`Link exclusivo do perfil de ${profile.name} copiado! 🔗✅`);
-                } else {
-                    prompt("Copia o link exclusivo do perfil:", url);
-                }
+                if (copied) showToast(`Link exclusivo do perfil de ${profile.name} copiado! 🔗✅`);
+                else prompt("Copia o link exclusivo do perfil:", url);
             } catch (err) {
                 prompt("Copia o link exclusivo do perfil:", url);
             }
@@ -2654,9 +2771,7 @@
             const oldId = selectedProfileId;
             selectedProfileId = null;
             await deleteDoc(doc(db, 'artifacts', appId, 'users', userId, 'debtor_profiles', oldId));
-            try {
-                await deleteDoc(doc(db, 'artifacts', appId, 'public_debtor_profiles', oldId));
-            } catch (err) {}
+            try { await deleteDoc(doc(db, 'artifacts', appId, 'public_debtor_profiles', oldId)); } catch (err) {}
             showToast("Perfil removido.", "info");
         };
 
@@ -2664,26 +2779,17 @@
             if (!userId || !selectedProfileId) return;
             const selectEl = document.getElementById('existing-debt-select');
             const debtId = selectEl ? selectEl.value : '';
-            if (!debtId) {
-                showToast("Seleciona uma dívida existente para anexar.", "info");
-                return;
-            }
+            if (!debtId) { showToast("Seleciona uma dívida existente para anexar.", "info"); return; }
 
             const profile = debtorProfiles.find(p => p.id === selectedProfileId);
             const debt = records.find(r => r.id === debtId);
             if (!profile || !debt) return;
 
-            await updateDoc(doc(db, 'artifacts', appId, 'users', userId, 'debts', debtId), {
-                profileId: profile.id,
-                name: profile.name
-            });
+            await updateDoc(doc(db, 'artifacts', appId, 'users', userId, 'debts', debtId), { profileId: profile.id, name: profile.name });
             debt.profileId = profile.id;
             debt.name = profile.name;
 
-            try {
-                await syncPublicDebtorProfile(profile);
-            } catch (err) {}
-
+            try { await syncPublicDebtorProfile(profile); } catch (err) {}
             showToast(`Dívida anexada ao perfil de ${profile.name}! 🔗✅`);
             renderDebtorProfilesUI();
             renderDebtsList();
@@ -2697,10 +2803,14 @@
             const subEl = document.getElementById('active-profile-subtitle');
             const copyBtn = document.getElementById('btn-copy-profile-link');
             const delBtn = document.getElementById('btn-delete-profile');
+            const bonusBox = document.getElementById('profile-bonus-box');
+            const bonusRateInput = document.getElementById('selected-profile-bonus-rate');
             const attachBox = document.getElementById('attach-existing-debt-box');
             const selectEl = document.getElementById('existing-debt-select');
             const statOpen = document.getElementById('profile-stat-open');
             const statProfit = document.getElementById('profile-stat-profit');
+            const statBonusLabel = document.getElementById('profile-stat-bonus-label');
+            const statBonus = document.getElementById('profile-stat-bonus');
             const statPaid = document.getElementById('profile-stat-paid');
 
             if (countEl) countEl.textContent = debtorProfiles.length;
@@ -2719,7 +2829,8 @@
                     ? 'bg-indigo-600 text-white shadow-sm ring-2 ring-indigo-300 dark:ring-indigo-700'
                     : 'bg-slate-100 dark:bg-slate-700/80 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600';
                 const catIcon = p.category === 'amigo' ? '🤝' : '💼';
-                return `<button type="button" onclick="selectDebtorProfile('${p.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${chipStyle}">${catIcon} ${p.name} (${pDebts.length})</button>`;
+                const bBadge = (parseFloat(p.bonusRate) || 0) > 0 ? ` • 🎁 ${parseFloat(p.bonusRate)}%` : '';
+                return `<button type="button" onclick="selectDebtorProfile('${p.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${chipStyle}">${catIcon} ${p.name} (${pDebts.length})${bBadge}</button>`;
             }).join('');
 
             chipsEl.innerHTML = chipsHtml;
@@ -2727,34 +2838,37 @@
             const selectedProfile = debtorProfiles.find(p => p.id === selectedProfileId);
             const targetDebts = selectedProfile ? getDebtsForProfile(selectedProfile.id) : records;
 
-            let openSum = 0, profitSum = 0, paidSum = 0;
+            let openSum = 0, profitSum = 0, interestSum = 0, paidSum = 0;
             targetDebts.forEach(rec => {
                 const calc = getDynamicAmount(rec);
                 const finalAmt = rec.isPaid ? (parseFloat(rec.amount) || calc.currentAmount) : calc.currentAmount;
                 profitSum += Math.max(0, finalAmt - calc.base);
-                if (rec.isPaid) {
-                    paidSum += finalAmt;
-                } else if ((rec.type || 'receber') === 'receber') {
-                    openSum += finalAmt;
-                }
+                interestSum += Math.max(0, calc.totalInterest);
+                if (rec.isPaid) paidSum += finalAmt;
+                else if ((rec.type || 'receber') === 'receber') openSum += finalAmt;
             });
+
+            const activeBonusRate = selectedProfile ? (parseFloat(selectedProfile.bonusRate) || 0) : 0;
+            const bonusSum = interestSum * (activeBonusRate / 100);
 
             if (statOpen) statOpen.textContent = formatKz(openSum);
             if (statProfit) statProfit.textContent = formatKz(profitSum);
+            if (statBonusLabel) statBonusLabel.textContent = `🎁 Bónus a Ganhar (${activeBonusRate}%)`;
+            if (statBonus) statBonus.textContent = formatKz(bonusSum);
             if (statPaid) statPaid.textContent = formatKz(paidSum);
 
             if (selectedProfile) {
                 if (titleEl) titleEl.textContent = `Perfil: ${selectedProfile.name}`;
                 if (badgeEl) badgeEl.textContent = selectedProfile.category === 'amigo' ? '🤝 Amigo' : '💼 Negócio';
-                if (subEl) subEl.textContent = `${targetDebts.length} dívida(s) associada(s) a este perfil • Link exclusivo pronto para partilhar.`;
+                if (subEl) subEl.textContent = `${targetDebts.length} dívida(s) associada(s) • Bónus: ${activeBonusRate}% sobre lucro dos juros • Link exclusivo pronto.`;
                 if (copyBtn) copyBtn.classList.remove('hidden');
                 if (delBtn) delBtn.classList.remove('hidden');
+                if (bonusBox) bonusBox.classList.remove('hidden');
+                if (bonusRateInput) bonusRateInput.value = activeBonusRate;
                 if (attachBox) attachBox.classList.remove('hidden');
 
                 const personNameInput = document.getElementById('personName');
-                if (personNameInput && !personNameInput.value) {
-                    personNameInput.value = selectedProfile.name;
-                }
+                if (personNameInput && !personNameInput.value) personNameInput.value = selectedProfile.name;
 
                 if (selectEl) {
                     const availableDebts = records.filter(r => r.profileId !== selectedProfile.id);
@@ -2763,17 +2877,17 @@
                     } else {
                         selectEl.innerHTML = availableDebts.map(d => {
                             const c = getDynamicAmount(d);
-                            const stLabel = d.isPaid ? 'Liquidada' : 'Em aberto';
-                            return `<option value="${d.id}">${d.name || 'Sem nome'} — ${formatKz(c.currentAmount)} (${stLabel})</option>`;
+                            return `<option value="${d.id}">${d.name || 'Sem nome'} — ${formatKz(c.currentAmount)} (${d.isPaid ? 'Liquidada' : 'Em aberto'})</option>`;
                         }).join('');
                     }
                 }
             } else {
                 if (titleEl) titleEl.textContent = 'Todos os Devedores (Visão Geral)';
                 if (badgeEl) badgeEl.textContent = 'Geral';
-                if (subEl) subEl.textContent = 'Seleciona ou cria um perfil acima para anexar dívidas existentes e gerar o link exclusivo do cliente.';
+                if (subEl) subEl.textContent = 'Seleciona ou cria um perfil acima para anexar dívidas existentes, definir bónus e gerar o link exclusivo do cliente.';
                 if (copyBtn) copyBtn.classList.add('hidden');
                 if (delBtn) delBtn.classList.add('hidden');
+                if (bonusBox) bonusBox.classList.add('hidden');
                 if (attachBox) attachBox.classList.add('hidden');
             }
         }
@@ -2785,6 +2899,8 @@
             let p = 0; 
             let l = {isLate:false, w:0}; 
             let pr = rec.penaltyRate !== undefined ? parseFloat(rec.penaltyRate) : 5; 
+            let waivedPenaltyPct = parseFloat(rec.waivedPenaltyPct) || 0;
+            let waivedPenaltyKz = (base * (waivedPenaltyPct / 100)) + (parseFloat(rec.waivedPenalty) || 0);
             
             if(!rec.isPaid && rec.endDate && rec.type==='receber' && rec.category!=='amigo'){ 
                 let parts = rec.endDate.split('-');
@@ -2792,20 +2908,20 @@
                     let end = new Date(parts[0], parts[1]-1, parts[2]); 
                     let today = new Date(); 
                     today.setHours(0,0,0,0); 
-                    
                     if(today > end){
                         let daysLate = Math.round((today.getTime() - end.getTime()) / 86400000); 
                         if(daysLate > 0){
                             l.isLate = true; 
                             let w = Math.ceil(daysLate / 7); 
                             l.w = w; 
-                            p = base * (pr/100) * w; 
+                            let rawPenalty = base * (pr/100) * w;
+                            p = Math.max(0, rawPenalty - waivedPenaltyKz);
                             currentAmount += p;
                         }
                     } 
                 }
             } 
-            return {currentAmount, base, totalInterest, penalty:p, lateInfo:l, penaltyRate: pr}; 
+            return {currentAmount, base, totalInterest, penalty:p, waivedPenaltyPct, waivedPenaltyKz, lateInfo:l, penaltyRate: pr}; 
         }
         
         function updateFinanceDashboard(){ 
@@ -2845,34 +2961,22 @@
             try { 
                 await addDoc(collection(db,'artifacts',appId,'users',userId,'debts'), { 
                     type:document.querySelector('input[name="type"]:checked').value, 
-                    category, 
-                    name:personNameVal,
-                    profileId: linkedProfileId,
-                    baseAmount:a, 
-                    interest:i, 
-                    penaltyRate:pr,
-                    duration:w, 
-                    startDate:startInput.value, 
-                    endDate:endInput.value, 
-                    amount:a+(a*(i/100)*w), 
-                    isPaid:false, 
-                    createdAt:Date.now() 
+                    category, name:personNameVal, profileId: linkedProfileId,
+                    baseAmount:a, interest:i, penaltyRate:pr, waivedPenaltyPct:0, waivedPenalty:0,
+                    duration:w, startDate:startInput.value, endDate:endInput.value, 
+                    amount:a+(a*(i/100)*w), isPaid:false, createdAt:Date.now() 
                 }); 
                 if (linkedProfileId) {
                     const prof = debtorProfiles.find(p => p.id === linkedProfileId);
-                    if (prof) {
-                        try { await syncPublicDebtorProfile(prof); } catch (err) {}
-                    }
+                    if (prof) { try { await syncPublicDebtorProfile(prof); } catch (err) {} }
                 }
                 e.target.reset(); 
-                
                 const pinEl = document.getElementById('pinDefaults');
                 if(pinEl && pinEl.checked) {
                     if(localStorage.getItem('versatil_def_duration')) document.getElementById('duration').value = localStorage.getItem('versatil_def_duration');
                     if(localStorage.getItem('versatil_def_interest')) document.getElementById('interest').value = localStorage.getItem('versatil_def_interest');
                     if(localStorage.getItem('versatil_def_penalty')) document.getElementById('penaltyRate').value = localStorage.getItem('versatil_def_penalty');
                 }
-                
                 updatePrev(); 
                 showToast("Dívida Registada!"); 
             }catch(er){} 
@@ -2891,53 +2995,29 @@
                     const nowTs = Date.now();
                     if (rec.type === 'receber') {
                         await addDoc(collection(db,'artifacts',appId,'users',userId,'cofre'), {
-                            type: 'entrada',
-                            amount: base,
-                            desc: `Reembolso Bruto (Capital): ${rec.name}`,
-                            applyTithe: false,
-                            titheValue: 0,
-                            createdAt: nowTs
+                            type: 'entrada', amount: base, desc: `Reembolso Bruto (Capital): ${rec.name}`, applyTithe: false, titheValue: 0, createdAt: nowTs
                         });
                         if (lucroTotal > 0) {
                             await addDoc(collection(db,'artifacts',appId,'users',userId,'cofre'), {
-                                type: 'entrada',
-                                amount: lucroTotal,
-                                desc: `Lucro Dívida (Juros/Multas): ${rec.name}`,
-                                applyTithe: true,
-                                titheValue: lucroTotal * 0.1,
-                                createdAt: nowTs + 1
+                                type: 'entrada', amount: lucroTotal, desc: `Lucro Dívida (Juros/Multas): ${rec.name}`, applyTithe: true, titheValue: lucroTotal * 0.1, createdAt: nowTs + 1
                             });
                         }
                     } else {
                         await addDoc(collection(db,'artifacts',appId,'users',userId,'cofre'), {
-                            type: 'saida',
-                            amount: currentAmount,
-                            desc: `Liquidação Dívida: ${rec.name} (Pago)`,
-                            applyTithe: false,
-                            titheValue: 0,
-                            createdAt: nowTs
+                            type: 'saida', amount: currentAmount, desc: `Liquidação Dívida: ${rec.name} (Pago)`, applyTithe: false, titheValue: 0, createdAt: nowTs
                         });
                     }
 
-                    await updateDoc(doc(db,'artifacts',appId,'users',userId,'debts',id),{
-                        isPaid: true,
-                        amount: currentAmount
-                    });
+                    await updateDoc(doc(db,'artifacts',appId,'users',userId,'debts',id),{ isPaid: true, amount: currentAmount });
                     rec.isPaid = true;
                     rec.amount = currentAmount;
 
                     if (rec.profileId) {
                         const prof = debtorProfiles.find(p => p.id === rec.profileId);
-                        if (prof) {
-                            try { await syncPublicDebtorProfile(prof); } catch (err) {}
-                        }
+                        if (prof) { try { await syncPublicDebtorProfile(prof); } catch (err) {} }
                     }
 
-                    showToast(
-                        rec.type === 'receber' && lucroTotal > 0
-                            ? "Bruto e Lucro creditados separadamente no Cofre (10% dízimo só no lucro)! ✅"
-                            : "Liquidação concluída e Cofre atualizado!"
-                    );
+                    showToast(rec.type === 'receber' && lucroTotal > 0 ? "Bruto e Lucro creditados separadamente no Cofre (10% dízimo só no lucro)! ✅" : "Liquidação concluída e Cofre atualizado!");
                 }
             } else {
                 if(confirm("Desfazer a liquidação desta dívida? (Nota: Os registos no Cofre NÃO serão apagados automaticamente)")) {
@@ -2945,9 +3025,7 @@
                     rec.isPaid = false;
                     if (rec.profileId) {
                         const prof = debtorProfiles.find(p => p.id === rec.profileId);
-                        if (prof) {
-                            try { await syncPublicDebtorProfile(prof); } catch (err) {}
-                        }
+                        if (prof) { try { await syncPublicDebtorProfile(prof); } catch (err) {} }
                     }
                     showToast("Dívida reaberta!");
                 }
@@ -2961,9 +3039,7 @@
                 records = records.filter(r => r.id !== id);
                 if (rec && rec.profileId) {
                     const prof = debtorProfiles.find(p => p.id === rec.profileId);
-                    if (prof) {
-                        try { await syncPublicDebtorProfile(prof); } catch (err) {}
-                    }
+                    if (prof) { try { await syncPublicDebtorProfile(prof); } catch (err) {} }
                 }
             }
         };
@@ -2987,17 +3063,18 @@
                 });
                 
                 listEl.innerHTML=filtered.map(rec=>{ 
-                    const {currentAmount,base,totalInterest,penalty,lateInfo,penaltyRate}=getDynamicAmount(rec); 
+                    const {currentAmount,base,totalInterest,penalty,waivedPenaltyPct,waivedPenaltyKz,lateInfo,penaltyRate}=getDynamicAmount(rec); 
                     const isAmigo = rec.category === 'amigo';
                     const recType = rec.type || 'receber';
                     
                     let breakdownInfo = '';
                     if(recType === 'receber') {
                         if(!isAmigo) {
-                            let interestRateStr = rec.interest !== undefined ? ` (${rec.interest}%)` : '';
+                            let interestRateStr = rec.interest !== undefined ? ` (${rec.interest}% • ${rec.duration || 1} sem.)` : '';
                             breakdownInfo = `<div class="mt-2.5 p-2.5 bg-slate-50 dark:bg-slate-900/50 rounded-lg text-[10px] sm:text-[11px] space-y-1.5 w-full border border-slate-100 dark:border-slate-800">
                                 <div class="flex justify-between items-center gap-2"><span class="text-slate-500">Valor Bruto:</span><span class="font-medium dark:text-slate-300 whitespace-nowrap">${formatKz(base)}</span></div>
                                 <div class="flex justify-between items-center gap-2"><span class="text-slate-500">Valor dos Juros${interestRateStr}:</span><span class="font-medium dark:text-slate-300 whitespace-nowrap">${formatKz(totalInterest)}</span></div>
+                                ${waivedPenaltyKz > 0 ? `<div class="flex justify-between items-center gap-2 text-amber-600 dark:text-amber-400"><span>Multa Perdoada (${waivedPenaltyPct ? `-${waivedPenaltyPct}%` : 'Ajuste'}):</span><span class="font-bold whitespace-nowrap">-${formatKz(waivedPenaltyKz)}</span></div>` : ''}
                                 ${penalty > 0 ? `<div class="flex justify-between items-center gap-2 text-rose-500"><span class="font-bold">Multa Atraso (${penaltyRate}%/sem s/ bruto):</span><span class="font-bold whitespace-nowrap">+${formatKz(penalty)}</span></div>` : ''}
                                 <div class="flex justify-between items-center gap-2 border-t border-slate-200 dark:border-slate-700 pt-1.5 mt-1.5 font-bold ${rec.isPaid?'text-slate-500':'text-indigo-600 dark:text-indigo-400'}"><span>Total Final:</span><span class="whitespace-nowrap">${formatKz(rec.isPaid ? (rec.amount || currentAmount) : currentAmount)}</span></div>
                             </div>`;
@@ -3013,16 +3090,11 @@
                     }
 
                     const dateDisplay = rec.endDate ? `${formatDate(rec.startDate)} até ${formatDate(rec.endDate)}` : formatDate(rec.startDate);
-
                     let auraClass = 'border-slate-200 dark:border-slate-700';
                     if (!rec.isPaid) {
-                        if (lateInfo.isLate) {
-                            auraClass = 'border-rose-400 dark:border-rose-500 shadow-[0_0_12px_rgba(244,63,94,0.4)] ring-1 ring-rose-400 dark:ring-rose-500';
-                        } else if (isAmigo) {
-                            auraClass = 'border-blue-400 dark:border-blue-500 shadow-[0_0_12px_rgba(59,130,246,0.4)] ring-1 ring-blue-400 dark:ring-blue-500';
-                        } else {
-                            auraClass = 'border-emerald-400 dark:border-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.4)] ring-1 ring-emerald-400 dark:ring-emerald-500';
-                        }
+                        if (lateInfo.isLate) auraClass = 'border-rose-400 dark:border-rose-500 shadow-[0_0_12px_rgba(244,63,94,0.4)] ring-1 ring-rose-400 dark:ring-rose-500';
+                        else if (isAmigo) auraClass = 'border-blue-400 dark:border-blue-500 shadow-[0_0_12px_rgba(59,130,246,0.4)] ring-1 ring-blue-400 dark:ring-blue-500';
+                        else auraClass = 'border-emerald-400 dark:border-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.4)] ring-1 ring-emerald-400 dark:ring-emerald-500';
                     }
 
                     return `
@@ -3048,15 +3120,12 @@
             } catch(e) { console.error("Erro Listagem Dividas", e); }
         }
 
+        /* =========================================================================
+           METAS, MARKETING & TUTORIAL
+           ========================================================================= */
         window.addGoal=async(e,o)=>{ e.preventDefault(); const t=document.getElementById(`goal-input-${o}`).value; const d=(document.getElementById('goal-date-filter') && document.getElementById('goal-date-filter').value) || getTodayISO(); if(t&&userId){ await addDoc(collection(db,'artifacts',appId,'users',userId,'goals'),{ owner:o, text:t, date:d, completed:false, postponements:0, createdAt:Date.now() }); e.target.reset(); } };
         window.toggleGoal=async(id,c)=>{ if(userId)await updateDoc(doc(db,'artifacts',appId,'users',userId,'goals',id),{completed:!c}); }; 
-        
-        window.deleteGoal=async(id)=>{ 
-            if(userId && confirm("Tem a certeza que deseja eliminar esta meta?")) {
-                await deleteDoc(doc(db,'artifacts',appId,'users',userId,'goals',id)); 
-            }
-        };
-        
+        window.deleteGoal=async(id)=>{ if(userId && confirm("Tem a certeza que deseja eliminar esta meta?")) await deleteDoc(doc(db,'artifacts',appId,'users',userId,'goals',id)); };
         window.saveAsFavorite = async (owner, text) => { if(!userId) return; if(favoriteGoals.some(f => f.owner === owner && f.text === text)) { showToast("Esta meta já é fixa!", "info"); return; } await addDoc(collection(db,'artifacts',appId,'users',userId,'favorites'), {owner, text, createdAt:Date.now()}); showToast("Salva como Meta Fixa ⭐"); };
         window.loadFavorites = async (owner) => { if(!userId) return; const targetDate = (document.getElementById('goal-date-filter') && document.getElementById('goal-date-filter').value) || getTodayISO(); const favs = favoriteGoals.filter(f => f.owner === owner); let added = 0; for(let f of favs) { if(!goals.some(g => g.owner === owner && g.date === targetDate && g.text === f.text)) { await addDoc(collection(db,'artifacts',appId,'users',userId,'goals'), {owner, text:f.text, date:targetDate, completed:false, postponements:0, createdAt:Date.now()}); added++; } } if(added > 0) showToast(`${added} metas carregadas!`); else showToast("Todas as metas fixas já estão na lista de hoje.", "info"); };
         window.postponeGoal = async (id, currentDateStr, postponements) => { if(!userId) return; const currentP = postponements || 0; if(currentP >= 2) { showToast("Não podes adiar mais de 2 vezes!", "error"); return; } const baseDate = currentDateStr || getTodayISO(); const [y, m, d] = baseDate.split('-'); const dateObj = new Date(y, m-1, d); dateObj.setDate(dateObj.getDate() + 1); const nextDateStr = dateObj.getFullYear() + '-' + String(dateObj.getMonth()+1).padStart(2,'0') + '-' + String(dateObj.getDate()).padStart(2,'0'); await updateDoc(doc(db,'artifacts',appId,'users',userId,'goals',id), { date: nextDateStr, postponements: currentP + 1 }); showToast("Meta adiada para amanhã ➡️", "info"); };
@@ -3076,13 +3145,7 @@
         }
 
         bindEvent('post-form', 'submit', async(e)=>{ e.preventDefault(); if(!userId) return; try { await addDoc(collection(db,'artifacts',appId,'users',userId,'posts'), { text: document.getElementById('post-input').value, status: 'ideia', createdAt: Date.now() }); e.target.reset(); showToast("Ideia adicionada!"); } catch(er) {} });
-        
-        window.deletePost = async(id) => { 
-            if(userId && confirm("Tem a certeza que deseja eliminar este post?")) {
-                await deleteDoc(doc(db,'artifacts',appId,'users',userId,'posts',id)); 
-            }
-        };
-        
+        window.deletePost = async(id) => { if(userId && confirm("Tem a certeza que deseja eliminar este post?")) await deleteDoc(doc(db,'artifacts',appId,'users',userId,'posts',id)); };
         function renderPosts() { 
             const listEl = document.getElementById('posts-list');
             if(!listEl) return;
@@ -3090,122 +3153,49 @@
             listEl.innerHTML = posts.map(p => `<div class="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm group"><span class="text-sm dark:text-slate-200">${p.text}</span><button onclick="deletePost('${p.id}')" class="text-slate-300 hover:text-rose-500 opacity-0 group-hover:opacity-100 transition-opacity"><i class="ph-fill ph-trash text-lg"></i></button></div>`).join(''); 
         }
 
-        /* =========================================================================
-           MODO TUTORIAL COMPETENTE (12 PASSOS POR TODO O APLICATIVO + DESATIVAR DE VEZ)
-           ========================================================================= */
         const tutorialSteps = [
-            { tab: 'tab-cofre', target: 'tut-tabs', title: '1. Bem-vindos à Versátil Trade V4.7!', text: 'Esta barra de navegação dá acesso rápido às 10 áreas do vosso ecossistema empresarial, pessoal e de conexão. Vamos fazer um tour completo!' },
-            { tab: 'tab-cofre', target: 'tut-saldo', title: '2. Cofre & Dízimo Automático', text: 'Aqui acompanham o Saldo Real disponível em caixa, o Saldo Contabilístico (incluindo valores na rua) e os 10% do Dízimo calculados sobre o lucro.' },
+            { tab: 'tab-cofre', target: 'tut-tabs', title: '1. Bem-vindos à Versátil Trade V4.8!', text: 'Esta barra de navegação dá acesso rápido às 10 áreas do vosso ecossistema empresarial, pessoal e de conexão. Vamos fazer um tour completo!' },
+            { tab: 'tab-cofre', target: 'tut-saldo', title: '2. Cofre & Dízimo Automático', text: 'Aqui acompanham o Saldo Real disponível em caixa, o Saldo Contabilístico e os 10% do Dízimo calculados sobre o lucro.' },
             { tab: 'tab-cofre', target: 'tut-nova-mov', title: '3. Registo de Caixa', text: 'Lança entradas e saídas em segundos. Nas entradas, podes marcar para separar automaticamente os 10% do Dízimo.' },
-            { tab: 'tab-pedidos', target: 'tut-pedidos-main', title: '4. Gestão de Pedidos & Clientes', text: 'Cria encomendas com valor, data e local. Quando moves um pedido para a coluna "Entregues", o valor entra sozinho no Cofre!' },
-            { tab: 'tab-dividas', target: 'tut-dividas-main', title: '5. Perfis de Devedores, Links & Reembolsos', text: 'Agrupa dívidas por perfil, anexa dívidas existentes, partilha o link exclusivo do perfil e separa Bruto e Lucro ao liquidar no Cofre.' },
+            { tab: 'tab-pedidos', target: 'tut-pedidos-main', title: '4. Gestão de Pedidos & Clientes', text: 'Cria encomendas com valor, data e local. Quando moves um pedido para "Entregues", o valor entra sozinho no Cofre!' },
+            { tab: 'tab-dividas', target: 'tut-dividas-main', title: '5. Perfis, Bónus & Reembolsos', text: 'Agrupa dívidas por perfil, define % de bónus por indicação, partilha o link do cliente e separa Bruto e Lucro ao liquidar.' },
             { tab: 'tab-metas', target: 'tut-metas-main', title: '6. Metas Diárias (Josemar & Kiriana)', text: 'Organiza as tarefas de cada sócio por data, guarda metas fixas com a estrela ⭐ e adia até 2 vezes quando necessário.' },
-            { tab: 'tab-saude', target: 'tut-saude-main', title: '7. Saúde, Skincare 60 Dias & Nutrição', text: 'Edita qualquer dia do calendário de 60 dias (foco nas Quartas e Sábados), cria metas de treino para ambos e planeia Matabicho, Almoço e Jantar com alarmes!' },
-            { tab: 'tab-carinhos', target: 'tut-carinhos-main', title: '8. Mural de Carinhos & Mensagens Fofas ❤️⭐', text: 'Bilhetes de carinho duram 7 dias, lembretes importantes ficam fixos, e podes favoritar qualquer declaração na estrela ⭐ para eternizá-la nas Mensagens Fofas!' },
-            { tab: 'tab-leitura', target: 'tut-leitura-main', title: '9. Sala de Leitura em Tempo Real 📚', text: 'Alternem livros da biblioteca com um clique, ajustem o zoom, leiam em tela cheia no próprio app e acompanhem as páginas um do outro em tempo real.' },
+            { tab: 'tab-saude', target: 'tut-saude-main', title: '7. Saúde, Skincare 60 Dias & Nutrição', text: 'Edita qualquer dia do calendário de 60 dias, cria metas de treino para ambos e planeia Matabicho, Almoço e Jantar com alarmes!' },
+            { tab: 'tab-carinhos', target: 'tut-carinhos-main', title: '8. Mural de Carinhos & Mensagens Fofas ❤️⭐', text: 'Bilhetes de carinho duram 7 dias, lembretes importantes ficam fixos, e podes favoritar na estrela ⭐ para guardar nas Mensagens Fofas!' },
+            { tab: 'tab-leitura', target: 'tut-leitura-main', title: '9. Sala de Leitura em Tempo Real 📚', text: 'Alternem livros da biblioteca com um clique, ajustem o zoom, leiam em tela cheia e acompanhem as páginas um do outro.' },
             { tab: 'tab-alambamento', target: 'tut-alambamento-main', title: '10. O Nosso Alambamento 💍', text: 'Controla item por item as compras da cerimónia (Família do Pai, Mãe, Bebidas e Dote) com barra de progresso em tempo real.' },
             { tab: 'tab-redes', target: 'tut-redes-main', title: '11. Marketing & Redes Sociais', text: 'Guarda ideias de Reels e campanhas e acede rapidamente ao Instagram, Facebook, TikTok, Canva e WhatsApp Business.' },
-            { tab: 'tab-precificacao', target: 'tut-calc-main', title: '12. Calculadora & Central de Configurações ⚙️', text: 'Calcula o preço ideal de venda por lote! E lembra-te: lá em cima no botão ⚙️ Configurações encontras o PDF Mensal, Alarmes Sonoros, Backup, Sair e a Boia do Tutorial!' }
+            { tab: 'tab-precificacao', target: 'tut-calc-main', title: '12. Calculadora & Hardware nas Configurações ⚙️', text: 'Calcula o preço ideal por lote! E no botão ⚙️ Configurações encontras a aba Hardware para ajustar prazos, juros e perdoar multas (-5%)!' }
         ];
 
         let currentTutorialStep = 0;
         window.isTutorialRunning = false;
-        
-        window.checkTutorial = () => {
-            const disabledForever = localStorage.getItem('versatil_tutorial_disabled_forever') === 'true';
-            const alreadyDoneSession = localStorage.getItem('versatil_tutorial_done') === 'true';
-            if (!disabledForever && !alreadyDoneSession) {
-                startTutorial();
-            }
-        };
-
-        window.startTutorial = () => {
-            currentTutorialStep = 0;
-            window.isTutorialRunning = true;
-            const modal = document.getElementById('tutorial-modal');
-            if(modal) { modal.classList.remove('hidden'); modal.classList.add('flex'); }
-            showTutorialStep();
-        };
-
-        window.skipTutorial = (markDone = true) => {
-            if(markDone) localStorage.setItem('versatil_tutorial_done', 'true');
-            window.isTutorialRunning = false;
-            const modal = document.getElementById('tutorial-modal');
-            if(modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
-            removeHighlights();
-        };
-
-        window.disableTutorialForever = () => {
-            localStorage.setItem('versatil_tutorial_disabled_forever', 'true');
-            localStorage.setItem('versatil_tutorial_done', 'true');
-            const tutCb = document.getElementById('toggle-tutorial-forever');
-            if(tutCb) tutCb.checked = false;
-            skipTutorial(true);
-            showToast("Tutorial desativado de vez! Podes reativá-lo nas Configurações ⚙️.", "info");
-        };
-
-        window.toggleTutorialSetting = (enabled) => {
-            if(enabled) {
-                localStorage.setItem('versatil_tutorial_disabled_forever', 'false');
-                localStorage.removeItem('versatil_tutorial_done');
-                showToast("Modo Tutorial reativado! 🛟");
-            } else {
-                localStorage.setItem('versatil_tutorial_disabled_forever', 'true');
-                showToast("Modo Tutorial desativado de vez. 🚫", "info");
-            }
-        };
-        
-        window.nextTutorialStep = () => {
-            currentTutorialStep++;
-            if (currentTutorialStep >= tutorialSteps.length) {
-                skipTutorial(true);
-                switchTab('tab-cofre');
-                showToast("Tour completo concluído com sucesso! 🚀🎉");
-                return;
-            }
-            showTutorialStep();
-        };
-
-        window.prevTutorialStep = () => {
-            if (currentTutorialStep > 0) {
-                currentTutorialStep--;
-                showTutorialStep();
-            }
-        };
+        window.checkTutorial = () => { if (localStorage.getItem('versatil_tutorial_disabled_forever') !== 'true' && localStorage.getItem('versatil_tutorial_done') !== 'true') startTutorial(); };
+        window.startTutorial = () => { currentTutorialStep = 0; window.isTutorialRunning = true; const m = document.getElementById('tutorial-modal'); if(m) { m.classList.remove('hidden'); m.classList.add('flex'); } showTutorialStep(); };
+        window.skipTutorial = (markDone = true) => { if(markDone) localStorage.setItem('versatil_tutorial_done', 'true'); window.isTutorialRunning = false; const m = document.getElementById('tutorial-modal'); if(m) { m.classList.add('hidden'); m.classList.remove('flex'); } removeHighlights(); };
+        window.disableTutorialForever = () => { localStorage.setItem('versatil_tutorial_disabled_forever', 'true'); localStorage.setItem('versatil_tutorial_done', 'true'); const cb = document.getElementById('toggle-tutorial-forever'); if(cb) cb.checked = false; skipTutorial(true); showToast("Tutorial desativado de vez! Podes reativá-lo nas Configurações ⚙️.", "info"); };
+        window.toggleTutorialSetting = (enabled) => { if(enabled) { localStorage.setItem('versatil_tutorial_disabled_forever', 'false'); localStorage.removeItem('versatil_tutorial_done'); showToast("Modo Tutorial reativado! 🛟"); } else { localStorage.setItem('versatil_tutorial_disabled_forever', 'true'); showToast("Modo Tutorial desativado de vez. 🚫", "info"); } };
+        window.nextTutorialStep = () => { currentTutorialStep++; if (currentTutorialStep >= tutorialSteps.length) { skipTutorial(true); switchTab('tab-cofre'); showToast("Tour completo concluído com sucesso! 🚀🎉"); return; } showTutorialStep(); };
+        window.prevTutorialStep = () => { if (currentTutorialStep > 0) { currentTutorialStep--; showTutorialStep(); } };
         
         function showTutorialStep() {
             removeHighlights();
             const step = tutorialSteps[currentTutorialStep];
             const total = tutorialSteps.length;
-
-            if(step.tab) {
-                switchTab(step.tab);
-            }
-
+            if(step.tab) switchTab(step.tab);
             document.getElementById('tutorial-step-badge').textContent = `Passo ${currentTutorialStep + 1} de ${total}`;
             document.getElementById('tutorial-progress-bar').style.width = `${Math.round(((currentTutorialStep + 1) / total) * 100)}%`;
             document.getElementById('tutorial-title').textContent = step.title;
             document.getElementById('tutorial-text').textContent = step.text;
-
             const prevBtn = document.getElementById('tutorial-prev-btn');
             if(prevBtn) prevBtn.style.visibility = currentTutorialStep === 0 ? 'hidden' : 'visible';
-
-            document.getElementById('tutorial-next-btn').innerHTML = currentTutorialStep === total - 1
-                ? 'Concluir Tour <i class="ph-bold ph-check ml-1"></i>'
-                : 'Próximo <i class="ph-bold ph-arrow-right ml-1"></i>';
-
+            document.getElementById('tutorial-next-btn').innerHTML = currentTutorialStep === total - 1 ? 'Concluir Tour <i class="ph-bold ph-check ml-1"></i>' : 'Próximo <i class="ph-bold ph-arrow-right ml-1"></i>';
             setTimeout(() => {
                 const targetEl = document.getElementById(step.target);
-                if(targetEl) {
-                    targetEl.classList.add('tutorial-highlight');
-                    targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
+                if(targetEl) { targetEl.classList.add('tutorial-highlight'); targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
             }, 120);
         }
-        
-        function removeHighlights() {
-            document.querySelectorAll('.tutorial-highlight').forEach(el => el.classList.remove('tutorial-highlight'));
-        }
+        function removeHighlights() { document.querySelectorAll('.tutorial-highlight').forEach(el => el.classList.remove('tutorial-highlight')); }
 
         initApp();
     </script>
