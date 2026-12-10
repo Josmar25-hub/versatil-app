@@ -810,16 +810,22 @@
                     <div class="bg-indigo-50/70 dark:bg-indigo-900/20 rounded-2xl p-5 shadow-sm border border-indigo-200/60 dark:border-indigo-800/40 flex items-center gap-4"><div class="w-12 h-12 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center text-indigo-600 dark:text-indigo-300 shrink-0"><i class="ph-fill ph-users-four text-2xl"></i></div><div><p class="text-sm font-medium text-indigo-800 dark:text-indigo-300">Perfis de Devedores</p><h2 id="dash-profiles-count" class="text-2xl font-bold text-indigo-900 dark:text-white">0</h2></div></div>
                 </section>
 
-                <!-- Barra de Perfis de Devedores + Criar Perfil + Bónus + Anexar Dívida Existente -->
-                <section class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 p-5 space-y-5">
-                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-700 pb-4">
-                        <div>
-                            <h3 class="text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2"><i class="ph-fill ph-identification-card text-indigo-500"></i> Perfis de Devedores</h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400">Agrupa dívidas por pessoa, configura bónus de indicação (% sobre juros) e partilha o link exclusivo do perfil.</p>
+               <!-- Barra de Perfis de Devedores (Dobrável para evitar poluição visual) -->
+                <details class="group bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden" open>
+                    <summary class="flex items-center justify-between p-5 cursor-pointer outline-none select-none hover:bg-slate-50/70 dark:hover:bg-slate-700/30 transition-colors">
+                        <div class="flex items-center gap-2.5">
+                            <i class="ph-fill ph-identification-card text-indigo-500 text-xl"></i>
+                            <div>
+                                <h3 class="text-base sm:text-lg font-bold text-slate-800 dark:text-white leading-tight">Perfis de Devedores & Bónus</h3>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">Clica aqui para ocultar ou mostrar os perfis e links dos clientes.</p>
+                            </div>
                         </div>
+                        <i class="ph-bold ph-caret-down text-lg text-slate-400 transition-transform group-open:-rotate-180"></i>
+                    </summary>
 
-                        <form id="debtor-profile-form" class="flex flex-wrap sm:flex-nowrap items-center gap-2">
-                            <input type="text" id="profile-name-input" required placeholder="Nome (ex: Graça Budi)..." class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none dark:text-white w-full sm:w-44">
+                    <div class="p-5 pt-0 space-y-5 border-t border-slate-100 dark:border-slate-700">
+                        <form id="debtor-profile-form" class="flex flex-wrap sm:flex-nowrap items-center gap-2 pt-4">
+                            <input type="text" id="profile-name-input" required placeholder="Nome (ex: Graça Budi)..." class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none dark:text-white flex-1 min-w-[160px]">
                             <select id="profile-category-input" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold outline-none dark:text-white">
                                 <option value="negocio">💼 Negócio</option>
                                 <option value="amigo">🤝 Amigo</option>
@@ -829,74 +835,78 @@
                                 <i class="ph-bold ph-user-plus"></i> Criar Perfil
                             </button>
                         </form>
-                    </div>
 
-                    <div id="debtor-profiles-chips" class="flex flex-wrap gap-2"></div>
+                        <div id="debtor-profiles-chips" class="flex flex-wrap gap-2"></div>
 
-                    <div id="selected-profile-panel" class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-700 space-y-4">
-                        <div class="flex flex-wrap items-center justify-between gap-3">
-                            <div>
-                                <div class="flex items-center gap-2">
-                                    <h4 id="active-profile-title" class="text-base sm:text-lg font-bold text-slate-800 dark:text-white">Todos os Devedores (Visão Geral)</h4>
-                                    <span id="active-profile-badge" class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300">Geral</span>
+                        <div id="selected-profile-panel" class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-700 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <h4 id="active-profile-title" class="text-base sm:text-lg font-bold text-slate-800 dark:text-white">Todos os Devedores (Visão Geral)</h4>
+                                        <span id="active-profile-badge" class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300">Geral</span>
+                                    </div>
+                                    <p id="active-profile-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Seleciona ou cria um perfil acima para anexar dívidas existentes, definir bónus e gerar o link exclusivo do cliente.</p>
                                 </div>
-                                <p id="active-profile-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Seleciona ou cria um perfil acima para anexar dívidas existentes, definir bónus e gerar o link exclusivo do cliente.</p>
+
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <button type="button" id="btn-copy-profile-link" onclick="copySelectedProfileLink()" class="hidden px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition-colors inline-flex items-center gap-1.5">
+                                        <i class="ph-bold ph-share-network"></i> Link Exclusivo do Perfil
+                                    </button>
+                                    <button type="button" id="btn-delete-profile" onclick="deleteSelectedProfile()" class="hidden px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-900/20 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800/50 text-xs font-bold hover:bg-rose-100 transition-colors">
+                                        <i class="ph-bold ph-trash"></i>
+                                    </button>
+                                </div>
                             </div>
 
-                            <div class="flex flex-wrap items-center gap-2">
-                                <button type="button" id="btn-copy-profile-link" onclick="copySelectedProfileLink()" class="hidden px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition-colors inline-flex items-center gap-1.5">
-                                    <i class="ph-bold ph-share-network"></i> Link Exclusivo do Perfil
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                                <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700">
+                                    <p class="text-[10px] font-bold uppercase text-slate-400">Total em Aberto</p>
+                                    <p id="profile-stat-open" class="text-base font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">0,00 Kz</p>
+                                </div>
+                                <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700">
+                                    <p class="text-[10px] font-bold uppercase text-slate-400">Lucro Líquido (Já s/ Bónus)</p>
+                                    <p id="profile-stat-profit" class="text-base font-extrabold text-amber-600 dark:text-amber-400 mt-0.5">0,00 Kz</p>
+                                </div>
+                                <div class="p-3 rounded-xl bg-gradient-to-br from-violet-50 to-fuchsia-50 dark:from-violet-900/25 dark:to-fuchsia-900/20 border border-violet-200/80 dark:border-violet-800/50">
+                                    <p id="profile-stat-bonus-label" class="text-[10px] font-bold uppercase text-violet-600 dark:text-violet-300">🎁 Bónus a Ganhar (0%)</p>
+                                    <p id="profile-stat-bonus" class="text-base font-extrabold text-violet-700 dark:text-violet-300 mt-0.5">0,00 Kz</p>
+                                </div>
+                                <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700">
+                                    <p class="text-[10px] font-bold uppercase text-slate-400">Total Já Liquidado</p>
+                                    <p id="profile-stat-paid" class="text-base font-extrabold text-indigo-600 dark:text-indigo-400 mt-0.5">0,00 Kz</p>
+                                </div>
+                            </div>
+
+                            <!-- Modificar ou Zerar Bónus -->
+                            <div id="profile-bonus-box" class="hidden pt-3 border-t border-slate-200/70 dark:border-slate-700 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 text-xs text-violet-800 dark:text-violet-300 font-bold">
+                                    <i class="ph-fill ph-gift text-lg text-violet-500"></i>
+                                    <span>Bónus (% descontado do lucro dos juros):</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <input type="number" id="selected-profile-bonus-rate" min="0" max="100" step="0.5" value="0" class="w-20 px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-violet-200 dark:border-violet-700 text-xs font-bold outline-none dark:text-white text-center">
+                                    <button type="button" onclick="saveSelectedProfileBonus()" class="px-3 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition-colors whitespace-nowrap">
+                                        Modificar 🎁
+                                    </button>
+                                    <button type="button" onclick="resetSelectedProfileBonus()" class="px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-900/20 text-rose-600 dark:text-rose-300 border border-rose-200 dark:border-rose-800/50 hover:bg-rose-100 text-xs font-bold transition-colors whitespace-nowrap">
+                                        Zerar
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="attach-existing-debt-box" class="hidden pt-3 border-t border-slate-200/70 dark:border-slate-700 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                                <select id="existing-debt-select" class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium outline-none dark:text-white"></select>
+                                <button type="button" onclick="attachExistingDebtToSelectedProfile()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold whitespace-nowrap transition-colors inline-flex items-center justify-center gap-1.5">
+                                    <i class="ph-bold ph-link-simple"></i> Anexar Dívida Existente
                                 </button>
-                                <button type="button" id="btn-delete-profile" onclick="deleteSelectedProfile()" class="hidden px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-900/20 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800/50 text-xs font-bold hover:bg-rose-100 transition-colors">
-                                    <i class="ph-bold ph-trash"></i>
-                                </button>
                             </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                            <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700">
-                                <p class="text-[10px] font-bold uppercase text-slate-400">Total em Aberto</p>
-                                <p id="profile-stat-open" class="text-base font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">0,00 Kz</p>
-                            </div>
-                            <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700">
-                                <p class="text-[10px] font-bold uppercase text-slate-400">Juros & Multas Acumulados</p>
-                                <p id="profile-stat-profit" class="text-base font-extrabold text-amber-600 dark:text-amber-400 mt-0.5">0,00 Kz</p>
-                            </div>
-                            <div class="p-3 rounded-xl bg-gradient-to-br from-violet-50 to-fuchsia-50 dark:from-violet-900/25 dark:to-fuchsia-900/20 border border-violet-200/80 dark:border-violet-800/50">
-                                <p id="profile-stat-bonus-label" class="text-[10px] font-bold uppercase text-violet-600 dark:text-violet-300">🎁 Bónus a Ganhar (0%)</p>
-                                <p id="profile-stat-bonus" class="text-base font-extrabold text-violet-700 dark:text-violet-300 mt-0.5">0,00 Kz</p>
-                            </div>
-                            <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700">
-                                <p class="text-[10px] font-bold uppercase text-slate-400">Total Já Liquidado</p>
-                                <p id="profile-stat-paid" class="text-base font-extrabold text-indigo-600 dark:text-indigo-400 mt-0.5">0,00 Kz</p>
-                            </div>
-                        </div>
-
-                        <div id="profile-bonus-box" class="hidden pt-3 border-t border-slate-200/70 dark:border-slate-700 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
-                            <div class="flex items-center gap-2 text-xs text-violet-800 dark:text-violet-300 font-bold">
-                                <i class="ph-fill ph-gift text-lg text-violet-500"></i>
-                                <span>Bónus de Indicação (% sobre o lucro dos juros):</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <input type="number" id="selected-profile-bonus-rate" min="0" max="100" step="0.5" value="0" class="w-24 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-violet-200 dark:border-violet-700 text-xs font-bold outline-none dark:text-white text-center">
-                                <button type="button" onclick="saveSelectedProfileBonus()" class="px-3.5 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition-colors whitespace-nowrap">
-                                    Guardar Bónus 🎁
-                                </button>
-                            </div>
-                        </div>
-
-                        <div id="attach-existing-debt-box" class="hidden pt-3 border-t border-slate-200/70 dark:border-slate-700 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                            <select id="existing-debt-select" class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium outline-none dark:text-white"></select>
-                            <button type="button" onclick="attachExistingDebtToSelectedProfile()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold whitespace-nowrap transition-colors inline-flex items-center justify-center gap-1.5">
-                                <i class="ph-bold ph-link-simple"></i> Anexar Dívida Existente
-                            </button>
                         </div>
                     </div>
-                </section>
-
+                </details>
+                            
                 <section class="flex flex-col lg:grid lg:grid-cols-3 gap-6 items-start">
-                    <div class="w-full bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 p-6 lg:sticky lg:top-24">
-                        <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-5"><i class="ph-fill ph-handshake text-indigo-500"></i> Novo Empréstimo</h3>
+                    <details class="group w-full bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 p-6 lg:sticky lg:top-24" open>
+                        <summary class="flex items-center justify-between cursor-pointer outline-none select-none mb-5"><h3 class="text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2"><i class="ph-fill ph-handshake text-indigo-500"></i> Novo Empréstimo</h3><i class="ph-bold ph-caret-down text-slate-400 transition-transform group-open:-rotate-180"></i></summary>
                         <form id="record-form" class="space-y-4">
                             <div class="flex gap-2 p-1 bg-slate-100 dark:bg-slate-900 rounded-xl mb-4 w-full">
                                 <label class="flex-1 text-center cursor-pointer w-full"><input type="radio" name="debt-category" value="negocio" class="peer sr-only" checked onchange="toggleAmigo(false)"><div class="py-2.5 rounded-lg text-xs font-bold text-slate-500 peer-checked:bg-white dark:peer-checked:bg-slate-700 peer-checked:text-indigo-600 w-full transition-all shadow-sm">💼 Negócio</div></label>
@@ -930,7 +940,7 @@
                             <div class="bg-indigo-50 dark:bg-indigo-900/20 p-4 rounded-xl border border-indigo-100 dark:border-indigo-800 flex justify-between items-center mt-2"><span class="text-sm font-medium text-indigo-800 dark:text-indigo-300">Retorno Previsto:</span><span id="final-amount-preview" class="font-bold text-indigo-700 dark:text-indigo-400 text-lg">0,00 Kz</span></div>
                             <button type="submit" class="w-full bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-bold py-3.5 rounded-xl shadow-md w-full">Registrar Dívida</button>
                         </form>
-                    </div>
+                        </details>
                     <div class="w-full lg:col-span-2">
                         <div class="flex justify-between mb-4">
                             <h3 class="text-lg font-bold text-slate-800 dark:text-white">Histórico Detalhado</h3>
@@ -2731,6 +2741,19 @@
             renderDebtorProfilesUI();
             showToast(`Bónus de ${nextRate}% salvo no perfil de ${profile.name}! 🎁✅`);
         };
+            window.resetSelectedProfileBonus = async () => {
+            if (!userId || !selectedProfileId) return;
+            const profile = debtorProfiles.find(p => p.id === selectedProfileId);
+            if (!profile) return;
+            if (!confirm(`Zerar o bónus de "${profile.name}" para 0%?`)) return;
+
+            await updateDoc(doc(db, 'artifacts', appId, 'users', userId, 'debtor_profiles', profile.id), { bonusRate: 0 });
+            profile.bonusRate = 0;
+
+            try { await syncPublicDebtorProfile(profile); } catch (err) {}
+            renderDebtorProfilesUI();
+            showToast(`Bónus de ${profile.name} zerado (0%)! ✅`, "info");
+        };
 
         window.selectDebtorProfile = (profileId) => {
             selectedProfileId = profileId || null;
@@ -2838,18 +2861,25 @@
             const selectedProfile = debtorProfiles.find(p => p.id === selectedProfileId);
             const targetDebts = selectedProfile ? getDebtsForProfile(selectedProfile.id) : records;
 
-            let openSum = 0, profitSum = 0, interestSum = 0, paidSum = 0;
+            let openSum = 0, profitSum = 0, bonusSum = 0, paidSum = 0;
             targetDebts.forEach(rec => {
                 const calc = getDynamicAmount(rec);
                 const finalAmt = rec.isPaid ? (parseFloat(rec.amount) || calc.currentAmount) : calc.currentAmount;
-                profitSum += Math.max(0, finalAmt - calc.base);
-                interestSum += Math.max(0, calc.totalInterest);
+                const recProfit = Math.max(0, finalAmt - calc.base);
+                const prof = selectedProfile || debtorProfiles.find(p =>
+                    (rec.profileId && p.id === rec.profileId) ||
+                    (!rec.profileId && (p.name || '').trim().toLowerCase() === (rec.name || '').trim().toLowerCase())
+                );
+                const bRate = prof ? (parseFloat(prof.bonusRate) || 0) : 0;
+                const recBonus = (rec.category !== 'amigo' && bRate > 0) ? Math.max(0, calc.totalInterest) * (bRate / 100) : 0;
+
+                profitSum += Math.max(0, recProfit - recBonus);
+                bonusSum += recBonus;
                 if (rec.isPaid) paidSum += finalAmt;
                 else if ((rec.type || 'receber') === 'receber') openSum += finalAmt;
             });
 
             const activeBonusRate = selectedProfile ? (parseFloat(selectedProfile.bonusRate) || 0) : 0;
-            const bonusSum = interestSum * (activeBonusRate / 100);
 
             if (statOpen) statOpen.textContent = formatKz(openSum);
             if (statProfit) statProfit.textContent = formatKz(profitSum);
@@ -2988,18 +3018,38 @@
             if(!rec) return;
 
             if(!isCurrentlyPaid) {
-                const {currentAmount, base} = getDynamicAmount(rec);
-                const lucroTotal = Math.max(0, currentAmount - base);
+                const {currentAmount, base, totalInterest} = getDynamicAmount(rec);
+                const lucroBruto = Math.max(0, currentAmount - base);
+                const linkedProf = debtorProfiles.find(p =>
+                    (rec.profileId && p.id === rec.profileId) ||
+                    (!rec.profileId && (p.name || '').trim().toLowerCase() === (rec.name || '').trim().toLowerCase())
+                );
+                const bonusRate = linkedProf ? (parseFloat(linkedProf.bonusRate) || 0) : 0;
+                const bonusCliente = (rec.type === 'receber' && rec.category !== 'amigo' && bonusRate > 0)
+                    ? Math.max(0, totalInterest) * (bonusRate / 100)
+                    : 0;
+                const lucroLiquido = Math.max(0, lucroBruto - bonusCliente);
 
-                if(confirm("Deseja liquidar esta dívida e creditar no Cofre separando o Saldo Bruto e o Lucro (com 10% de Dízimo apenas sobre o lucro)?")) {
+                const msgConfirm = bonusCliente > 0
+                    ? `Liquidar dívida de ${rec.name}?\n\n• Capital (Bruto): ${formatKz(base)} (sem dízimo)\n• Bónus do Cliente (${bonusRate}%): -${formatKz(bonusCliente)} (retirado do lucro)\n• Lucro Líquido p/ Cofre: ${formatKz(lucroLiquido)} (com 10% dízimo)`
+                    : "Deseja liquidar esta dívida e creditar no Cofre separando o Saldo Bruto e o Lucro (com 10% de Dízimo apenas sobre o lucro)?";
+
+                if(confirm(msgConfirm)) {
                     const nowTs = Date.now();
                     if (rec.type === 'receber') {
                         await addDoc(collection(db,'artifacts',appId,'users',userId,'cofre'), {
                             type: 'entrada', amount: base, desc: `Reembolso Bruto (Capital): ${rec.name}`, applyTithe: false, titheValue: 0, createdAt: nowTs
                         });
-                        if (lucroTotal > 0) {
+                        if (lucroLiquido > 0) {
                             await addDoc(collection(db,'artifacts',appId,'users',userId,'cofre'), {
-                                type: 'entrada', amount: lucroTotal, desc: `Lucro Dívida (Juros/Multas): ${rec.name}`, applyTithe: true, titheValue: lucroTotal * 0.1, createdAt: nowTs + 1
+                                type: 'entrada',
+                                amount: lucroLiquido,
+                                desc: bonusCliente > 0
+                                    ? `Lucro Líquido Dívida (${rec.name} • Bónus -${formatKz(bonusCliente)} já descontado)`
+                                    : `Lucro Dívida (Juros/Multas): ${rec.name}`,
+                                applyTithe: true,
+                                titheValue: lucroLiquido * 0.1,
+                                createdAt: nowTs + 1
                             });
                         }
                     } else {
@@ -3012,12 +3062,15 @@
                     rec.isPaid = true;
                     rec.amount = currentAmount;
 
-                    if (rec.profileId) {
-                        const prof = debtorProfiles.find(p => p.id === rec.profileId);
-                        if (prof) { try { await syncPublicDebtorProfile(prof); } catch (err) {} }
+                    if (linkedProf) {
+                        try { await syncPublicDebtorProfile(linkedProf); } catch (err) {}
                     }
 
-                    showToast(rec.type === 'receber' && lucroTotal > 0 ? "Bruto e Lucro creditados separadamente no Cofre (10% dízimo só no lucro)! ✅" : "Liquidação concluída e Cofre atualizado!");
+                    showToast(
+                        bonusCliente > 0
+                            ? `Liquidado! Bónus de ${formatKz(bonusCliente)} retirado do lucro e restante creditado no Cofre! ✅`
+                            : (rec.type === 'receber' && lucroLiquido > 0 ? "Bruto e Lucro creditados separadamente no Cofre (10% dízimo só no lucro)! ✅" : "Liquidação concluída e Cofre atualizado!")
+                    );
                 }
             } else {
                 if(confirm("Desfazer a liquidação desta dívida? (Nota: Os registos no Cofre NÃO serão apagados automaticamente)")) {
