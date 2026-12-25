@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="pt-PT" class="dark transition-colors duration-300">
+<html lang="pt-PT" class="transition-colors duration-300">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Versátil Trade — Extrato do Cliente</title>
+    <title>Portal do Cliente — Versátil Trade</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <script>
-        if (localStorage.getItem('versatil_debtor_theme') === 'light') {
-            document.documentElement.classList.remove('dark');
-        } else {
+        if (localStorage.getItem('versatil_theme') === 'dark' || (!('versatil_theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
         }
         tailwind.config = {
             darkMode: 'class',
@@ -19,447 +19,142 @@
                     fontFamily: { sans: ['Inter', 'sans-serif'] }
                 }
             }
-        }
+        };
     </script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-        body { font-family: 'Inter', sans-serif; }
-        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 20px; }
-        .dark .custom-scrollbar::-webkit-scrollbar-thumb { background-color: #475569; }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
     <link rel="icon" href="logo.png">
     <link rel="apple-touch-icon" href="logo.png">
 </head>
-<body class="bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen antialiased transition-colors duration-300">
+<body class="text-slate-800 bg-slate-50 dark:text-slate-100 dark:bg-slate-900 antialiased min-h-[100dvh] flex flex-col transition-colors duration-300">
 
     <!-- Topo -->
-    <header class="bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-3 overflow-hidden">
-                <img src="logo.png" alt="Versátil Trade" onerror="this.style.display='none'" class="w-9 h-9 rounded-xl shadow-md object-cover bg-indigo-600 shrink-0">
+    <nav class="bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30">
+        <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3 min-w-0">
+                <img src="logo.png" alt="Versátil Trade" class="w-10 h-10 rounded-xl shadow-md object-cover bg-indigo-600 shrink-0">
                 <div class="truncate">
-                    <h1 class="text-base sm:text-lg font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-violet-500 truncate">Versátil Trade</h1>
-                    <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Portal de Transparência do Cliente</p>
+                    <h1 class="text-base sm:text-lg font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-violet-500 truncate">Versátil Trade</h1>
+                    <p class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider">Portal de Transparência</p>
                 </div>
             </div>
-            <button onclick="toggleTheme()" title="Alternar Tema" class="w-9 h-9 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
-                <i id="theme-icon" class="ph-fill ph-sun text-lg text-amber-400"></i>
+            <button onclick="toggleTheme()" title="Alternar Tema" class="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all shrink-0">
+                <i id="theme-icon" class="ph ph-moon text-xl"></i>
             </button>
         </div>
-    </header>
+    </nav>
 
-    <main class="max-w-3xl mx-auto px-4 sm:px-6 py-6 pb-16">
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 w-full max-w-3xl mx-auto px-4 py-6 flex flex-col gap-5 pb-14">
+
         <!-- Estado: A Carregar -->
-        <div id="state-loading" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-10 text-center shadow-sm">
-            <div class="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto mb-4 animate-pulse">
+        <div id="state-loading" class="bg-white dark:bg-slate-800 rounded-3xl p-10 text-center border border-slate-100 dark:border-slate-700 shadow-sm flex flex-col items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center animate-pulse">
                 <i class="ph-bold ph-spinner-gap text-2xl animate-spin"></i>
             </div>
-            <h2 class="text-base font-bold dark:text-white">A carregar o seu extrato atualizado...</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">A sincronizar em tempo real com a Versátil Trade.</p>
+            <p class="text-sm font-bold text-slate-700 dark:text-slate-200">A carregar o teu extrato atualizado...</p>
+            <p class="text-xs text-slate-400">Ligação segura em tempo real com a Versátil Trade.</p>
         </div>
 
         <!-- Estado: Erro / Link Inválido -->
-        <div id="state-error" class="hidden bg-white dark:bg-slate-900 rounded-3xl border border-rose-200 dark:border-rose-900/50 p-8 text-center shadow-sm">
-            <div class="w-14 h-14 rounded-2xl bg-rose-100 dark:bg-rose-900/30 text-rose-500 flex items-center justify-center mx-auto mb-4">
-                <i class="ph-fill ph-lock-key text-3xl"></i>
+        <div id="state-error" class="hidden bg-white dark:bg-slate-800 rounded-3xl p-8 text-center border border-rose-200 dark:border-rose-800/50 shadow-sm flex-col items-center gap-3">
+            <div class="w-14 h-14 rounded-2xl bg-rose-50 dark:bg-rose-900/30 text-rose-500 flex items-center justify-center">
+                <i class="ph-fill ph-warning-circle text-3xl"></i>
             </div>
-            <h2 id="error-title" class="text-lg font-bold text-slate-800 dark:text-white">Link inválido ou expirado</h2>
-            <p id="error-desc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2 max-w-md mx-auto">Não foi possível validar o acesso a este extrato. Por favor, peça um link atualizado à equipa da Versátil Trade.</p>
+            <h2 id="error-title" class="text-lg font-bold text-slate-800 dark:text-white">Link Inválido ou Expirado</h2>
+            <p id="error-desc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-sm">Não foi possível validar o acesso a este perfil. Pede um novo link exclusivo à equipa Versátil Trade.</p>
         </div>
 
-        <!-- Estado: Conteúdo Principal -->
-        <div id="state-content" class="hidden space-y-6">
+        <!-- Estado: Perfil Carregado -->
+        <div id="state-content" class="hidden flex-col gap-5">
 
-            <!-- Cabeçalho do Perfil -->
-            <section class="bg-gradient-to-br from-indigo-600 via-violet-600 to-indigo-800 rounded-3xl p-6 text-white shadow-xl shadow-indigo-500/15 relative overflow-hidden">
-                <div class="absolute -right-6 -top-8 opacity-10 pointer-events-none">
-                    <i class="ph-fill ph-wallet text-[11rem]"></i>
-                </div>
-                <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                        <span id="profile-category-badge" class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full">💼 Conta Cliente</span>
-                        <h2 id="profile-name" class="text-2xl sm:text-3xl font-extrabold mt-2 leading-tight">Cliente</h2>
-                        <p id="profile-updated" class="text-xs text-indigo-100/90 mt-1">Atualizado em tempo real</p>
+            <!-- Cabeçalho do Cliente -->
+            <section class="bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-700 rounded-3xl p-6 text-white shadow-lg relative overflow-hidden">
+                <div class="absolute -right-6 -top-8 opacity-10"><i class="ph-fill ph-identification-card text-[11rem]"></i></div>
+                <div class="relative z-10 flex flex-col gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="client-category-badge" class="text-[10px] font-extrabold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full">💼 Negócio</span>
+                        <span id="client-status-badge" class="text-[10px] font-extrabold uppercase tracking-wider bg-emerald-400/25 text-emerald-100 px-2.5 py-1 rounded-full">Em Dia</span>
                     </div>
-                    <div class="bg-black/20 backdrop-blur-sm rounded-2xl p-4 border border-white/15 sm:text-right min-w-[190px]">
-                        <p class="text-[11px] font-semibold uppercase tracking-wider text-indigo-100">Total em Aberto Hoje</p>
-                        <p id="summary-open" class="text-2xl sm:text-3xl font-extrabold mt-0.5">0,00 Kz</p>
-                    </div>
+                    <h2 id="client-name" class="text-2xl sm:text-3xl font-extrabold leading-tight">Cliente</h2>
+                    <p id="client-updated" class="text-xs text-indigo-100/90">Extrato sincronizado automaticamente.</p>
                 </div>
             </section>
 
-            <!-- Cartão de Bónus / Lucro a Ganhar (visível quando bonusRate > 0) -->
-            <section id="bonus-card" class="hidden bg-gradient-to-r from-violet-600/15 via-fuchsia-500/15 to-amber-500/15 dark:from-violet-900/35 dark:via-fuchsia-900/25 dark:to-amber-900/20 rounded-3xl border border-violet-300/70 dark:border-violet-700/60 p-5 shadow-sm">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div class="flex items-start gap-3.5">
-                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-600 to-fuchsia-600 text-white flex items-center justify-center shrink-0 shadow-md">
-                            <i class="ph-fill ph-gift text-2xl"></i>
+            <!-- Cartões de Resumo -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-100 dark:border-slate-700 shadow-sm">
+                    <p class="text-[11px] font-bold uppercase text-slate-400">Total em Aberto (Hoje)</p>
+                    <p id="stat-open" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">0,00 Kz</p>
+                    <p class="text-[11px] text-slate-400 mt-1">Com juros proporcionais às semanas decorridas.</p>
+                </div>
+
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-100 dark:border-slate-700 shadow-sm">
+                    <p class="text-[11px] font-bold uppercase text-slate-400">Total Já Liquidado</p>
+                    <p id="stat-paid" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1">0,00 Kz</p>
+                    <p id="stat-debts-count" class="text-[11px] text-slate-400 mt-1">0 registos no histórico.</p>
+                </div>
+            </section>
+
+            <!-- Cartão de Bónus (Só aparece se tiver % de bónus ou bónus já pago) -->
+            <section id="bonus-card" class="hidden bg-gradient-to-br from-violet-50 via-fuchsia-50 to-indigo-50 dark:from-violet-950/40 dark:via-fuchsia-950/25 dark:to-indigo-950/30 rounded-2xl p-5 border border-violet-200/80 dark:border-violet-800/50 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <div class="w-9 h-9 rounded-xl bg-violet-600 text-white flex items-center justify-center shadow-sm">
+                            <i class="ph-fill ph-gift text-lg"></i>
                         </div>
                         <div>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <h3 class="text-sm sm:text-base font-extrabold text-violet-900 dark:text-violet-200">🎁 O Seu Bónus de Parceiro(a)</h3>
-                                <span id="bonus-rate-pill" class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-violet-600 text-white">10% s/ lucro</span>
-                            </div>
-                            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
-                                Obrigado por nos ajudar a crescer trazendo novos clientes! Este é o valor acumulado do seu bónus sobre o lucro dos juros:
-                            </p>
+                            <h3 class="text-sm font-extrabold text-violet-900 dark:text-violet-200">O Teu Bónus de Indicação</h3>
+                            <p id="bonus-rate-label" class="text-[11px] text-violet-700/80 dark:text-violet-300/80">0% sobre o lucro dos juros</p>
                         </div>
                     </div>
-                    <div class="bg-white/90 dark:bg-slate-900/80 rounded-2xl px-4 py-3 border border-violet-200 dark:border-violet-800/70 sm:text-right shrink-0">
-                        <p class="text-[10px] font-bold uppercase text-violet-600 dark:text-violet-300">Lucro a Ganhar</p>
-                        <p id="bonus-amount" class="text-xl sm:text-2xl font-extrabold text-violet-700 dark:text-violet-300">0,00 Kz</p>
+                    <span id="bonus-status-pill" class="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-violet-600 text-white">Pendente</span>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2.5 pt-1">
+                    <div class="p-3 rounded-xl bg-white/85 dark:bg-slate-900/70 border border-violet-200/60 dark:border-violet-800/40">
+                        <p class="text-[10px] font-bold uppercase text-violet-500">A Receber</p>
+                        <p id="bonus-pending" class="text-sm sm:text-base font-extrabold text-violet-700 dark:text-violet-300 mt-0.5">0,00 Kz</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white/85 dark:bg-slate-900/70 border border-emerald-200/70 dark:border-emerald-800/40">
+                        <p class="text-[10px] font-bold uppercase text-emerald-600 dark:text-emerald-400">Já Pago ✅</p>
+                        <p id="bonus-paid" class="text-sm sm:text-base font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">0,00 Kz</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white/85 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-700">
+                        <p class="text-[10px] font-bold uppercase text-slate-400">Total Ganho</p>
+                        <p id="bonus-total" class="text-sm sm:text-base font-extrabold text-slate-700 dark:text-slate-200 mt-0.5">0,00 Kz</p>
                     </div>
                 </div>
             </section>
 
-            <!-- Mini Resumo Financeiro -->
-            <section class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-                    <p class="text-[11px] font-bold uppercase text-slate-400">Valor Base (Em Aberto)</p>
-                    <p id="summary-base" class="text-lg font-extrabold text-slate-800 dark:text-white mt-1">0,00 Kz</p>
-                </div>
-                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-                    <p class="text-[11px] font-bold uppercase text-slate-400">Juros & Multas (Em Aberto)</p>
-                    <p id="summary-charges" class="text-lg font-extrabold text-amber-600 dark:text-amber-400 mt-1">0,00 Kz</p>
-                </div>
-                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-                    <p class="text-[11px] font-bold uppercase text-slate-400">Total Já Liquidado</p>
-                    <p id="summary-paid" class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">0,00 Kz</p>
-                </div>
-            </section>
-
-            <!-- Filtros e Lista de Dívidas -->
-            <section class="space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                    <h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-white flex items-center gap-2">
-                        <i class="ph-fill ph-chart-line-up text-indigo-500 text-lg"></i> Evolução das Suas Contas
+            <!-- Separador / Filtro de Dívidas do Cliente -->
+            <section class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-base font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                        <i class="ph-fill ph-receipt text-indigo-500"></i> Detalhes dos Empréstimos
                     </h3>
-                    <div class="flex flex-wrap gap-1.5">
-                        <button type="button" onclick="setFilter('all')" id="btn-filter-all" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition-all">Todas</button>
-                        <button type="button" onclick="setFilter('open')" id="btn-filter-open" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition-all">Em Aberto</button>
-                        <button type="button" onclick="setFilter('late')" id="btn-filter-late" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition-all">Em Atraso</button>
-                        <button type="button" onclick="setFilter('paid')" id="btn-filter-paid" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition-all">Liquidadas</button>
+                    <div class="inline-flex p-1 rounded-xl bg-slate-200/60 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 gap-1">
+                        <button type="button" id="btn-debt-filter-open" onclick="setDebtFilter('open')" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition-all">
+                            Em Aberto (<span id="count-open">0</span>)
+                        </button>
+                        <button type="button" id="btn-debt-filter-paid" onclick="setDebtFilter('paid')" class="px-3 py-1 rounded-lg text-[11px] font-bold text-slate-500 dark:text-slate-400 transition-all">
+                            Liquidados (<span id="count-paid">0</span>)
+                        </button>
+                        <button type="button" id="btn-debt-filter-all" onclick="setDebtFilter('all')" class="px-3 py-1 rounded-lg text-[11px] font-bold text-slate-500 dark:text-slate-400 transition-all">
+                            Todos (<span id="count-all">0</span>)
+                        </button>
                     </div>
                 </div>
 
-                <div id="debts-container" class="space-y-4"></div>
+                <div id="debts-list" class="space-y-3"></div>
             </section>
 
-            <!-- Rodapé Informativo -->
-            <footer class="text-center pt-4 border-t border-slate-200/80 dark:border-slate-800 text-[11px] text-slate-400 space-y-1">
-                <p class="font-semibold text-slate-500 dark:text-slate-400">Versátil Trade • Gestão Transparente</p>
-                <p>Os valores de juros e eventuais multas por atraso são atualizados automaticamente com base na data de hoje.</p>
-            </footer>
         </div>
     </main>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    <footer class="text-center py-4 text-[11px] text-slate-400 border-t border-slate-200/60 dark:border-slate-800">
+        Versátil Trade • Transparência e Confiança 💜
+    </footer>
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyDq53wI-1fmNUk8uQ86rmZysRYL2Ul8TGk",
-            authDomain: "versatil-trade-app.firebaseapp.com",
-            projectId: "versatil-trade-app",
-            storageBucket: "versatil-trade-app.firebasestorage.app",
-            messagingSenderId: "853767169314",
-            appId: "1:853767169314:web:727f6a5e2795478647717b"
-        };
-        const appId = 'versatil-trade-app';
-
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-
-        let currentProfileData = null;
-        let currentFilter = 'all';
-
-        const formatKz = (v) => new Intl.NumberFormat('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v || 0) + ' Kz';
-        const formatDate = (dStr) => {
-            if (!dStr) return '-';
-            const parts = dStr.split('-');
-            if (parts.length !== 3) return dStr;
-            return `${parts[2]}/${parts[1]}/${parts[0]}`;
-        };
-
-        function syncThemeIcon() {
-            const icon = document.getElementById('theme-icon');
-            if (!icon) return;
-            const isDark = document.documentElement.classList.contains('dark');
-            icon.className = isDark ? 'ph-fill ph-sun text-lg text-amber-400' : 'ph ph-moon text-lg text-slate-600';
-        }
-        syncThemeIcon();
-
-        window.toggleTheme = () => {
-            document.documentElement.classList.toggle('dark');
-            const isDark = document.documentElement.classList.contains('dark');
-            localStorage.setItem('versatil_debtor_theme', isDark ? 'dark' : 'light');
-            syncThemeIcon();
-        };
-
-        function showError(title, desc) {
-            document.getElementById('state-loading').classList.add('hidden');
-            document.getElementById('state-content').classList.add('hidden');
-            document.getElementById('state-error').classList.remove('hidden');
-            if (title) document.getElementById('error-title').textContent = title;
-            if (desc) document.getElementById('error-desc').textContent = desc;
-        }
-
-        // Recalcula a dívida em tempo real para a data de hoje (mesma lógica do index.html)
-        function evaluateDebtLive(item) {
-            const base = parseFloat(item.baseAmount) || 0;
-            const interestRate = parseFloat(item.interestRate) || 0;
-            const durationWeeks = parseInt(item.durationWeeks) || 1;
-            const penaltyRate = item.penaltyRate !== undefined ? parseFloat(item.penaltyRate) : 5;
-            const waivedPct = parseFloat(item.waivedPenaltyPct) || 0;
-            const waivedFixed = parseFloat(item.waivedPenaltyKz) || (base * (waivedPct / 100));
-            const isAmigo = item.category === 'amigo';
-            const isPaid = !!item.isPaid;
-
-            const interestAmount = item.interestAmount !== undefined
-                ? parseFloat(item.interestAmount)
-                : (base * (interestRate / 100) * durationWeeks);
-
-            let penaltyAmount = 0;
-            let isLate = false;
-            let lateWeeks = 0;
-            let daysRemaining = null;
-            let progressPct = 0;
-
-            if (item.startDate && item.endDate) {
-                const sParts = item.startDate.split('-');
-                const eParts = item.endDate.split('-');
-                if (sParts.length === 3 && eParts.length === 3) {
-                    const start = new Date(sParts[0], sParts[1] - 1, sParts[2]);
-                    const end = new Date(eParts[0], eParts[1] - 1, eParts[2]);
-                    const today = new Date();
-                    today.setHours(0, 0, 0, 0);
-
-                    const totalDays = Math.max(1, Math.round((end - start) / 86400000));
-                    const elapsedDays = Math.round((today - start) / 86400000);
-                    progressPct = Math.min(100, Math.max(0, Math.round((elapsedDays / totalDays) * 100)));
-                    daysRemaining = Math.round((end - today) / 86400000);
-
-                    if (!isPaid && (item.type || 'receber') === 'receber' && !isAmigo && today > end) {
-                        const daysLate = Math.round((today - end) / 86400000);
-                        if (daysLate > 0) {
-                            isLate = true;
-                            lateWeeks = Math.ceil(daysLate / 7);
-                            const rawPenalty = base * (penaltyRate / 100) * lateWeeks;
-                            penaltyAmount = Math.max(0, rawPenalty - waivedFixed);
-                        }
-                    }
-                }
-            }
-
-            const finalAmount = isPaid
-                ? (parseFloat(item.finalAmount) || (base + interestAmount))
-                : (base + interestAmount + penaltyAmount);
-
-            return {
-                ...item,
-                base,
-                interestRate,
-                interestAmount: Math.max(0, interestAmount),
-                penaltyRate,
-                penaltyAmount: Math.max(0, penaltyAmount),
-                waivedPct,
-                waivedKz: Math.max(0, waivedFixed),
-                isLate,
-                lateWeeks,
-                daysRemaining,
-                progressPct,
-                finalAmount
-            };
-        }
-
-        window.setFilter = (filterKey) => {
-            currentFilter = filterKey;
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                btn.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition-all';
-            });
-            const activeBtn = document.getElementById(`btn-filter-${filterKey}`);
-            if (activeBtn) {
-                activeBtn.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition-all';
-            }
-            renderProfileView();
-        };
-
-        function renderProfileView() {
-            if (!currentProfileData) return;
-            const data = currentProfileData;
-            const evaluatedDebts = (data.debts || []).map(evaluateDebtLive);
-
-            let openTotal = 0, openBase = 0, openCharges = 0, paidTotal = 0, totalInterestForBonus = 0;
-            evaluatedDebts.forEach(d => {
-                totalInterestForBonus += d.interestAmount;
-                if (d.isPaid) {
-                    paidTotal += d.finalAmount;
-                } else if ((d.type || 'receber') === 'receber') {
-                    openTotal += d.finalAmount;
-                    openBase += d.base;
-                    openCharges += (d.interestAmount + d.penaltyAmount);
-                }
-            });
-
-            const bonusRate = parseFloat(data.bonusRate) || 0;
-            const bonusAmount = totalInterestForBonus * (bonusRate / 100);
-
-            document.getElementById('profile-name').textContent = data.debtorName || 'Cliente';
-            document.getElementById('profile-category-badge').textContent = data.category === 'amigo' ? '🤝 Conta Amigo / Pessoal' : '💼 Conta Cliente';
-            document.getElementById('profile-updated').textContent = `Sincronizado hoje • ${evaluatedDebts.length} registo(s)`;
-            document.getElementById('summary-open').textContent = formatKz(openTotal);
-            document.getElementById('summary-base').textContent = formatKz(openBase);
-            document.getElementById('summary-charges').textContent = formatKz(openCharges);
-            document.getElementById('summary-paid').textContent = formatKz(paidTotal);
-
-            // Cartão de Bónus / Lucro a Ganhar
-            const bonusCard = document.getElementById('bonus-card');
-            if (bonusRate > 0) {
-                bonusCard.classList.remove('hidden');
-                document.getElementById('bonus-rate-pill').textContent = `${bonusRate}% s/ lucro dos juros`;
-                document.getElementById('bonus-amount').textContent = formatKz(bonusAmount);
-            } else {
-                bonusCard.classList.add('hidden');
-            }
-
-            const filtered = evaluatedDebts.filter(d => {
-                if (currentFilter === 'open') return !d.isPaid;
-                if (currentFilter === 'late') return !d.isPaid && d.isLate;
-                if (currentFilter === 'paid') return d.isPaid;
-                return true;
-            });
-
-            const container = document.getElementById('debts-container');
-            if (filtered.length === 0) {
-                container.innerHTML = `
-                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center">
-                        <i class="ph-duotone ph-check-circle text-4xl text-emerald-500 mb-2"></i>
-                        <p class="text-sm font-bold text-slate-700 dark:text-slate-200">Nenhum registo nesta categoria</p>
-                        <p class="text-xs text-slate-400 mt-1">Tudo em dia por aqui!</p>
-                    </div>`;
-                return;
-            }
-
-            container.innerHTML = filtered.map((d, idx) => {
-                let statusBadge = `<span class="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">No Prazo</span>`;
-                let borderClass = 'border-emerald-300/70 dark:border-emerald-800/60';
-                let barColor = 'bg-emerald-500';
-                let timeLabel = d.daysRemaining !== null
-                    ? (d.daysRemaining === 0 ? 'Vence hoje' : `Faltam ${d.daysRemaining} dia(s)`)
-                    : 'Em curso';
-
-                if (d.isPaid) {
-                    statusBadge = `<span class="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">✅ Liquidada</span>`;
-                    borderClass = 'border-slate-200 dark:border-slate-800 opacity-80';
-                    barColor = 'bg-slate-400';
-                    timeLabel = 'Conta quitada';
-                } else if (d.isLate) {
-                    statusBadge = `<span class="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-300">⚠️ Em Atraso (${d.lateWeeks} sem.)</span>`;
-                    borderClass = 'border-rose-400/80 dark:border-rose-700/80';
-                    barColor = 'bg-rose-500';
-                    timeLabel = `${Math.abs(d.daysRemaining)} dia(s) após o vencimento`;
-                }
-
-                return `
-                <article class="bg-white dark:bg-slate-900 rounded-2xl border ${borderClass} p-5 shadow-sm space-y-4">
-                    <div class="flex flex-wrap items-start justify-between gap-2">
-                        <div>
-                            <div class="flex items-center gap-2">
-                                <span class="text-xs font-bold text-slate-400">#${idx + 1}</span>
-                                ${statusBadge}
-                            </div>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 flex items-center gap-1.5">
-                                <i class="ph-fill ph-calendar-blank text-indigo-500"></i>
-                                <span>Início: <strong class="text-slate-700 dark:text-slate-200">${formatDate(d.startDate)}</strong> • Vencimento: <strong class="text-slate-700 dark:text-slate-200">${formatDate(d.endDate)}</strong> (${d.durationWeeks} sem.)</span>
-                            </p>
-                        </div>
-                        <div class="sm:text-right">
-                            <p class="text-[10px] font-bold uppercase text-slate-400">${d.isPaid ? 'Valor Pago' : 'Total Atualizado'}</p>
-                            <p class="text-lg sm:text-xl font-extrabold ${d.isPaid ? 'text-slate-500' : (d.isLate ? 'text-rose-500' : 'text-indigo-600 dark:text-indigo-400')}">${formatKz(d.finalAmount)}</p>
-                        </div>
-                    </div>
-
-                    <!-- Barra de Evolução do Prazo -->
-                    <div class="space-y-1.5">
-                        <div class="flex justify-between text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                            <span>Evolução do Prazo</span>
-                            <span class="font-bold ${d.isLate && !d.isPaid ? 'text-rose-500' : ''}">${timeLabel}</span>
-                        </div>
-                        <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                            <div class="${barColor} h-2 rounded-full transition-all duration-500" style="width: ${d.isPaid ? 100 : d.progressPct}%"></div>
-                        </div>
-                    </div>
-
-                    <!-- Detalhamento Transparente -->
-                    <div class="bg-slate-50 dark:bg-slate-950/60 rounded-xl p-3.5 border border-slate-100 dark:border-slate-800 space-y-1.5 text-xs">
-                        <div class="flex justify-between">
-                            <span class="text-slate-500 dark:text-slate-400">Valor Base (Bruto):</span>
-                            <span class="font-semibold dark:text-slate-200">${formatKz(d.base)}</span>
-                        </div>
-                        ${d.category !== 'amigo' ? `
-                        <div class="flex justify-between">
-                            <span class="text-slate-500 dark:text-slate-400">Juros (${d.interestRate}%/sem × ${d.durationWeeks} sem.):</span>
-                            <span class="font-semibold dark:text-slate-200">+${formatKz(d.interestAmount)}</span>
-                        </div>` : `
-                        <div class="flex justify-between text-blue-600 dark:text-blue-400">
-                            <span>Modalidade Amigo:</span>
-                            <span class="font-bold">Sem juros</span>
-                        </div>`}
-                        ${d.waivedKz > 0 ? `
-                        <div class="flex justify-between text-emerald-600 dark:text-emerald-400">
-                            <span>Desconto / Multa Perdoada ${d.waivedPct ? `(-${d.waivedPct}%)` : ''}:</span>
-                            <span class="font-bold">-${formatKz(d.waivedKz)}</span>
-                        </div>` : ''}
-                        ${d.penaltyAmount > 0 ? `
-                        <div class="flex justify-between text-rose-500">
-                            <span class="font-bold">Multa por Atraso (${d.penaltyRate}%/sem × ${d.lateWeeks} sem.):</span>
-                            <span class="font-bold">+${formatKz(d.penaltyAmount)}</span>
-                        </div>` : ''}
-                        <div class="flex justify-between pt-2 mt-1 border-t border-slate-200 dark:border-slate-800 font-extrabold text-sm text-slate-800 dark:text-white">
-                            <span>Total:</span>
-                            <span>${formatKz(d.finalAmount)}</span>
-                        </div>
-                    </div>
-                </article>`;
-            }).join('');
-        }
-
-        function initPortal() {
-            const params = new URLSearchParams(window.location.search);
-            const profileId = params.get('profileId');
-            const token = params.get('t');
-
-            if (!profileId || !token) {
-                showError('Link incompleto', 'Faltam parâmetros de identificação neste link. Solicite o link completo à Versátil Trade.');
-                return;
-            }
-
-            const docRef = doc(db, 'artifacts', appId, 'public_debtor_profiles', profileId);
-            onSnapshot(docRef, (snap) => {
-                if (!snap.exists()) {
-                    showError('Perfil não encontrado', 'Este extrato não existe ou foi removido.');
-                    return;
-                }
-                const data = snap.data();
-                if (!data.shareToken || data.shareToken !== token) {
-                    showError('Acesso não autorizado', 'O código de segurança deste link não corresponde ao perfil.');
-                    return;
-                }
-
-                currentProfileData = data;
-                document.getElementById('state-loading').classList.add('hidden');
-                document.getElementById('state-error').classList.add('hidden');
-                document.getElementById('state-content').classList.remove('hidden');
-                renderProfileView();
-            }, (err) => {
-                console.error(err);
-                showError('Erro de ligação ao extrato', 'Não foi possível ler os dados neste momento. Verifique as regras de leitura pública do Firestore ou a ligação à internet.');
-            });
-        }
-
-        initPortal();
-    </script>
+    <script type="module" src="js/devedor.js"></script>
 </body>
 </html>
