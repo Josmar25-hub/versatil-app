@@ -1605,13 +1605,14 @@ bindEvent('pedido-form', 'submit', async (e) => {
         await addDoc(collection(db, 'artifacts', appId, 'users', userId, 'pedidos'), {
             cliente: document.getElementById('pedido-cliente').value,
             produto: document.getElementById('pedido-produto').value,
+            custo: parseFloat(document.getElementById('pedido-custo').value) || 0,
             valor: parseFloat(document.getElementById('pedido-valor').value) || 0,
             dataEntrega: document.getElementById('pedido-data').value || '',
             local: document.getElementById('pedido-local').value || '',
             status: 'pendente', faturado: false, createdAt: Date.now()
         });
         e.target.reset();
-        showToast("Pedido Adicionado!");
+        showToast("Pedido Adicionado! 📦");
     } catch (er) {}
 });
 
@@ -1622,11 +1623,29 @@ window.updatePedidoStatus = async (id, newStatus) => {
     let updates = { status: newStatus };
     if (newStatus === 'entregue' && !pedido.faturado && parseFloat(pedido.valor) > 0) {
         updates.faturado = true;
-        const valor = parseFloat(pedido.valor);
+        const valorVenda = parseFloat(pedido.valor) || 0;
+        const custoCompra = parseFloat(pedido.custo) || 0;
+        const lucro = custoCompra > 0 ? Math.max(0, valorVenda - custoCompra) : valorVenda;
+        const dizimo = lucro * 0.1;
+
+        const descCofre = custoCompra > 0
+            ? `Venda: ${pedido.produto} (${pedido.cliente}) • Compra: ${formatKz(custoCompra)} | Lucro: ${formatKz(lucro)}`
+            : `Venda: ${pedido.produto} (${pedido.cliente})`;
+
         await addDoc(collection(db, 'artifacts', appId, 'users', userId, 'cofre'), {
-            type: 'entrada', amount: valor, desc: `Venda: ${pedido.produto} (${pedido.cliente})`, applyTithe: true, titheValue: valor * 0.1, createdAt: Date.now()
+            type: 'entrada',
+            amount: valorVenda,
+            desc: descCofre,
+            applyTithe: lucro > 0,
+            titheValue: dizimo,
+            createdAt: Date.now()
         });
-        showToast("Entregue! Valor creditado no Cofre c/ Dízimo.");
+
+        showToast(
+            custoCompra > 0
+                ? `Entregue! Lucro: ${formatKz(lucro)} • Dízimo (10%): ${formatKz(dizimo)} ✅`
+                : "Entregue! Valor creditado no Cofre c/ Dízimo."
+        );
     }
     await updateDoc(doc(db, 'artifacts', appId, 'users', userId, 'pedidos', id), updates);
 };
@@ -1650,15 +1669,26 @@ function renderPedidos() {
 
     const mc = (p) => {
         const statusAtual = cols[p.status] ? p.status : 'pendente';
+        const venda = parseFloat(p.valor) || 0;
+        const custo = parseFloat(p.custo) || 0;
+        const lucro = custo > 0 ? Math.max(0, venda - custo) : 0;
+        const dizimoPrev = lucro * 0.1;
+
         return `
         <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-4 rounded-xl shadow-sm relative group">
             <div class="flex justify-between items-start mb-2">
-                <div class="max-w-[70%]">
+                <div class="max-w-[65%]">
                     <p class="font-bold text-sm dark:text-white truncate" title="${p.cliente || ''}">${p.cliente || 'Cliente'}</p>
                     <p class="text-xs text-slate-500 mt-0.5 truncate"><i class="ph-fill ph-tag"></i> ${p.produto || ''}</p>
                 </div>
-                ${p.valor > 0 ? `<span class="font-bold text-indigo-600 dark:text-indigo-400 text-sm whitespace-nowrap">${formatKz(p.valor)}</span>` : ''}
+                ${venda > 0 ? `<span class="font-bold text-indigo-600 dark:text-indigo-400 text-sm whitespace-nowrap">${formatKz(venda)}</span>` : ''}
             </div>
+            ${custo > 0 ? `
+            <div class="flex flex-wrap items-center justify-between gap-1 text-[10px] bg-emerald-50/70 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300 px-2.5 py-1.5 rounded-lg border border-emerald-200/60 dark:border-emerald-800/40 mb-2">
+                <span>Compra: <strong>${formatKz(custo)}</strong></span>
+                <span>Lucro: <strong>${formatKz(lucro)}</strong></span>
+                <span class="text-amber-600 dark:text-amber-400">Dízimo: <strong>${formatKz(dizimoPrev)}</strong></span>
+            </div>` : ''}
             ${(p.local || p.dataEntrega) ? `
             <div class="flex flex-col gap-1 text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-900/50 p-2.5 rounded-lg border border-slate-100 dark:border-slate-700 mb-1">
                 ${p.local ? `<p class="flex items-start gap-1"><i class="ph-bold ph-map-pin mt-0.5"></i> <span class="break-words">${p.local}</span></p>` : ''}
@@ -1677,6 +1707,7 @@ function renderPedidos() {
     colPrep.innerHTML = cols.preparacao.map(mc).join('') || '<p class="text-xs text-slate-400 text-center py-4">Vazio</p>';
     colEntregue.innerHTML = cols.entregue.map(mc).join('') || '<p class="text-xs text-slate-400 text-center py-4">Vazio</p>';
 }
+
 
 const calcInputs = document.querySelectorAll('.calc-input');
 const [loteValor, loteQtd, freteTotalInput, marketingTotalInput, custoUnidade, freteUnitInput, marketingUnitInput, embalagemInput, margemInput] = ['calc-lote-valor', 'calc-lote-qtd', 'calc-frete-total', 'calc-marketing-total', 'calc-custo', 'calc-frete', 'calc-outros', 'calc-embalagem', 'calc-margem'].map(id => document.getElementById(id));
