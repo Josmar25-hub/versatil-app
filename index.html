@@ -768,17 +768,22 @@
 
             <!-- FASE 2: PEDIDOS -->
             <div id="tab-pedidos" class="tab-content hidden flex flex-col gap-6 animate-[fadeIn_0.3s_ease-in-out]">
-                <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 p-6 flex flex-col gap-4" id="tut-pedidos-main">
-                    <div><h3 class="text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2"><i class="ph-fill ph-package text-indigo-500"></i> Novo Pedido</h3><p class="text-xs text-slate-500">Adiciona clientes, valor e entrega. Ao mover para "Entregues", credita automaticamente no Cofre com 10% de Dízimo.</p></div>
-                    <form id="pedido-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 w-full">
+                                <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 p-6 flex flex-col gap-4" id="tut-pedidos-main">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2"><i class="ph-fill ph-package text-indigo-500"></i> Novo Pedido</h3>
+                        <p class="text-xs text-slate-500">Adiciona preço de compra e venda. Ao mover para "Entregues", o valor entra no Cofre e os 10% de Dízimo são calculados <strong>apenas sobre o lucro</strong>.</p>
+                    </div>
+                    <form id="pedido-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 w-full">
                         <input type="text" id="pedido-cliente" required placeholder="Nome do Cliente" class="px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none dark:text-white">
                         <input type="text" id="pedido-produto" required placeholder="Produto (Ex: Sandália Oran)" class="px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none dark:text-white">
-                        <input type="number" id="pedido-valor" min="0" step="0.01" placeholder="Valor (Kz)" class="px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none dark:text-white">
+                        <input type="number" id="pedido-custo" min="0" step="0.01" placeholder="Preço Compra (Kz)" class="px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none dark:text-white">
+                        <input type="number" id="pedido-valor" min="0" step="0.01" placeholder="Preço Venda (Kz)" class="px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none dark:text-white">
                         <input type="date" id="pedido-data" class="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none dark:text-white">
                         <input type="text" id="pedido-local" placeholder="Local de Entrega" class="px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none dark:text-white">
-                        <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 rounded-xl font-bold whitespace-nowrap flex items-center justify-center gap-1"><i class="ph-bold ph-plus"></i> Criar</button>
+                        <button type="submit" class="sm:col-span-2 lg:col-span-2 bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 rounded-xl font-bold whitespace-nowrap flex items-center justify-center gap-1"><i class="ph-bold ph-plus"></i> Criar Pedido</button>
                     </form>
                 </div>
+
                 <div class="flex overflow-x-auto gap-4 pb-4 custom-scrollbar snap-x">
                     <div class="min-w-[85vw] sm:min-w-[280px] flex-1 bg-slate-100/50 dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 snap-center"><div class="flex items-center justify-between mb-4"><h4 class="font-bold text-slate-700 dark:text-slate-300">Pendentes</h4><span id="count-pendente" class="bg-slate-200 dark:bg-slate-700 text-xs px-2 py-1 rounded-full font-bold dark:text-white">0</span></div><div id="col-pendente" class="space-y-3"></div></div>
                     <div class="min-w-[85vw] sm:min-w-[280px] flex-1 bg-amber-50/50 dark:bg-amber-900/20 rounded-2xl p-4 border border-amber-100 dark:border-amber-800/30 snap-center"><div class="flex items-center justify-between mb-4"><h4 class="font-bold text-amber-700 dark:text-amber-400">Em Preparação</h4><span id="count-preparacao" class="bg-amber-200 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 text-xs px-2 py-1 rounded-full font-bold">0</span></div><div id="col-preparacao" class="space-y-3"></div></div>
